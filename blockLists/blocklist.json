@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-11-28T11:18:45Z",
+  "generatedAt": "2026-11-28T13:44:31Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95,"src":"man"},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95,"src":"man"},
@@ -5113,6 +5113,17 @@
     {"id":"UCB3kNCRlkJPSE3UPD2uwhQA","usrn":"@thisisnovaray","conf":95,"src":"man"},
     {"id":"UCpm5YvoPAO9cBVHW6-xZozQ","usrn":"@ASMR-SLEEP-AI-n4k","conf":95,"src":"man"},
     {"id":"UC34OuTqSPEj6011cLvyZPcA","usrn":"@FruitSlashASMR","conf":95,"src":"man"},
-    {"id":"UCZcYG7ibzXAOIw1zy3gURtw","usrn":"@DHC-ASMR-Studio","conf":95,"src":"man"}
+    {"id":"UCZcYG7ibzXAOIw1zy3gURtw","usrn":"@DHC-ASMR-Studio","conf":95,"src":"man"},
+    {"id":"UCr7qXMU4QaGFOAUYaHilLDQ","usrn":"@MeltyAsmrMA","conf":95,"src":"man"},
+    {"id":"UC9NOoI0bbN0Nuhj9ZK0CB3g","usrn":"@SoftCoreASMRStudio","conf":95,"src":"man"},
+    {"id":"UCsgu5xvVXhOZjCqIPhsMqLA","usrn":"@CatDiaryTV","conf":95,"src":"man"},
+    {"id":"UCzKyjSr6k-AKBguFaM6oYTg","usrn":"@SAMIYAASMRSA","conf":95,"src":"man"},
+    {"id":"UCH40w7uAa7UiOSBYysEt9QA","usrn":"@PeacefulMinutes10","conf":95,"src":"man"},
+    {"id":"UCw609cl9lm47TmxpLWqfJ4Q","usrn":"@Ai-Flow-1","conf":95,"src":"man"},
+    {"id":"UCupoM8JjNs1b1vkkLW_efCA","usrn":"@ViralVerse-a1a","conf":95,"src":"man"},
+    {"id":"UCWpIAj8TKTDIq4NtD4y_WKA","usrn":"@LittleFruitAI","conf":95,"src":"man"},
+    {"id":"UCJtvWw-lzlvMMyg715wLISQ","usrn":"@sz-asmr-lab","conf":95,"src":"man"},
+    {"id":"UCuxLglExreRdFhJZaahm_bg","usrn":"@SoundWoah","conf":95,"src":"man"},
+    {"id":"UCXpqRgM6CFf7Td0J1UG5ToQ","usrn":"@asmrLunai","conf":95,"src":"man"}
   ]
 }
