@@ -1,0 +1,117 @@
+import { AccountSubsTracker } from "./AccountSubsTracker";
+import { DomBlocker } from "./DomBlocker";
+import { DomItemIdResolver } from "./DomItemIdResolver";
+import { FeedbackCollector } from "./FeedbackCollector";
+import { IsolatedFeedbackBridge } from "./IsolatedFeedbackBridge";
+import { IsolatedPageConnector } from "./IsolatedPageConnector";
+import { IsolatedSubsBridge } from "./IsolatedSubsBridge";
+import { ItemRegistry } from "./ItemRegistry";
+import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
+import { SubsSaving } from "./SubsSaving";
+import { FindingsService } from "./FindingsService";
+import { RuntimeAccessor } from "../../platform/RuntimeAccessor";
+import { StorageAccessor } from "../../platform/StorageAccessor";
+import { FeedbackConstants } from "../../shared/constants/FeedbackConstants";
+import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
+import { FeedbackOutcome } from "../../shared/enums/FeedbackOutcomeEnum";
+import { FeedbackMessageChecker } from "../../shared/helpers/FeedbackMessageChecker";
+import { SettingsSaving } from "../../shared/settings/SettingsSaving";
+import type { ExtensionRequest } from "../../shared/structs/ExtensionRequestStruct";
+import type { FeedbackAction } from "../../shared/structs/FeedbackActionStruct";
+import type { FeedbackResult } from "../../shared/structs/FeedbackResultStruct";
+import { AsyncFailureHelper } from "../../shared/helpers/AsyncFailureHelper";
+
+const storage = new StorageAccessor();
+const itemRegistry = new ItemRegistry();
+const findingsService = new FindingsService(storage);
+const domBlocker = new DomBlocker(findingsService, new DomItemIdResolver(itemRegistry));
+const subscriptionSaving = new SubsSaving(storage);
+const runtime = new RuntimeAccessor();
+const feedbackCollector = new FeedbackCollector(findingsService, itemRegistry, location.hostname, (actions) => {
+    const enqueueRequest: ExtensionRequest = { type: "feedback.enqueue", actions };
+    AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(enqueueRequest), "sendToServiceWorker");
+});
+const feedbackBridge = new IsolatedFeedbackBridge();
+let withheldFindingsLogged = false;
+
+async function reloadBlockedChannels(): Promise<void> {
+    await findingsService.loadBlockedChannels();
+    domBlocker.scheduleFullPass();
+    pageConnector.sendFindingsChanged();
+    feedbackCollector.recheckSeenItems();
+}
+
+async function reloadFeedbackSetting(): Promise<void> {
+    const feedbackEnabled = (await new SettingsSaving(storage).loadSettings()).feedbackEnabled;
+    itemRegistry.keepFeedbackTokens(feedbackEnabled);
+    feedbackCollector.setEnabled(feedbackEnabled);
+}
+
+async function executeFeedback(action: FeedbackAction): Promise<FeedbackResult> {
+    if (accountSubsTracker.identityKey !== action.identityKey) {
+        const otherIdentityResult: FeedbackResult = { outcome: accountSubsTracker.identityKey === null ? FeedbackOutcome.SIGNED_OUT : FeedbackOutcome.WRONG_IDENTITY, detail: "" };
+        return otherIdentityResult;
+    }
+
+    if (!accountSubsTracker.isFeedbackReady(action.identityKey)) {
+        const notReadyResult: FeedbackResult = { outcome: FeedbackOutcome.NOT_READY, detail: "this tab has not loaded the account's subscriptions yet" };
+        return notReadyResult;
+    }
+
+    const actionChannels: ItemIds = { videoId: null, channelIds: action.channelIds, channelNames: action.channelNames };
+    if (findingsService.findBlockedChannel(actionChannels) === null) {
+        const exemptResult: FeedbackResult = { outcome: FeedbackOutcome.NO_LONGER_BLOCKED, detail: "no longer listed, or subscribed" };
+        return exemptResult;
+    }
+    return feedbackBridge.requestFeedbackExecution(action);
+}
+
+domBlocker.start();
+feedbackBridge.listen();
+runtime.addMessageListener((message) => {
+    const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};
+    if (requestFields.type === "feedback.execute" && FeedbackMessageChecker.isValidFeedbackAction(requestFields.action)) {
+        return executeFeedback(requestFields.action);
+    }
+    return undefined;
+});
+
+const pageConnector = new IsolatedPageConnector((message) => {
+    itemRegistry.addExtraction(message);
+    domBlocker.scheduleFullPass();
+    feedbackCollector.acceptExtraction(message);
+    const blockedItemIndexes: number[] = [];
+    if (__FEEDSCR_DEV__ && message.findingsRequestId !== null && !accountSubsTracker.removalAllowed && !withheldFindingsLogged) {
+        withheldFindingsLogged = true;
+        console.debug("[feedscr] removing, skipping and queue removal wait until this account's subscriptions are loaded");
+    }
+
+    if (message.findingsRequestId === null || !accountSubsTracker.removalAllowed) {
+        return blockedItemIndexes;
+    }
+
+    for (let itemIndex = 0; itemIndex < message.items.length; itemIndex++) {
+        const item = message.items[itemIndex];
+        if (item === undefined) continue;
+
+        const knownChannels = item.channelIds.length > 0 || item.videoId === null ? undefined : itemRegistry.channelIdsForVideo(item.videoId);
+        const itemIds: ItemIds = knownChannels === undefined ? item : { videoId: item.videoId, channelIds: knownChannels, channelNames: [] };
+        if (findingsService.isItemBlocked(itemIds)) blockedItemIndexes.push(itemIndex);
+    }
+    return blockedItemIndexes;
+});
+pageConnector.listen();
+const accountSubsTracker = new AccountSubsTracker(subscriptionSaving, findingsService, feedbackCollector, runtime, () => {
+    domBlocker.scheduleFullPass();
+    pageConnector.sendFindingsChanged();
+}, (scope) => subscriptionBridge.requestSubscriptions(scope));
+const subscriptionBridge = new IsolatedSubsBridge((message) => AsyncFailureHelper.runSafely(accountSubsTracker.handlePageContext(message), "handlePageContext"), (message) => accountSubsTracker.applySubsChange(message, itemRegistry.channelNameFor(message.channelId) ?? ""), (message) => accountSubsTracker.storeSubsResult(message));
+subscriptionBridge.listen();
+storage.addChangeListener((changedKeys) => {
+    if (changedKeys.includes(StorageKeyConstants.ACTIVE_CHANNELS)) AsyncFailureHelper.runSafely(reloadBlockedChannels(), "reloadBlockedChannels");
+    if (changedKeys.includes(StorageKeyConstants.SETTINGS)) AsyncFailureHelper.runSafely(reloadFeedbackSetting(), "reloadFeedbackSetting");
+    accountSubsTracker.handleStorageChange(changedKeys);
+});
+AsyncFailureHelper.runSafely(reloadBlockedChannels(), "reloadBlockedChannels");
+AsyncFailureHelper.runSafely(reloadFeedbackSetting(), "reloadFeedbackSetting");
+setInterval(() => feedbackCollector.removeExpiredItems(), FeedbackConstants.SEEN_ITEM_CLEANUP_MINUTES * 60 * 1000);

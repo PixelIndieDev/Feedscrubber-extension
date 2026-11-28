@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-text="EXTENSION_NAME"></title>
+  <link rel="stylesheet" href="assets/css/popup.css">
+</head>
+<body>
+  <div class="title">
+    <img src="assets/images/feedscrubber_icon.png" alt="">
+    <h1 data-text="EXTENSION_NAME"></h1>
+  </div>
+  <fieldset id="mode-options">
+    <legend data-text="MODE_LEGEND"></legend>
+  </fieldset>
+  <fieldset id="feedback-options">
+    <legend data-text="FEEDBACK_LEGEND"></legend>
+    <label><input type="checkbox" id="feedback-enabled"> <span data-text="FEEDBACK_SWITCH_LABEL"></span></label>
+    <p class="hint" data-text="FEEDBACK_SWITCH_HINT"></p>
+  </fieldset>
+  <section>
+    <p id="list-status" data-text="LIST_NOT_SYNCED"></p>
+    <p id="list-error" class="error" hidden></p>
+    <p id="feedback-status"></p>
+    <div class="sync-row">
+      <button id="sync-list" data-text="SYNC_BUTTON"></button>
+      <span id="sync-result" role="status"></span>
+    </div>
+  </section>
+  <p class="flavor" id="flavor-text"></p>
+  <script src="assets/typescript/popup.js"></script>
+</body>
+</html>

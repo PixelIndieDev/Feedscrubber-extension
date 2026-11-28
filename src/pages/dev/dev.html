@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Feedscrubber dev tools</title>
+  <link rel="stylesheet" href="assets/css/dev.css">
+</head>
+<body>
+  <main>
+    <h1>Feedscrubber dev tools</h1>
+    <section>
+      <h2>Add a channel to the blocklist</h2>
+      <form id="add-form">
+        <input id="channel-input" type="text" placeholder="@username, youtube.com/@username, channel link or UC… ID" required>
+        <label>Confidence <input id="confidence-input" type="number" min="0" max="100" step="1" required></label>
+        <button id="add-button" type="submit">Add</button>
+      </form>
+      <p class="hint">YouTube Music can play an artist from two channels: an auto-generated "Topic" channel (audio tracks, the artist link in YouTube Music) and the artist's main channel (music videos). Adding a channel ID or a music.youtube.com/channel/ link also adds the main channel that YouTube Music links to it.</p>
+      <p class="hint">A username that is already in the list or in the dev additions needs no lookup, any other username is looked up on youtube.com in the background. Additions are blocked right away, also without a sync.</p>
+      <p id="add-status" role="status"></p>
+    </section>
+    <section>
+      <h2>Add several channels</h2>
+      <form id="batch-form">
+        <textarea id="batch-input" rows="8" placeholder="One per line: @username, youtube.com/@username, channel link or UC… ID. Lines starting with # are skipped." required></textarea>
+        <label>Confidence <input id="batch-confidence" type="number" min="0" max="100" step="1" required></label>
+        <button id="batch-button" type="submit">Add all</button>
+      </form>
+      <p class="hint">Channels are added one after another, with a short pause after each lookup on YouTube. Channels already in the blocklist are reported and left unchanged.</p>
+      <p id="batch-status" role="status"></p>
+      <ul id="batch-report"></ul>
+    </section>
+    <section>
+      <h2>Dev additions</h2>
+      <p id="additions-empty">No dev additions yet.</p>
+      <table id="additions-table" hidden>
+        <thead><tr><th>Username</th><th>Channel ID</th><th>Confidence</th><th>Added</th><th></th></tr></thead>
+        <tbody id="additions-body"></tbody>
+      </table>
+    </section>
+    <section>
+      <h2>Feedback</h2>
+      <p id="feedback-info"></p>
+      <button id="send-next-button">Send next now</button>
+      <p class="hint">Runs the next queued action right away, still within the hourly and daily caps. Dry-run builds only log the request in the console of the YouTube tab that runs it.</p>
+      <p id="send-next-status" role="status"></p>
+    </section>
+    <section>
+      <h2>Export</h2>
+      <p class="hint">Downloads a blocklist.json: the current list file in its own order, changed entries updated in place and new channels added at the end (as "manual", with their username). Copy it over blockLists/blocklist.json or the published file.</p>
+      <button id="export-button">Export list</button>
+      <p id="export-status" role="status"></p>
+    </section>
+  </main>
+  <script src="assets/typescript/dev.js"></script>
+</body>
+</html>

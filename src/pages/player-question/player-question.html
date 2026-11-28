@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title data-text="EXTENSION_NAME"></title>
+  <link rel="stylesheet" href="assets/css/player-question.css">
+</head>
+<body>
+  <main>
+    <div class="input">
+      <h1 data-text="PLAYER_QUESTION_TITLE"></h1>
+      <p data-text="PLAYER_QUESTION_WORKING"></p>
+      <p data-text="PLAYER_QUESTION_FEEDBACK"></p>
+
+      <fieldset id="feedback-options">
+        <legend data-text="FEEDBACK_LEGEND"></legend>
+        <label><input type="checkbox" id="feedback-enabled"> <span data-text="FEEDBACK_SWITCH_LABEL"></span></label>
+        <p class="hint" data-text="FEEDBACK_SWITCH_HINT"></p>
+      </fieldset>
+      
+      <p><a href="https://github.com/PixelIndieDev/Feedscrubber-extension/blob/main/PRIVACY.md" target="_blank" rel="noopener" data-text="PRIVACY_POLICY_LINK"></a></p>
+      <button id="player-question-close" data-text="PLAYER_QUESTION_CLOSE"></button>
+    </div>
+
+    <div class="icon">
+      <img src="assets/images/feedscrubber_shield.svg" alt="">
+      <img src="assets/images/feedscrubber_AI.svg" alt="">
+      <img src="assets/images/feedscrubber_soap.svg" alt="">
+      <img src="assets/images/feedscrubber_sponge.svg" alt="">
+      <img src="assets/images/feedscrubber_bubbles.svg" alt="">
+    </div>
+  </main>
+  <script src="assets/typescript/player-question.js"></script>
+</body>
+</html>

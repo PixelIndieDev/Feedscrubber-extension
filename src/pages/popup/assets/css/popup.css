@@ -1,0 +1,128 @@
+:root {
+    color-scheme: dark;
+    font: 0.95rem system-ui, sans-serif;
+
+    --background: #0b3d6e;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border: rgba(143, 211, 244, 0.35);
+    --accent: #f6d13a;
+    --accentHover: #d9b52a;
+    --text: #eaf4fb;
+}
+
+body {
+    width: 25rem;
+    margin: 0;
+    padding: 1rem;
+    background-color: var(--background);
+    color: var(--text);
+}
+
+.title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0 0 0.9rem;
+}
+
+h1 {
+    font-size: 1.4rem;
+    margin: 0;
+}
+
+img {
+    width: 3rem;
+}
+
+fieldset {
+    border: 0.1rem solid var(--border);
+    border-radius: 0.4rem;
+    padding: 0.4rem 0.6rem 0.6rem;
+    background-color: var(--surface);
+}
+
+legend {
+    padding: 0 0.3rem;
+    color: var(--accent);
+}
+
+fieldset label {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.15rem 0;
+}
+
+fieldset+fieldset {
+    margin-top: 0.8rem;
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+p {
+    margin: 0.5rem 0 0;
+}
+
+.error {
+    color: #e81200;
+}
+
+.sync-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    padding: 0.3rem 0.8rem;
+    border: none;
+    border-radius: 0.4rem;
+    background-color: var(--accent);
+    color: #1b2a3a;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--accentHover);
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: default;
+}
+
+.flavor {
+    font-style: italic;
+    opacity: 0.75;
+}
+
+.hint {
+    margin: 0.25rem 0 0;
+    font-size: 0.9em;
+    opacity: 0.75;
+}
+
+.dev {
+    font-family: monospace;
+    font-size: 0.75rem;
+    word-break: break-all;
+    opacity: 0.75;
+}
+
+#dev-area {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+}

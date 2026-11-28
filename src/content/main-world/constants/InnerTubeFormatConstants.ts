@@ -1,0 +1,37 @@
+export class InnerTubeFormatConstants {
+    static readonly API_PATH = "/youtubei/v1/";
+    static readonly WATCHED_ENDPOINTS: ReadonlySet<string> = new Set(["browse", "next", "search", "get_watch", "reel/reel_watch_sequence", "reel/reel_item_watch", "subscription/subscribe", "subscription/unsubscribe", "player", "music/get_queue", "browse/edit_playlist"]);
+    static readonly MUSIC_QUEUE_ENDPOINTS: ReadonlySet<string> = new Set(["next", "music/get_queue", "browse/edit_playlist"]);
+    static readonly MUSIC_HOST = "music.youtube.com";
+    static readonly QUEUE_PLAYLIST_ID_PATH: readonly string[] = ["contents", "singleColumnMusicWatchNextResultsRenderer", "tabbedRenderer", "watchNextTabbedResultsRenderer", "tabs", "0", "tabRenderer", "content", "musicQueueRenderer", "content", "playlistPanelRenderer", "playlistId"];
+    static readonly SKIP_WAIT_SEC = 10;
+    static readonly SHORTS_TILE_PARAMS_PATH: readonly string[] = ["onTap", "innertubeCommand", "reelWatchEndpoint", "params"];
+    static readonly SHORTS_ENTRY_PARAMS_PATH: readonly string[] = ["command", "reelWatchEndpoint", "params"];
+    static readonly SHORTS_ENTRY_VIDEO_ID_PATH: readonly string[] = ["command", "reelWatchEndpoint", "videoId"];
+    static readonly SHORTS_ENTRY_CHANNEL_PATH: readonly string[] = ["command", "reelWatchEndpoint", "unserializedPrefetchData", "playerResponse", "videoDetails", "channelId"];
+    static readonly SHORTS_ENTRY_AUTHOR_PATH: readonly string[] = ["command", "reelWatchEndpoint", "unserializedPrefetchData", "playerResponse", "videoDetails", "author"];
+    static readonly SHORTS_PAGE_PREFIX = "/shorts/";
+    static readonly WATCH_PAGE_PATH = "/watch";
+    static readonly PLAYER_STATE_ENDED = 0;
+    static readonly AUTOPLAY_CHECK_INTERVAL_MILLISEC = 500;
+    static readonly PLAYER_NEXT_BUTTON_SELECTOR = "#movie_player .ytp-next-button";
+    static readonly SHORTS_CHECK_INTERVAL_MILLISEC = 400;
+    static readonly SHORTS_REMEMBERED_LIMIT = 512;
+    static readonly SHORTS_AUTOMATED_GESTURE = "INTERACTION_LOGGING_GESTURE_TYPE_AUTOMATED";
+    static readonly REEL_ENDPOINTS: ReadonlySet<string> = new Set(["reel/reel_watch_sequence", "reel/reel_item_watch"]);
+    static readonly REMOVAL_ENDPOINTS: ReadonlySet<string> = new Set(["browse", "next", "search", "get_watch"]);
+    static readonly REMOVAL_BROWSE_IDS: ReadonlySet<string> = new Set(["FEwhat_to_watch", "FEmusic_home", "FEmusic_explore"]);
+    static readonly REMOVABLE_ITEM_TYPES: ReadonlySet<string> = new Set(["lockupViewModel", "videoRenderer", "shortsLockupViewModel", "channelRenderer", "endScreenVideoRenderer", "musicResponsiveListItemRenderer", "musicTwoRowItemRenderer"]);
+    static readonly SUBSCRIPTION_PAGE_LIMIT = 32;
+    static readonly SUBSCRIPTIONS_PAGE_PATH = "/feed/channels";
+    static readonly QUEUE_WRAPPER_VIDEO_ID_PATHS: readonly (readonly string[])[] = [["primaryRenderer", "playlistPanelVideoRenderer", "videoId"], ["counterpart", "0", "counterpartRenderer", "playlistPanelVideoRenderer", "videoId"]];
+    static readonly SUBSCRIBED_CHANNEL_NAME_PATHS: readonly (readonly string[])[] = [["title", "simpleText"], ["title", "runs", "0", "text"]];
+    static readonly SUBSCRIBED_ARTIST_NAME_PATHS: readonly (readonly string[])[] = [["flexColumns", "0", "musicResponsiveListItemFlexColumnRenderer", "text", "runs", "0", "text"]];
+    static readonly MUSIC_SUBSCRIPTIONS_BROWSE_ID = "FEmusic_library_corpus_artists";
+    static readonly MUSIC_SUBSCRIPTIONS_PARAMS = "ggMCCAU%3D";
+    static readonly SKIPPED_KEYS: ReadonlySet<string> = new Set(["responseContext", "topbar", "engagementPanels", "frameworkUpdates", "playerResponse"]);
+    static readonly ITEM_VIDEO_ID_PATHS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([["lockupViewModel", ["contentId"]], ["videoRenderer", ["videoId"]], ["shortsLockupViewModel", ["onTap", "innertubeCommand", "reelWatchEndpoint", "videoId"]], ["endScreenVideoRenderer", ["videoId"]], ["channelRenderer", []], ["reelPlayerOverlayRenderer", []], ["musicResponsiveListItemRenderer", ["overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer", "playNavigationEndpoint", "watchEndpoint", "videoId"]], ["musicTwoRowItemRenderer", ["navigationEndpoint", "watchEndpoint", "videoId"]], ["playlistPanelVideoRenderer", ["videoId"]]]);
+    static readonly NOT_INTERESTED_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "HIDE", shortsLockupViewModel: "HIDE", reelPlayerOverlayRenderer: "HIDE", musicResponsiveListItemRenderer: "NOT_INTERESTED", musicTwoRowItemRenderer: "NOT_INTERESTED" };
+    static readonly DONT_RECOMMEND_CHANNEL_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "REMOVE", reelPlayerOverlayRenderer: "X_CIRCLE", musicResponsiveListItemRenderer: "REMOVE_CIRCLE", musicTwoRowItemRenderer: "REMOVE_CIRCLE" };
+    static readonly MAX_WALK_DEPTH = 128;
+}

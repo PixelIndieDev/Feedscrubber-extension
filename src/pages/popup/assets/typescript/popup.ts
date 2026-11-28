@@ -1,0 +1,121 @@
+import { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
+import { StorageAccessor } from "../../../../platform/StorageAccessor";
+import { FeedbackConstants } from "../../../../shared/constants/FeedbackConstants";
+import { ListFormatConstants } from "../../../../shared/constants/ListFormatConstants";
+import { PageTextConstants } from "../../../../shared/constants/PageTextConstants";
+import { StorageKeyConstants } from "../../../../shared/constants/StorageKeyConstants";
+import { ListSyncOutcome } from "../../../../shared/enums/ListSyncOutcomeEnum";
+import { StrictnessMode } from "../../../../shared/enums/StrictnessModeEnum";
+import { SettingsSaving } from "../../../../shared/settings/SettingsSaving";
+import type { FeedbackPauserState } from "../../../../background/feedback/structs/FeedbackPauserStateStruct";
+import type { ActiveListMeta } from "../../../../shared/structs/ActiveListMetaStruct";
+import type { ExtensionRequest } from "../../../../shared/structs/ExtensionRequestStruct";
+import type { ListMeta } from "../../../../shared/structs/ListMetaStruct";
+import { AsyncFailureHelper } from "../../../../shared/helpers/AsyncFailureHelper";
+import { PageTextHelper } from "../../../../shared/helpers/PageTextHelper";
+
+const storage = new StorageAccessor();
+const runtime = new RuntimeAccessor();
+const listStatus = document.getElementById("list-status") as HTMLElement;
+const listError = document.getElementById("list-error") as HTMLElement;
+const syncListButton = document.getElementById("sync-list") as HTMLButtonElement;
+const syncResult = document.getElementById("sync-result") as HTMLElement;
+
+async function renderModeOptions(): Promise<void> {
+    const currentMode = (await new SettingsSaving(storage).loadSettings()).mode;
+    const modeOptions = document.getElementById("mode-options") as HTMLElement;
+    for (const mode of [StrictnessMode.STRICT, StrictnessMode.BALANCED, StrictnessMode.RELAXED]) {
+        const radio = document.createElement("input");
+        radio.type = "radio";
+        radio.name = "mode";
+        radio.checked = mode === currentMode;
+        radio.addEventListener("change", () => {
+            const setModeRequest: ExtensionRequest = { type: "settings.setMode", mode };
+            AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(setModeRequest), "sendToServiceWorker");
+        });
+        const label = document.createElement("label");
+        label.append(radio, ` ${PageTextConstants.MODE_OPTION(PageTextConstants.MODE_NAMES[mode], ListFormatConstants.MIN_CONFIDENCE_BY_MODE[mode], PageTextConstants.MODE_EFFECTS[mode])}`);
+        modeOptions.append(label);
+    }
+}
+
+async function renderFeedbackOption(): Promise<void> {
+    const feedbackEnabled = (await new SettingsSaving(storage).loadSettings()).feedbackEnabled;
+    const feedbackCheckbox = document.getElementById("feedback-enabled") as HTMLInputElement;
+    feedbackCheckbox.checked = feedbackEnabled;
+    renderFlavorText(feedbackEnabled);
+    feedbackCheckbox.addEventListener("change", () => {
+        const setFeedbackRequest: ExtensionRequest = { type: "settings.setFeedback", feedbackEnabled: feedbackCheckbox.checked };
+        renderFlavorText(feedbackCheckbox.checked);
+        AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(setFeedbackRequest), "sendToServiceWorker");
+    });
+}
+
+function renderFlavorText(feedbackEnabled: boolean): void {
+    (document.getElementById("flavor-text") as HTMLElement).textContent = feedbackEnabled ? PageTextConstants.FLAVOR_FEEDBACK_ON : PageTextConstants.FLAVOR_FEEDBACK_OFF;
+}
+
+async function renderListStatus(): Promise<void> {
+    const storedValues = await storage.getValues([StorageKeyConstants.LIST_META, StorageKeyConstants.ACTIVE_META]);
+    const listMeta = storedValues[StorageKeyConstants.LIST_META] as ListMeta | undefined;
+
+    if (listMeta?.syncedAt === null || listMeta?.syncedAt === undefined) {
+        listStatus.textContent = PageTextConstants.LIST_NOT_SYNCED;
+    } else {
+        listStatus.textContent = PageTextConstants.LIST_STATUS((storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined)?.channelCount ?? 0, listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString());
+    }
+    listError.hidden = listMeta?.lastError === null || listMeta?.lastError === undefined;
+    listError.textContent = listError.hidden ? "" : PageTextConstants.LIST_SYNC_FAILED(String(listMeta?.lastError));
+}
+
+async function renderFeedbackStatus(): Promise<void> {
+    const storedValues = await storage.getValues([FeedbackConstants.QUEUE, FeedbackConstants.PAUSER]);
+    const queue = storedValues[FeedbackConstants.QUEUE];
+    const pauserState = storedValues[FeedbackConstants.PAUSER] as FeedbackPauserState | undefined;
+    const waitingCount = Array.isArray(queue) ? queue.length : 0;
+    const feedbackStatus = document.getElementById("feedback-status") as HTMLElement;
+
+    if (!(await new SettingsSaving(storage).loadSettings()).feedbackEnabled) {
+        feedbackStatus.textContent = PageTextConstants.FEEDBACK_OFF;
+        feedbackStatus.className = "";
+    } else if (pauserState !== undefined && pauserState.pausedUntil > Date.now()) {
+        feedbackStatus.textContent = PageTextConstants.FEEDBACK_PAUSED(new Date(pauserState.pausedUntil).toLocaleString(), pauserState.reason);
+        feedbackStatus.className = "error";
+    } else {
+        feedbackStatus.textContent = __FEEDSCR_LIVE_FEEDBACK__ ? PageTextConstants.FEEDBACK_ON(waitingCount) : PageTextConstants.FEEDBACK_DRY_RUN(waitingCount);
+        feedbackStatus.className = "";
+    }
+}
+
+syncListButton.addEventListener("click", async () => {
+    syncListButton.disabled = true;
+    syncResult.textContent = PageTextConstants.SYNC_RUNNING;
+    const syncRequest: ExtensionRequest = { type: "list.sync" };
+    const outcome = await runtime.sendToServiceWorker(syncRequest).catch(() => ListSyncOutcome.FAILED);
+    if (outcome === ListSyncOutcome.UPDATED) {
+        syncResult.textContent = PageTextConstants.SYNC_UPDATED;
+    } else if (outcome === ListSyncOutcome.UNCHANGED) {
+        syncResult.textContent = PageTextConstants.SYNC_UNCHANGED;
+    } else if (outcome === ListSyncOutcome.TOO_SOON) {
+        const attemptedAt = ((await storage.getValues([StorageKeyConstants.LIST_META]))[StorageKeyConstants.LIST_META] as ListMeta | undefined)?.attemptedAt ?? Date.now();
+        syncResult.textContent = PageTextConstants.SYNC_TOO_SOON(Math.max(1, Math.ceil((attemptedAt + ListFormatConstants.USER_SYNC_COOLDOWN_SEC * 1000 - Date.now()) / 1000)));
+    } else {
+        syncResult.textContent = PageTextConstants.SYNC_FAILED;
+    }
+    syncListButton.disabled = false;
+});
+storage.addChangeListener((changedKeys) => {
+    if (changedKeys.includes(StorageKeyConstants.LIST_META) || changedKeys.includes(StorageKeyConstants.ACTIVE_META)) {
+        AsyncFailureHelper.runSafely(renderListStatus(), "renderListStatus");
+    }
+
+    if (changedKeys.includes(FeedbackConstants.QUEUE) || changedKeys.includes(FeedbackConstants.PAUSER) || changedKeys.includes(StorageKeyConstants.SETTINGS)) {
+        AsyncFailureHelper.runSafely(renderFeedbackStatus(), "renderFeedbackStatus");
+    }
+});
+
+PageTextHelper.fillPageTexts();
+AsyncFailureHelper.runSafely(renderModeOptions(), "renderModeOptions");
+AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
+AsyncFailureHelper.runSafely(renderListStatus(), "renderListStatus");
+AsyncFailureHelper.runSafely(renderFeedbackStatus(), "renderFeedbackStatus");
