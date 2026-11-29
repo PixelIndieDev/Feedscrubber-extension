@@ -1,0 +1,31 @@
+{
+  "name": "@feedscr/extension",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26"
+  },
+  "scripts": {
+    "build": "node build/build.mjs",
+    "build:dev": "node build/build.mjs --dev",
+    "build:dev-live": "node build/build.mjs --dev --live-feedback",
+    "build:dev-server": "node build/build.mjs --dev --list-source=http://localhost:8787/blocklist.json",
+    "serve-list": "node tools/serve-list.mjs",
+    "typecheck": "tsc -p .",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@types/chrome": "^0.3.8",
+    "esbuild": "^0.28.2",
+    "eslint": "^10.15.0",
+    "happy-dom": "^21.0.4",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.74.0",
+    "vitest": "^5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
+  }
+}
