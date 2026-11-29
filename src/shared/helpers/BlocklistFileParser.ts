@@ -43,10 +43,6 @@ export class BlocklistFileParser {
                 throw new Error(`channels[${index}].conf is not an integer 0 to ${ListFormatConstants.MAX_CONFIDENCE}`);
             }
 
-            if (typeof entryFields.src !== "string" || !ListFormatConstants.ENTRY_SOURCES.has(entryFields.src)) {
-                throw new Error(`channels[${index}].src must be "man" or "auto"`);
-            }
-
             const username = entryFields.usrn;
             if (username !== undefined && (typeof username !== "string" || !ListFormatConstants.USERNAME_PATTERN.test(username) || [...username].length > ListFormatConstants.MAX_USERNAME_LENGTH)) {
                 throw new Error(`channels[${index}].usrn must start with @, have no spaces or slashes and be at most ${ListFormatConstants.MAX_USERNAME_LENGTH} characters`);

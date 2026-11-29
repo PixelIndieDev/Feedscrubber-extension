@@ -14,7 +14,7 @@ export class BlocklistFileFormatter {
             if (devAddition === undefined) {
                 entryLines.push(BlocklistFileFormatter.formatEntryLine(entry));
             } else {
-                const overriddenEntry: BlocklistEntry = { id: entry.id, usrn: entry.usrn ?? devAddition.username ?? undefined, conf: devAddition.confidence, src: "man" };
+                const overriddenEntry: BlocklistEntry = { id: entry.id, usrn: entry.usrn ?? devAddition.username ?? undefined, conf: devAddition.confidence };
                 entryLines.push(BlocklistFileFormatter.formatEntryLine(overriddenEntry));
             }
             writtenIds.add(entry.id);
@@ -27,7 +27,7 @@ export class BlocklistFileFormatter {
         newIds.sort((left, right) => (devAdditions[left]?.addedAt ?? 0) - (devAdditions[right]?.addedAt ?? 0));
         for (const channelId of newIds) {
             const devAddition = devAdditions[channelId];
-            const addedEntry: BlocklistEntry = { id: channelId, usrn: devAddition?.username ?? undefined, conf: devAddition?.confidence ?? 0, src: "man" };
+            const addedEntry: BlocklistEntry = { id: channelId, usrn: devAddition?.username ?? undefined, conf: devAddition?.confidence ?? 0 };
             entryLines.push(BlocklistFileFormatter.formatEntryLine(addedEntry));
         }
         return `{\n  "schema": ${ListFormatConstants.SCHEMA_VERSION},\n  "generatedAt": "${generatedAt}",\n  "channels": [\n${entryLines.length === 0 ? "" : entryLines.join(",\n") + "\n"}  ]\n}\n`;
@@ -55,6 +55,6 @@ export class BlocklistFileFormatter {
     }
 
     static formatEntryLine(entry: BlocklistEntry): string {
-        return `    {"id":"${entry.id}",${entry.usrn === undefined ? "" : `"usrn":${JSON.stringify(entry.usrn)},`}"conf":${entry.conf},"src":"${entry.src}"}`;
+        return `    {"id":"${entry.id}",${entry.usrn === undefined ? "" : `"usrn":${JSON.stringify(entry.usrn)},`}"conf":${entry.conf}}`;
     }
 }

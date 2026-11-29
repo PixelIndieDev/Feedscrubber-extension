@@ -64,6 +64,7 @@ export class BlocklistBatchAdder {
             if (channelId === null || channelId === undefined) {
                 failedCount++;
                 report(`${inputLine}: no channel found`);
+                onInputLineDone(lineIndex);
                 continue;
             }
 
@@ -73,7 +74,7 @@ export class BlocklistBatchAdder {
                 onInputLineDone(lineIndex);
                 continue;
             }
-            const addedEntry: BlocklistEntry = { id: channelId, usrn: channelReference.username ?? undefined, conf: confidence, src: "man" };
+            const addedEntry: BlocklistEntry = { id: channelId, usrn: channelReference.username ?? undefined, conf: confidence };
             listedIds.add(channelId);
             addedCount++;
             report(`${inputLine}: added ${channelId} with confidence ${confidence}`);
