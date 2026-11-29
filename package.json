@@ -13,7 +13,8 @@
     "build:dev-server": "node build/build.mjs --dev --list-source=http://localhost:8787/blocklist.json",
     "serve-list": "node tools/serve-list.mjs",
     "typecheck": "tsc -p .",
-    "lint": "eslint ."
+    "lint": "eslint .",
+    "package": "node tools/package.mjs"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",

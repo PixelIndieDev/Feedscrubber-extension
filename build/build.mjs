@@ -110,5 +110,5 @@ if (devBuild) {
 if (remoteListUrl === null) {
     await copyFile(resolve(listSource), join(outdir, "blocklist.json"));
 }
-await copyFile(join(extensionRoot, "..", "THIRD_PARTY_LICENSES.txt"), join(outdir, "THIRD_PARTY_LICENSES.txt"));
+await copyFile(join(extensionRoot, "THIRD_PARTY_LICENSES.txt"), join(outdir, "THIRD_PARTY_LICENSES.txt"));
 console.log(`built ${devBuild ? "dev" : "production"} extension (feedback ${liveFeedback ? "LIVE, requests are sent to YouTube" : `dry run, nothing is sent${devBuild ? ", requests are logged" : ""}`}) in ${outdir} with list source ${remoteListUrl === null ? `packaged file ${resolve(listSource)}` : remoteListUrl.href}`);
