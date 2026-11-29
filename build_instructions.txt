@@ -1,0 +1,9 @@
+Requirements: Node.js 26 and npm
+
+- Open the extension folder
+- Run npm ci
+- Run npm run package
+
+On Windows, 'tools/package-extension.bat' does the same steps.
+
+The add-on zip is written to 'release/'.
