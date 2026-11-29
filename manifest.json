@@ -2,7 +2,7 @@
   "manifest_version": 3,
   "name": "Feedscrubber",
   "version": "1.0.0",
-  "description": "Hides AI-generated videos and channels on YouTube and YouTube Music using a curated blocklist.",
+  "description": "Hides AI-generated videos and channels on YouTube and YouTube Music using a curated blocklist, with optional automatic feedback send to YouTube.",
   "minimum_chrome_version": "121",
   "browser_specific_settings": {
     "gecko": {
