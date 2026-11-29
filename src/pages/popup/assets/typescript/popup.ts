@@ -15,6 +15,7 @@ import { AsyncFailureHelper } from "../../../../shared/helpers/AsyncFailureHelpe
 import { PageTextHelper } from "../../../../shared/helpers/PageTextHelper";
 
 const storage = new StorageAccessor();
+const userLocales = [...navigator.languages];
 const runtime = new RuntimeAccessor();
 const listStatus = document.getElementById("list-status") as HTMLElement;
 const listError = document.getElementById("list-error") as HTMLElement;
@@ -62,7 +63,7 @@ async function renderListStatus(): Promise<void> {
     if (listMeta?.syncedAt === null || listMeta?.syncedAt === undefined) {
         listStatus.textContent = PageTextConstants.LIST_NOT_SYNCED;
     } else {
-        listStatus.textContent = PageTextConstants.LIST_STATUS((storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined)?.channelCount ?? 0, listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString());
+        listStatus.textContent = PageTextConstants.LIST_STATUS((storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined)?.channelCount ?? 0, listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(userLocales), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString(userLocales));
     }
     listError.hidden = listMeta?.lastError === null || listMeta?.lastError === undefined;
     listError.textContent = listError.hidden ? "" : PageTextConstants.LIST_SYNC_FAILED(String(listMeta?.lastError));
@@ -79,7 +80,7 @@ async function renderFeedbackStatus(): Promise<void> {
         feedbackStatus.textContent = PageTextConstants.FEEDBACK_OFF;
         feedbackStatus.className = "";
     } else if (pauserState !== undefined && pauserState.pausedUntil > Date.now()) {
-        feedbackStatus.textContent = PageTextConstants.FEEDBACK_PAUSED(new Date(pauserState.pausedUntil).toLocaleString(), pauserState.reason);
+        feedbackStatus.textContent = PageTextConstants.FEEDBACK_PAUSED(new Date(pauserState.pausedUntil).toLocaleString(userLocales), pauserState.reason);
         feedbackStatus.className = "error";
     } else {
         feedbackStatus.textContent = __FEEDSCR_LIVE_FEEDBACK__ ? PageTextConstants.FEEDBACK_ON(waitingCount) : PageTextConstants.FEEDBACK_DRY_RUN(waitingCount);
