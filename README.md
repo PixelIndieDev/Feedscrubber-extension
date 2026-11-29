@@ -1,1 +1,23 @@
-# Feedscrubber-extension
+# Feedscrubber (extension)
+
+Feedscrubber cleans AI-generated videos and music out of your YouTube and YouTube Music feeds.
+
+It uses a curated, public blocklist of AI channels to visually removes videos, shorts and songs from your feed. For Youtube Music, it also skips the song if a song from a channel on the blocklist starts playing. If a AI song is added to the play queue feed, then it gets removed from the queue by the extension.
+
+You can enable the **optional** automatic feedback sending setting. This setting sends YouTube's own "Not interested" and "Don't recommend channel" feedback requests on hidden items that have those options available. This way the algorithm gets the message of you not wanting AI generated content, causing less and less AI generated content to show up in your feed, eventually (hopefully) removing the need to have this extension installed.
+
+> [!IMPORTANT]
+> This extension, with automatic feedback sending enabled, sends requests to Youtube on your behalve. You have to manually enable that funtionally and if you have installed this extension, you are highly likely to want the automatic feedback sending. Youtube can see those requests as possible bot behavior, and possible act on those detections. I have personally not had any issues with this, but it is something to keep in your mind. **Use this extention at your own risk**.
+> If I get Youtube acting on this extension, then I will update this readme.
+
+## Options
+This extension has the following options:
+- Strictness mode (Strict, Balanced or Relaxed).
+    - The strictness mode controls how certain AI detections should be before they are removed from your feed.
+- A sync list button.
+    - The list updates automatically, but the button gives a manual refresh option.
+
+## Why does this exist?
+I got annoyed by the amount of AI music and video's and I kept needing to manually press "Not interested" and "Don't recommend channel" for each item. There already exist multiple AI slop blocker extensions, but I couldn't find an extension that also included the feedback requests feature, so that why this extension exists. I build it for personal use, but this extension might also be wanted by other users. It is a bit niche, but there probaly exist some users who are searching for this niche version of an AI slop blocker.
+
+*Feedscrubber is not affiliated with YouTube, Youtube Music or Google.*
