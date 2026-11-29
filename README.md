@@ -14,6 +14,8 @@ You can enable the **optional** automatic feedback sending setting. This setting
 This extension has the following options:
 - Strictness mode (Strict, Balanced or Relaxed).
     - The strictness mode controls how certain AI detections should be before they are removed from your feed.
+- Feedback sending checkbox.
+    - This checkbox enables the optional automatic feedback sending.
 - A sync list button.
     - The list updates automatically, but the button gives a manual refresh option.
 
