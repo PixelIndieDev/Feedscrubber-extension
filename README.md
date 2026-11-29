@@ -7,8 +7,18 @@ It uses a curated, public blocklist of AI channels to visually removes videos, s
 You can enable the **optional** automatic feedback sending setting. This setting sends YouTube's own "Not interested" and "Don't recommend channel" feedback requests on hidden items that have those options available. This way the algorithm gets the message of you not wanting AI generated content, causing less and less AI generated content to show up in your feed, eventually (hopefully) removing the need to have this extension installed.
 
 > [!IMPORTANT]
-> This extension, with automatic feedback sending enabled, sends requests to Youtube on your behalve. You have to manually enable that functionality and if you have installed this extension, you are highly likely to want the automatic feedback sending. The requests are the same send by manually pressing "Not interested" and "Don't recommend channel", but Youtube could possibly see those requests as bot behavior when send by an extension, and possible act on those detections. I have personally not had any issues with this, but it is something to keep in your mind. **Use this extention at your own risk**.
+> This extension, with automatic feedback sending enabled, sends requests to Youtube on your behalve. You have to manually enable that functionality and if you have installed this extension, you are highly likely to want the automatic feedback sending. The requests are the same send by manually pressing "Not interested" and "Don't recommend channel", but Youtube could possibly see those requests as bot behavior when send by an extension, and possible act on those detections. I have personally not had any issues with this, but it is something to keep in your mind. 
+>
+> **Use this extention at your own risk**.
+>
 > If I get Youtube acting on this extension, then I will update this readme.
+
+## Install the extension!
+### Chrome
+Coming... (In verification)
+
+### Firefox
+Coming... (In verification)
 
 ## Options
 This extension has the following options:
