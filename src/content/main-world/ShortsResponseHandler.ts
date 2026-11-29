@@ -1,10 +1,14 @@
+import { InnerTubeFormatConstants } from "./constants/InnerTubeFormatConstants";
 import { PlayerDataParser } from "./helpers/PlayerDataParser";
 import type { MainWorldPageConnector } from "./MainWorldPageConnector";
 import type { VisualsWalker } from "./VisualsWalker";
 import type { ShortsController } from "./ShortsController";
+import type { ExtractedItem } from "../../shared/structs/ExtractedItemStruct";
 import type { ExtractionResult } from "../../shared/structs/ExtractionResultStruct";
 
 export class ShortsResponseHandler {
+    private readonly seenShorts = new Map<string, ExtractedItem>();
+
     constructor(private readonly visualsWalker: VisualsWalker, private readonly pageConnector: MainWorldPageConnector, private readonly shortsController: ShortsController) {
         
     }
@@ -17,17 +21,8 @@ export class ShortsResponseHandler {
             return;
         }
 
-        const checkedExtraction: ExtractionResult = { items: checkedItems, usernameChannels: walkResult.extraction.usernameChannels };
-        const blockedItemIndexes = await this.pageConnector.requestFindings(checkedExtraction) ?? [];
-        const blockedVideoIds: string[] = [];
-        for (const itemIndex of blockedItemIndexes) {
-            const videoId = checkedItems[itemIndex]?.videoId;
-            if (videoId !== null && videoId !== undefined) {
-                blockedVideoIds.push(videoId);
-            }
-        }
-        this.shortsController.rememberBlockedShorts(blockedVideoIds);
-
+        this.rememberSeenShorts(checkedItems);
+        const blockedVideoIds = await this.checkShorts({ items: checkedItems, usernameChannels: walkResult.extraction.usernameChannels });
         if (__FEEDSCR_DEV__ && blockedVideoIds.length > 0) {
             console.debug(`[feedscr] ${endpoint}: ${blockedVideoIds.length} blocked Shorts, skipped when they play`);
         }
@@ -38,7 +33,36 @@ export class ShortsResponseHandler {
         if (playerItem === null || playerItem.videoId === null) {
             return;
         }
-        const playerExtraction: ExtractionResult = { items: [playerItem], usernameChannels: [] };
-        if ((await this.pageConnector.requestFindings(playerExtraction))?.includes(0)) this.shortsController.rememberBlockedShorts([playerItem.videoId]);
+        this.rememberSeenShorts([playerItem]);
+        await this.checkShorts({ items: [playerItem], usernameChannels: [] });
+    }
+
+    async recheckSeenShorts(): Promise<void> {
+        if (this.seenShorts.size > 0) await this.checkShorts({ items: [...this.seenShorts.values()], usernameChannels: [] });
+    }
+
+    private rememberSeenShorts(items: readonly ExtractedItem[]): void {
+        for (const item of items) {
+            if (item.videoId === null || item.channelIds.length === 0) continue;
+            this.seenShorts.delete(item.videoId);
+            this.seenShorts.set(item.videoId, item);
+            if (this.seenShorts.size > InnerTubeFormatConstants.SHORTS_REMEMBERED_LIMIT) {
+                const oldestVideoId = this.seenShorts.keys().next().value;
+                if (oldestVideoId !== undefined) this.seenShorts.delete(oldestVideoId);
+            }
+        }
+    }
+
+    private async checkShorts(extraction: ExtractionResult): Promise<string[]> {
+        const blockedItemIndexes = await this.pageConnector.requestFindings(extraction) ?? [];
+        const blockedVideoIds: string[] = [];
+        for (const itemIndex of blockedItemIndexes) {
+            const videoId = extraction.items[itemIndex]?.videoId;
+            if (videoId !== null && videoId !== undefined) {
+                blockedVideoIds.push(videoId);
+            }
+        }
+        this.shortsController.rememberBlockedShorts(blockedVideoIds);
+        return blockedVideoIds;
     }
 }

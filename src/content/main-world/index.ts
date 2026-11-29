@@ -33,6 +33,7 @@ const shortsResponseHandler = new ShortsResponseHandler(visualsWalker, pageConne
 function recheckAfterFindingsChange(): void {
     if (!onMusic) {
         shortsController.forgetBlockedShorts();
+        AsyncFailureHelper.runSafely(shortsResponseHandler.recheckSeenShorts(), "recheckSeenShorts");
         return;
     }
     if (__FEEDSCR_DEV__) console.debug("[feedscr] blocklist or subscriptions changed, checking the queue and the playing track again");

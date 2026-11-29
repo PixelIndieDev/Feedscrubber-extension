@@ -17,11 +17,12 @@ export class InnerTubeFormatConstants {
     static readonly PLAYER_NEXT_BUTTON_SELECTOR = "#movie_player .ytp-next-button";
     static readonly SHORTS_CHECK_INTERVAL_MILLISEC = 400;
     static readonly SHORTS_REMEMBERED_LIMIT = 512;
+    static readonly MOBILE_NEXT_SHORT_EVENT = "navigate-next-short-event";
     static readonly SHORTS_AUTOMATED_GESTURE = "INTERACTION_LOGGING_GESTURE_TYPE_AUTOMATED";
     static readonly REEL_ENDPOINTS: ReadonlySet<string> = new Set(["reel/reel_watch_sequence", "reel/reel_item_watch"]);
     static readonly REMOVAL_ENDPOINTS: ReadonlySet<string> = new Set(["browse", "next", "search", "get_watch"]);
     static readonly REMOVAL_BROWSE_IDS: ReadonlySet<string> = new Set(["FEwhat_to_watch", "FEmusic_home", "FEmusic_explore"]);
-    static readonly REMOVABLE_ITEM_TYPES: ReadonlySet<string> = new Set(["lockupViewModel", "videoRenderer", "shortsLockupViewModel", "channelRenderer", "endScreenVideoRenderer", "musicResponsiveListItemRenderer", "musicTwoRowItemRenderer"]);
+    static readonly REMOVABLE_ITEM_TYPES: ReadonlySet<string> = new Set(["lockupViewModel", "videoRenderer", "videoWithContextRenderer", "shortsLockupViewModel", "channelRenderer", "endScreenVideoRenderer", "musicResponsiveListItemRenderer", "musicTwoRowItemRenderer"]);
     static readonly SUBSCRIPTION_PAGE_LIMIT = 32;
     static readonly SUBSCRIPTIONS_PAGE_PATH = "/feed/channels";
     static readonly QUEUE_WRAPPER_VIDEO_ID_PATHS: readonly (readonly string[])[] = [["primaryRenderer", "playlistPanelVideoRenderer", "videoId"], ["counterpart", "0", "counterpartRenderer", "playlistPanelVideoRenderer", "videoId"]];
@@ -30,8 +31,8 @@ export class InnerTubeFormatConstants {
     static readonly MUSIC_SUBSCRIPTIONS_BROWSE_ID = "FEmusic_library_corpus_artists";
     static readonly MUSIC_SUBSCRIPTIONS_PARAMS = "ggMCCAU%3D";
     static readonly SKIPPED_KEYS: ReadonlySet<string> = new Set(["responseContext", "topbar", "engagementPanels", "frameworkUpdates", "playerResponse"]);
-    static readonly ITEM_VIDEO_ID_PATHS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([["lockupViewModel", ["contentId"]], ["videoRenderer", ["videoId"]], ["shortsLockupViewModel", ["onTap", "innertubeCommand", "reelWatchEndpoint", "videoId"]], ["endScreenVideoRenderer", ["videoId"]], ["channelRenderer", []], ["reelPlayerOverlayRenderer", []], ["musicResponsiveListItemRenderer", ["overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer", "playNavigationEndpoint", "watchEndpoint", "videoId"]], ["musicTwoRowItemRenderer", ["navigationEndpoint", "watchEndpoint", "videoId"]], ["playlistPanelVideoRenderer", ["videoId"]]]);
-    static readonly NOT_INTERESTED_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "HIDE", shortsLockupViewModel: "HIDE", reelPlayerOverlayRenderer: "HIDE", musicResponsiveListItemRenderer: "NOT_INTERESTED", musicTwoRowItemRenderer: "NOT_INTERESTED" };
-    static readonly DONT_RECOMMEND_CHANNEL_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "REMOVE", reelPlayerOverlayRenderer: "X_CIRCLE", musicResponsiveListItemRenderer: "REMOVE_CIRCLE", musicTwoRowItemRenderer: "REMOVE_CIRCLE" };
+    static readonly ITEM_VIDEO_ID_PATHS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([["lockupViewModel", ["contentId"]], ["videoRenderer", ["videoId"]], ["videoWithContextRenderer", ["videoId"]], ["shortsLockupViewModel", ["onTap", "innertubeCommand", "reelWatchEndpoint", "videoId"]], ["endScreenVideoRenderer", ["videoId"]], ["channelRenderer", []], ["reelPlayerOverlayRenderer", []], ["musicResponsiveListItemRenderer", ["overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer", "playNavigationEndpoint", "watchEndpoint", "videoId"]], ["musicTwoRowItemRenderer", ["navigationEndpoint", "watchEndpoint", "videoId"]], ["playlistPanelVideoRenderer", ["videoId"]]]);
+    static readonly NOT_INTERESTED_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "HIDE", videoWithContextRenderer: "HIDE", shortsLockupViewModel: "HIDE", reelPlayerOverlayRenderer: "HIDE", musicResponsiveListItemRenderer: "NOT_INTERESTED", musicTwoRowItemRenderer: "NOT_INTERESTED" };
+    static readonly DONT_RECOMMEND_CHANNEL_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "REMOVE", videoWithContextRenderer: "REMOVE", reelPlayerOverlayRenderer: "X_CIRCLE", musicResponsiveListItemRenderer: "REMOVE_CIRCLE", musicTwoRowItemRenderer: "REMOVE_CIRCLE" };
     static readonly MAX_WALK_DEPTH = 128;
 }

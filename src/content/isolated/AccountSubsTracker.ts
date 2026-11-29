@@ -17,6 +17,7 @@ export class AccountSubsTracker {
     private tabReadyIdentityKey: string | null = null;
     private staleRefreshPending = false;
     private readonly onMusic = location.hostname === "music.youtube.com";
+    private readonly readsYTSubsInBackground = location.hostname !== "www.youtube.com";
 
     constructor(private readonly subsSaving: SubsSaving, private readonly findingsService: FindingsService, private readonly feedbackCollector: FeedbackCollector, private readonly runtime: RuntimeAccessor, private readonly onSubsReloaded: () => void, private readonly requestSubs: (scope: SubsScope) => void) {
         
@@ -39,10 +40,10 @@ export class AccountSubsTracker {
         this.feedbackReadyIdentityKey = null;
         await this.reloadSubs();
         const scope = this.onMusic ? SubsScope.MUSIC : SubsScope.YOUTUBE;
-        if (this.currentIdentityKey !== null && await this.subsSaving.claimSyncIfDue(this.currentIdentityKey, scope)) {
+        if (this.currentIdentityKey !== null && (scope === SubsScope.MUSIC || !this.readsYTSubsInBackground) && await this.subsSaving.claimSyncIfDue(this.currentIdentityKey, scope)) {
             this.requestSubs(scope);
         }
-        if (this.onMusic && this.currentIdentityKey !== null && await this.subsSaving.claimPageReadIfDue(this.currentIdentityKey)) {
+        if (this.readsYTSubsInBackground && this.currentIdentityKey !== null && await this.subsSaving.claimPageReadIfDue(this.currentIdentityKey)) {
             AsyncFailureHelper.runSafely(this.readYTSubsInBackground(this.currentIdentityKey), "readYTSubsInBackground");
         }
     }
@@ -113,16 +114,16 @@ export class AccountSubsTracker {
             this.requestSubs(SubsScope.MUSIC);
         }
 
-        if (loadedSubs.ytStale && !this.onMusic && await this.subsSaving.claimSyncIfDue(identityKey, SubsScope.YOUTUBE)) {
+        if (loadedSubs.ytStale && !this.readsYTSubsInBackground && await this.subsSaving.claimSyncIfDue(identityKey, SubsScope.YOUTUBE)) {
             if (__FEEDSCR_DEV__) console.debug("[feedscr] subscriptions changed, refreshing the www.youtube.com subscriptions");
             this.requestSubs(SubsScope.YOUTUBE);
         }
 
-        if (loadedSubs.ytStale && this.onMusic && await this.subsSaving.claimPageReadIfDue(identityKey)) {
+        if (loadedSubs.ytStale && this.readsYTSubsInBackground && await this.subsSaving.claimPageReadIfDue(identityKey)) {
             AsyncFailureHelper.runSafely(this.readYTSubsInBackground(identityKey), "readYTSubsInBackground");
         }
 
-        if (this.onMusic ? await this.subsSaving.isChangeRefreshPending(identityKey, SubsScope.MUSIC, false) || await this.subsSaving.isChangeRefreshPending(identityKey, SubsScope.YOUTUBE, true) : await this.subsSaving.isChangeRefreshPending(identityKey, SubsScope.YOUTUBE, false)) {
+        if ((this.onMusic && await this.subsSaving.isChangeRefreshPending(identityKey, SubsScope.MUSIC, false)) || await this.subsSaving.isChangeRefreshPending(identityKey, SubsScope.YOUTUBE, this.readsYTSubsInBackground)) {
             this.scheduleStaleRefresh(identityKey, SubsConstants.CHANGE_REFRESH_GAP_SEC);
         }
     }

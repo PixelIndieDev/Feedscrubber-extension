@@ -41,7 +41,7 @@ export class ShortsController {
 
     private skipBlockedShort(): void {
         if (!location.pathname.startsWith(InnerTubeFormatConstants.SHORTS_PAGE_PREFIX)) return;
-        const shortsPlayer = document.querySelector("#shorts-player") as { getVideoData?: () => { video_id?: unknown } } | null;
+        const shortsPlayer = document.querySelector("#shorts-player, shorts-video #movie_player") as { getVideoData?: () => { video_id?: unknown } } | null;
         const playingVideoId = typeof shortsPlayer?.getVideoData === "function" ? shortsPlayer.getVideoData().video_id : undefined;
         if (typeof playingVideoId !== "string" || !this.blockedVideoIds.has(playingVideoId) || playingVideoId === this.enteredVideoId || playingVideoId === this.skippedVideoId) {
             return;
@@ -51,8 +51,10 @@ export class ShortsController {
         const shortsPage = document.querySelector("ytd-shorts") as { handleNextButtonClick?: (event: undefined, gestureType: string) => unknown } | null;
         if (typeof shortsPage?.handleNextButtonClick === "function") {
             AsyncFailureHelper.runSafely(Promise.resolve(shortsPage.handleNextButtonClick(undefined, InnerTubeFormatConstants.SHORTS_AUTOMATED_GESTURE)), "handleNextButtonClick");
-        } else {
+        } else if (shortsPage !== null) {
             (document.querySelector("#navigation-button-down button") as HTMLElement | null)?.click();
+        } else {
+            window.dispatchEvent(new Event(InnerTubeFormatConstants.MOBILE_NEXT_SHORT_EVENT));
         }
         if (__FEEDSCR_DEV__) console.debug(`[feedscr] skipped blocked Short ${playingVideoId}`);
     }
