@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Feedscrubber",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Hides AI-generated videos and channels on YouTube and YouTube Music using a blocklist, with optional automatic feedback requests.",
   "minimum_chrome_version": "121",
   "incognito": "not_allowed",
