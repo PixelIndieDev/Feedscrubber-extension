@@ -2,15 +2,16 @@
   "manifest_version": 3,
   "name": "Feedscrubber",
   "version": "1.0.0",
-  "description": "Hides AI-generated videos and channels on YouTube and YouTube Music using a curated blocklist, with optional automatic feedback send to YouTube.",
+  "description": "Hides AI-generated videos and channels on YouTube and YouTube Music using a curated blocklist, with optional automatic feedback sent to YouTube.",
   "minimum_chrome_version": "121",
+  "incognito": "not_allowed",
   "browser_specific_settings": {
     "gecko": {
       "id": "feedscrubber@pixelindiedev",
       "strict_min_version": "140.0",
       "data_collection_permissions": {
         "required": [
-          "none"
+          "websiteContent"
         ]
       }
     }
