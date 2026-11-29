@@ -1,5 +1,7 @@
 # Feedscrubber (extension)
 
+![Feedscrubber icon](/icons/icon-128.png)
+
 Feedscrubber cleans AI-generated videos and music out of your YouTube and YouTube Music feeds.
 
 It uses a curated, public blocklist of AI channels to visually removes videos, shorts and songs from your feed. For Youtube Music, it also skips the song if a song from a channel on the blocklist starts playing. If a AI song is added to the play queue feed, then it gets removed from the queue by the extension.
@@ -28,6 +30,8 @@ This extension has the following options:
     - This checkbox enables the optional automatic feedback sending.
 - A sync list button.
     - The list updates automatically, but the button gives a manual refresh option.
+
+![Feedscrubber popup](/readme_assets/feedscrubber_image_store.png)
 
 ## Why does this exist?
 I got annoyed by the amount of AI music and video's and I kept needing to manually press "Not interested" and "Don't recommend channel" for each item. There already exist multiple AI slop blocker extensions, but I couldn't find an extension that also included the feedback requests feature, so that why this extension exists. I build it for personal use, but this extension might also be wanted by other users. It is a bit niche, but there probaly exist some users who are searching for this niche version of an AI slop blocker.
