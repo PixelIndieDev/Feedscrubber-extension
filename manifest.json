@@ -14,6 +14,9 @@
           "websiteContent"
         ]
       }
+    },
+    "gecko_android": {
+      "strict_min_version": "142.0"
     }
   },
   "icons": {
@@ -29,6 +32,7 @@
   ],
   "host_permissions": [
     "https://www.youtube.com/*",
+    "https://m.youtube.com/*",
     "https://music.youtube.com/*"
   ],
   "background": {
@@ -42,6 +46,7 @@
     {
       "matches": [
         "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
         "https://music.youtube.com/*"
       ],
       "js": [
@@ -53,6 +58,7 @@
     {
       "matches": [
         "https://www.youtube.com/*",
+        "https://m.youtube.com/*",
         "https://music.youtube.com/*"
       ],
       "js": [
