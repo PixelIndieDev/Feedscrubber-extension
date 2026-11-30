@@ -16,8 +16,7 @@ You can enable the **optional** automatic feedback sending setting. This setting
 > If I get Youtube acting on this extension, then I will update this readme.
 
 ## Install the extension!
-### Chrome
-Coming... (In verification)
+### Chrome https://chromewebstore.google.com/detail/cdliekdkhlhoinjmigbhlhhnicfhkfcd?utm_source=item-share-cp
 
 ### Firefox
 Coming... (In verification)
