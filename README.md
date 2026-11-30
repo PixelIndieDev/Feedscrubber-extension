@@ -16,7 +16,8 @@ You can enable the **optional** automatic feedback sending setting. This setting
 > If I get Youtube acting on this extension, then I will update this readme.
 
 ## Install the extension!
-### Chrome [![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20FeedScrubber-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/feedscrubber/cdliekdkhlhoinjmigbhlhhnicfhkfcd)
+### Chrome 
+[![Chrome Web Store](https://img.shields.io/badge/Chrome%20Web%20Store-Install%20FeedScrubber-4285F4?logo=googlechrome&logoColor=white)](https://chromewebstore.google.com/detail/feedscrubber/cdliekdkhlhoinjmigbhlhhnicfhkfcd)
 
 ### Firefox
 Coming... (In verification)
