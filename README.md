@@ -4,7 +4,7 @@
 
 Feedscrubber cleans AI-generated videos and music out of your YouTube and YouTube Music feeds.
 
-It uses a curated, public blocklist of AI channels to visually removes videos, shorts and songs from your feed. For Youtube Music, it also skips the song if a song from a channel on the blocklist starts playing. If a AI song is added to the play queue feed, then it gets removed from the queue by the extension. The blocklists stores the channel ids, so a channel name change won't invalidate entries on the list.
+It uses a curated, public blocklist of AI channels to visually removes videos, shorts and songs from your feed. For Youtube Music, it also skips the song if a song from a channel on the blocklist starts playing. If a AI song is added to the play queue feed, then it gets removed from the queue by the extension. The blocklist stores the channel ids, so a channel name change won't invalidate entries on the list.
 
 You can enable the **optional** automatic feedback sending setting. This setting sends YouTube's own "Not interested" and "Don't recommend channel" feedback requests on hidden items that have those options available. This way the algorithm gets the message of you not wanting AI generated content, causing less and less AI generated content to show up in your feed, eventually (hopefully) removing the need to have this extension installed.
 
@@ -12,8 +12,6 @@ You can enable the **optional** automatic feedback sending setting. This setting
 > This extension, with automatic feedback sending enabled, sends requests to Youtube on your behalve. You have to manually enable that functionality and if you have installed this extension, you are highly likely to want the automatic feedback sending. The requests are the same send by manually pressing "Not interested" and "Don't recommend channel", but Youtube could possibly see those requests as bot behavior when send by an extension, and possible act on those detections. I have personally not had any issues with this, but it is something to keep in your mind. 
 >
 > **Use this extention at your own risk**.
->
-> If Youtube starts acting on this extension, I will update this readme.
 
 ## Install the extension!
 ### Chrome 
