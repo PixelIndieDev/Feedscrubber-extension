@@ -13,7 +13,7 @@ You can enable the **optional** automatic feedback sending setting. This setting
 >
 > **Use this extention at your own risk**.
 >
-> If I get Youtube acting on this extension, then I will update this readme.
+> If Youtube starts acting on this extension, I will update this readme.
 
 ## Install the extension!
 ### Chrome 
