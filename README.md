@@ -4,7 +4,7 @@
 
 Feedscrubber cleans AI-generated videos and music out of your YouTube and YouTube Music feeds.
 
-It uses a curated, public blocklist of AI channels to visually removes videos, shorts and songs from your feed. For Youtube Music, it also skips the song if a song from a channel on the blocklist starts playing. If a AI song is added to the play queue feed, then it gets removed from the queue by the extension.
+It uses a curated, public blocklist of AI channels to visually removes videos, shorts and songs from your feed. For Youtube Music, it also skips the song if a song from a channel on the blocklist starts playing. If a AI song is added to the play queue feed, then it gets removed from the queue by the extension. The blocklists stores the channel ids, so a channel name change won't invalidate entries on the list.
 
 You can enable the **optional** automatic feedback sending setting. This setting sends YouTube's own "Not interested" and "Don't recommend channel" feedback requests on hidden items that have those options available. This way the algorithm gets the message of you not wanting AI generated content, causing less and less AI generated content to show up in your feed, eventually (hopefully) removing the need to have this extension installed.
 
