@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-01T17:59:10Z",
+  "generatedAt": "2026-12-01T19:49:47Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70145,6 +70145,13 @@
     {"id":"UCvRHjh0UcNlUyDl3wMk5iGg","usrn":"@DoodiDum","conf":60},
     {"id":"UCoDp1ykYk6ubzWhdXfgW4rw","usrn":"@MakeTechFuture","conf":60},
     {"id":"UCqUyE0GB1heTwJL7jKRhffQ","usrn":"@RushMiniDrama","conf":60},
-    {"id":"UC8cVdTHZA84M_smVwvI0CBQ","usrn":"@Indeceptions","conf":60}
+    {"id":"UC8cVdTHZA84M_smVwvI0CBQ","usrn":"@Indeceptions","conf":60},
+    {"id":"UCXX645iDZyfVFjkAYS1YLcw","conf":95},
+    {"id":"UCNHsltcqUcbt6C05Ck5Qr8g","conf":95},
+    {"id":"UCoauWuDStt1hxdPolddlCEw","usrn":"@Mindmathhh","conf":95},
+    {"id":"UC3XNGXTxAwtG2yO_Up2-ZMw","usrn":"@michaeldhemerson","conf":95},
+    {"id":"UCfvjPKqGU49RQuE8c9-2eSw","usrn":"@CR33PIA","conf":60},
+    {"id":"UC9FCbOYPZl6QhXgxj_MGRkw","usrn":"@FranklinEh","conf":60},
+    {"id":"UCjmvc2LaHMbGkUkUERZoSrA","usrn":"@theubcaiguy","conf":60}
   ]
 }
