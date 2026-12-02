@@ -34,4 +34,10 @@ This extension has the following options:
 ## Why does this exist?
 I got annoyed by the amount of AI music and video's and I kept needing to manually press "Not interested" and "Don't recommend channel" for each item. There already exist multiple AI slop blocker extensions, but I couldn't find an extension that also included the feedback requests feature, so that why this extension exists. I build it for personal use, but this extension might also be wanted by other users. It is a bit niche, but there probaly exist some users who are searching for this niche version of an AI slop blocker.
 
+## Blocklist usage
+You are allowed to use the blocklist data via
+> https://raw.githubusercontent.com/PixelIndieDev/Feedscrubber-extension/refs/heads/main/blockLists/blocklist.json
+
+------------
+
 *Feedscrubber is not affiliated with YouTube, Youtube Music or Google.*
