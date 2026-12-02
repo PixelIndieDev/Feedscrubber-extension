@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T19:53:53Z",
+  "generatedAt": "2026-12-02T19:55:22Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70159,6 +70159,10 @@
     {"id":"UClpkUMAm6FDf3aLpLpL5cug","usrn":"@BeckettAi","conf":100},
     {"id":"UCoNT2XSzaJJdwze_0wuS01A","usrn":"@CocoDream-coco","conf":99},
     {"id":"UCR34ZCsIARHqtvOIHTf0VwQ","usrn":"@mimdreambox","conf":98},
-    {"id":"UCilPIl-SwFbtsoH8WLnvlfA","usrn":"@AAvfx","conf":88}
+    {"id":"UCilPIl-SwFbtsoH8WLnvlfA","usrn":"@AAvfx","conf":88},
+    {"id":"UCch0OpVUR4hm0mjyg0UGUXA","usrn":"@itsravynn","conf":95},
+    {"id":"UCsE9l915n4ORgicV-kfrTAQ","usrn":"@linesothin","conf":60},
+    {"id":"UCHez9Bqrgf33iRH9EFeFQ8g","usrn":"@greywindband","conf":60},
+    {"id":"UCeQAoHKU91pLOCTVk7DyfdA","usrn":"@evaunderfire","conf":60}
   ]
 }
