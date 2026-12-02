@@ -47,6 +47,8 @@ Each entry in the blocklist contains the following fields:
 - `usrn` (optional): The username captured at the moment the ID was added.
 - `conf`: The confidence level for the entry. For example, `95%` means there is a 95% chance the channel is AI-generated.
 
+The blocklist is updated through manual additions, but primarily relies on automated detection. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. The blocklist is probably one of the most complete AI channel lists.
+
 ------------
 
 *Feedscrubber is not affiliated with YouTube, Youtube Music or Google.*
