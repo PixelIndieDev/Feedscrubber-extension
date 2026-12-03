@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T15:22:11Z",
+  "generatedAt": "2026-12-03T15:41:13Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70299,6 +70299,13 @@
     {"id":"UC9rrySU3QYjcfHS4P9GOzlg","usrn":"@AhmedAITutorials","conf":99},
     {"id":"UCAsrq-RaIDTtSH929zIWWCg","usrn":"@Tonefield-i9p","conf":98},
     {"id":"UCfyOwoPAWpl_i9dJHcNzqRQ","usrn":"@mostafamost-w4d","conf":91},
-    {"id":"UCnUn7dfUxJWtQ_0iYLu_HXA","usrn":"@VXoriginals","conf":99}
+    {"id":"UCnUn7dfUxJWtQ_0iYLu_HXA","usrn":"@VXoriginals","conf":99},
+    {"id":"UCkEj6ePNBpVtBz3-uNh54yg","usrn":"@OfficialSteffenMiro","conf":100},
+    {"id":"UCj3ZgQRSHhjrhpfEu47rJUA","conf":88},
+    {"id":"UCoLkl5BqGajdOq814nA9KdQ","usrn":"@NikandrSurkov","conf":100},
+    {"id":"UCKBWKciDvrkQgrwJZvOqwfg","usrn":"@ChickenBananaOfficial","conf":98},
+    {"id":"UCeepBVc08pwpymSh6rUFvDQ","usrn":"@aimusicpreneur","conf":100},
+    {"id":"UC9If3k7cPxjcxsYzOS-jUVA","conf":99},
+    {"id":"UCycDFnpMeWzaITQSD1dWsOA","usrn":"@CultCinemaClassics","conf":74}
   ]
 }
