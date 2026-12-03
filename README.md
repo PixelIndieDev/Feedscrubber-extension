@@ -1,6 +1,6 @@
 # Feedscrubber | Block AI Content on YouTube & Auto-Send "Not Interested" Feedback
 
-![Feedscrubber icon](/icons/icon-128.png)
+![Feedscrubber icon](/icons/icon-128.png) 
 
 Feedscrubber is a browser extension that cleans/removes AI-Generated videos and AI music from your feed and automatically sends "Not interested" and "Don't recommend channel" requests to Youtube.
 
@@ -39,6 +39,8 @@ This extension has the following settings:
 I got annoyed by the amount of AI music and video's and I kept needing to manually press "Not interested" and "Don't recommend channel" for each item. There already exist multiple AI slop blocker extensions, but I couldn't find an extension that also included the feedback requests feature, so that why this extension exists. I build it for personal use, but this extension might also be wanted by other users. It is a bit niche, but there probaly exist some users who are searching for this niche version of an AI slop blocker.
 
 ## Public AI Channel Blocklist JSON
+[![Channels on the blocklist](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPixelIndieDev%2FFeedscrubber-extension%2Frefs%2Fheads%2Fmain%2FblockLists%2Fblocklist.json&query=%24.channels.length&label=Channels%20on%20the%20blocklist&style=for-the-badge&logo=youtube&logoColor=white&color=0176bf)](https://raw.githubusercontent.com/PixelIndieDev/Feedscrubber-extension/refs/heads/main/blockLists/blocklist.json)
+
 You can access the blocklist data directly from:
 > https://raw.githubusercontent.com/PixelIndieDev/Feedscrubber-extension/refs/heads/main/blockLists/blocklist.json
 
