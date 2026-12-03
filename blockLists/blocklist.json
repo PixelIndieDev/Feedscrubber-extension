@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T16:51:09Z",
+  "generatedAt": "2026-12-03T17:21:54Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70479,6 +70479,26 @@
     {"id":"UC8EMqTJC_jaAZFeXQhCjTWw","usrn":"@ahl_alquran0","conf":69},
     {"id":"UCngKYQ8sTsJg_szZQJqM6bw","usrn":"@AlLawhAlMahfoud_Quran","conf":95},
     {"id":"UCP0nh2qPpKp4djOavMA2eKQ","usrn":"@NawaderElshiekhAbdulbasset","conf":62},
-    {"id":"UCnaU5CtZ_Z6o8zJg4kT5SJQ","usrn":"@quranicpeace1","conf":62}
+    {"id":"UCnaU5CtZ_Z6o8zJg4kT5SJQ","usrn":"@quranicpeace1","conf":62},
+    {"id":"UCijgPABsWQzBAl3c0vODISQ","usrn":"@AILovesYouMusic","conf":99},
+    {"id":"UCPBc8Tus1d_IrXGOE1229Tg","usrn":"@Takuya100English","conf":100},
+    {"id":"UCtkZ3q0pToNT7cH2U3vUp_g","usrn":"@AFROHOUSE-bub","conf":85},
+    {"id":"UC4kuaGo2iR4xL3RAnG2g_qw","usrn":"@TheBhavyaShah","conf":100},
+    {"id":"UCuSD6_-HRQpjA95nvlPZbVA","usrn":"@spofilmstudios","conf":88},
+    {"id":"UCO2TPdnAp4HBSoVm9SOyG7g","usrn":"@PineveilMeditation","conf":85},
+    {"id":"UC83iGbaOhZR8AWNYYNzSNjg","usrn":"@IndiaGlobalReview","conf":65},
+    {"id":"UCr1Wblf5JjPieoK-bhVu3yg","usrn":"@ragasoundscapes","conf":99},
+    {"id":"UCD8TyxNRbPU-nfKdYG007VA","usrn":"@echoesofhumanitymusicofficial","conf":100},
+    {"id":"UCx-Wbvkx1OTXmUp7Je0Zc0g","usrn":"@mantra-sutra-power","conf":99},
+    {"id":"UCRkzgtIwF1VhF-sC-0RNH6g","usrn":"@DivyshaktiBhajan","conf":98},
+    {"id":"UCV6Awg-QS6rBseHflYNBqjg","usrn":"@MahakaliSpiritual","conf":75},
+    {"id":"UCyqJY9ChyHrWwe6gGQkp95g","usrn":"@AmritBhajan15","conf":75},
+    {"id":"UCSb9y1QaNr0ivZuAy5gksbg","usrn":"@FaridoonShahryar","conf":88},
+    {"id":"UCrvG04V6wbOau6fVJI01OlQ","usrn":"@DRMNewsInternational","conf":73},
+    {"id":"UC_xSzdPbH31CfCv1F1hG29Q","usrn":"@Sacredplace","conf":75},
+    {"id":"UCkQ7zaUZ8Dpzc0cWEiTVbdw","usrn":"@SacredEnergyMantras","conf":100},
+    {"id":"UCyIZop5BzS1kzHzzQ9pjXUw","usrn":"@AnayaDevih","conf":99},
+    {"id":"UC-zEJNxJQtzAMiK_81C1owQ","usrn":"@firstselfietamil","conf":65},
+    {"id":"UCCo94lKhh_Jo4TiMYK3pVeA","usrn":"@Kaathadiclub","conf":69}
   ]
 }
