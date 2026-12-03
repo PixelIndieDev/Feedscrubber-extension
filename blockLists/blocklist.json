@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T12:03:20Z",
+  "generatedAt": "2026-12-03T12:20:16Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70194,6 +70194,9 @@
     {"id":"UCcx1ykUe6PyAa7Gyy46pLxg","usrn":"@RunaAndEirik","conf":75},
     {"id":"UCIkzl98KF9GrfQ4W51F21Cg","usrn":"@DreamLabSounds","conf":75},
     {"id":"UCSTYg4F6_X6Pesgv-N8PA8Q","conf":99},
-    {"id":"UCwE9GBVq2pOP7au2gRShNWQ","conf":96}
+    {"id":"UCwE9GBVq2pOP7au2gRShNWQ","conf":96},
+    {"id":"UCaph-NshdM9jRENIdQDFNHg","conf":99},
+    {"id":"UCd3h7Ro1AlyREmtDIX4ID-w","conf":100},
+    {"id":"UCqPAC7arwryJ1WugtuHzLsw","usrn":"@thesoulkitchensoulfulhouse","conf":99}
   ]
 }
