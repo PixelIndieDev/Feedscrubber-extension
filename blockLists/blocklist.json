@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T14:25:01Z",
+  "generatedAt": "2026-12-03T14:32:18Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70276,6 +70276,11 @@
     {"id":"UCrugn5E8Hv2hrtEZCoVCHGA","usrn":"@FlowixMusic","conf":67},
     {"id":"UCfzNLIBaJgNiWzy5wzPdlMw","usrn":"@Inspired_Beginnings","conf":75},
     {"id":"UCCKeW9Eq5Mp3JFaSpGsggkg","usrn":"@MusicfromtheFuture-i6g","conf":75},
-    {"id":"UCKyny8_RFioJDMB2_2S3DZw","usrn":"@NoirGentlemanClub","conf":100}
+    {"id":"UCKyny8_RFioJDMB2_2S3DZw","usrn":"@NoirGentlemanClub","conf":100},
+    {"id":"UCHsqGvQ1raui5TRvtWyJFnA","usrn":"@SATISFYINGASMR11-z5f","conf":100},
+    {"id":"UCHNEiXJh7txmocmT22_WQsQ","usrn":"@MasterAIFast","conf":100},
+    {"id":"UCy3TxhgefAznIDqK7S6Ejcw","usrn":"@WorkFocusAurora","conf":85},
+    {"id":"UC-iv8XxKKFuq_85QqZuBYDQ","usrn":"@NeuralFocusMusicOfficial","conf":73},
+    {"id":"UCMV19-YZo5lfHiEbwTmEQSw","usrn":"@Lila_2177","conf":75}
   ]
 }
