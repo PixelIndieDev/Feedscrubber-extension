@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T11:03:13Z",
+  "generatedAt": "2026-12-03T11:18:03Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70170,6 +70170,7 @@
     {"id":"UCEKndy_m0UI1TALDsivTDUg","usrn":"@EyeBibleOfficial","conf":98},
     {"id":"UCDP7N8hTTdy-LEXvDdi-2RQ","conf":99},
     {"id":"UCuggMmNwAqYzZpZXRzZ_KjQ","usrn":"@WarmCupJazz-j3c","conf":100},
-    {"id":"UCHnKMrX1PVrMACBIppytoRg","usrn":"@YourFocusSpace","conf":100}
+    {"id":"UCHnKMrX1PVrMACBIppytoRg","usrn":"@YourFocusSpace","conf":100},
+    {"id":"UCmZA9adljcpcWKjEZnIt3Xw","usrn":"@roiseyt","conf":85}
   ]
 }
