@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T17:21:54Z",
+  "generatedAt": "2026-12-03T17:46:20Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70499,6 +70499,17 @@
     {"id":"UCkQ7zaUZ8Dpzc0cWEiTVbdw","usrn":"@SacredEnergyMantras","conf":100},
     {"id":"UCyIZop5BzS1kzHzzQ9pjXUw","usrn":"@AnayaDevih","conf":99},
     {"id":"UC-zEJNxJQtzAMiK_81C1owQ","usrn":"@firstselfietamil","conf":65},
-    {"id":"UCCo94lKhh_Jo4TiMYK3pVeA","usrn":"@Kaathadiclub","conf":69}
+    {"id":"UCCo94lKhh_Jo4TiMYK3pVeA","usrn":"@Kaathadiclub","conf":69},
+    {"id":"UCpJD-evpOumNv58LMoUoevg","usrn":"@SanatanBhajanYT","conf":91},
+    {"id":"UCi13UbVAEb_e0cMKoOAHLpQ","usrn":"@iDreamLifeStyle","conf":85},
+    {"id":"UCZWq6JB1WSpTzNNA65XOVdw","usrn":"@frequencylabhealing","conf":98},
+    {"id":"UCn6bEy-09vbxNvRFNnucwtA","usrn":"@GinaKhabi","conf":98},
+    {"id":"UCZzhkT5UGb4_0ffDk0GHD-w","usrn":"@WorldThroughMusicJourney","conf":75},
+    {"id":"UCNkDPXimbdSR5D7amG7UetQ","usrn":"@CosmicMelodiesTherapy","conf":98},
+    {"id":"UCJEsChoIMcBaA9iHA26f_TA","usrn":"@faithvsfact-en","conf":75},
+    {"id":"UCJli4c8Dff9MmOJy4IfYFug","usrn":"@MantradePoder","conf":100},
+    {"id":"UCibTioNMg0pM-U8FGCTauxA","usrn":"@inner.secret","conf":100},
+    {"id":"UCawOvKdh1M7AD55bTFwOimA","usrn":"@EliseLorne","conf":98},
+    {"id":"UC9H4j0ixaZcTcpUwwazmlYA","usrn":"@BlushBetrayal","conf":65}
   ]
 }
