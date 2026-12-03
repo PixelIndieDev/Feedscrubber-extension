@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T16:43:33Z",
+  "generatedAt": "2026-12-03T16:51:09Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70471,6 +70471,14 @@
     {"id":"UCxGwqvxbIDOMklC8I45Gocg","usrn":"@TwoPathsYouTube","conf":83},
     {"id":"UC90AS4Q5-IfJ4b4KwpQTzrg","usrn":"@pastyroby","conf":85},
     {"id":"UCqr-RLgd-DVRLskzdnLVI1w","usrn":"@tarawihmakka","conf":91},
-    {"id":"UCw9Cb0xmyJ1HLuPmeFKVNkg","usrn":"@5SadaDigital2026","conf":98}
+    {"id":"UCw9Cb0xmyJ1HLuPmeFKVNkg","usrn":"@5SadaDigital2026","conf":98},
+    {"id":"UCGO7BlnWRJyZOraHqFptzHg","usrn":"@saoutalsmaa","conf":95},
+    {"id":"UClSnB6nf5rI0B5Ph2VIc3yQ","usrn":"@Haitham_aldokhin","conf":65},
+    {"id":"UCt2q-yViX-xRLjt3Si81EFQ","usrn":"@AbdulbasitOfficial","conf":95},
+    {"id":"UC-AoL_LHYLoP-4_p2ZGCNiA","usrn":"@Quran3agaba","conf":88},
+    {"id":"UC8EMqTJC_jaAZFeXQhCjTWw","usrn":"@ahl_alquran0","conf":69},
+    {"id":"UCngKYQ8sTsJg_szZQJqM6bw","usrn":"@AlLawhAlMahfoud_Quran","conf":95},
+    {"id":"UCP0nh2qPpKp4djOavMA2eKQ","usrn":"@NawaderElshiekhAbdulbasset","conf":62},
+    {"id":"UCnaU5CtZ_Z6o8zJg4kT5SJQ","usrn":"@quranicpeace1","conf":62}
   ]
 }
