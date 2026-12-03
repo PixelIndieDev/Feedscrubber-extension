@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T14:50:27Z",
+  "generatedAt": "2026-12-03T15:22:11Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70285,6 +70285,20 @@
     {"id":"UC2AEswiLl7VCCv-VQ-ssjjA","conf":99},
     {"id":"UCwzl3HhNKDH1aaQEjps-QQg","conf":100},
     {"id":"UC1O2y5AbaarHljB0cyjUMyQ","conf":99},
-    {"id":"UC4Tynk4srL5nK_u4AlY-RtQ","conf":99}
+    {"id":"UC4Tynk4srL5nK_u4AlY-RtQ","conf":99},
+    {"id":"UCLU9Ve1Ei3ggpBM6dSw1Cfg","conf":69},
+    {"id":"UCjeE8dd9icd3uk-cxMw4vDw","usrn":"@BramAndDot","conf":96},
+    {"id":"UC9G8pudynqnQ7zlamlwnGLA","usrn":"@AIMusic4Kids","conf":100},
+    {"id":"UC07fv60uLMFQi1SNsBueFpw","usrn":"@JoyFaithKids","conf":96},
+    {"id":"UC0-j1ZM8sk6yL5stCKdfUFw","usrn":"@AnnaEasyEnglish12","conf":91},
+    {"id":"UCpU6OFNjHiOKt4aFcPMadhg","usrn":"@abcnimations","conf":98},
+    {"id":"UCwUl101gH7IchwNo4TsTzDQ","usrn":"@windowlightstories","conf":75},
+    {"id":"UCGk0adAKKUgXSEk4vFHOQZw","usrn":"@Ellasworldkids","conf":96},
+    {"id":"UCM620ndPL9X67qy-zs3e8eA","usrn":"@Quizforkids.n","conf":73},
+    {"id":"UCjSZzBxwtpaTqcm5fWIE-eg","usrn":"@DistasteStudio","conf":99},
+    {"id":"UC9rrySU3QYjcfHS4P9GOzlg","usrn":"@AhmedAITutorials","conf":99},
+    {"id":"UCAsrq-RaIDTtSH929zIWWCg","usrn":"@Tonefield-i9p","conf":98},
+    {"id":"UCfyOwoPAWpl_i9dJHcNzqRQ","usrn":"@mostafamost-w4d","conf":91},
+    {"id":"UCnUn7dfUxJWtQ_0iYLu_HXA","usrn":"@VXoriginals","conf":99}
   ]
 }
