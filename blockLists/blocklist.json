@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-02T21:35:36Z",
+  "generatedAt": "2026-12-03T11:03:13Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70165,6 +70165,11 @@
     {"id":"UCHez9Bqrgf33iRH9EFeFQ8g","usrn":"@greywindband","conf":60},
     {"id":"UCeQAoHKU91pLOCTVk7DyfdA","usrn":"@evaunderfire","conf":60},
     {"id":"UCZjw3DbnHHw4_qjxo9ZBi0w","usrn":"@pihustories08","conf":95},
-    {"id":"UC3sB0c8mBRMZDRecXH5N8Vw","usrn":"@dullestmenalive","conf":95}
+    {"id":"UC3sB0c8mBRMZDRecXH5N8Vw","usrn":"@dullestmenalive","conf":95},
+    {"id":"UC_D2f6dCT_msNXxsrqhRteA","conf":94},
+    {"id":"UCEKndy_m0UI1TALDsivTDUg","usrn":"@EyeBibleOfficial","conf":98},
+    {"id":"UCDP7N8hTTdy-LEXvDdi-2RQ","conf":99},
+    {"id":"UCuggMmNwAqYzZpZXRzZ_KjQ","usrn":"@WarmCupJazz-j3c","conf":100},
+    {"id":"UCHnKMrX1PVrMACBIppytoRg","usrn":"@YourFocusSpace","conf":100}
   ]
 }
