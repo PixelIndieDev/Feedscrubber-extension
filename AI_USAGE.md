@@ -22,6 +22,7 @@ AI had access to a whole repository of context containing documentation, example
 5. **Build scripts:** The build script were written by AI.
 6. **Automated testing:** The AI did automated testing in his own environment with Youtube tabs. After each test it would give the results back and it used the tests to test his own suggestions before giving them to me.
 7. **Wording improvements:** AI assisted me with writing some of the text in parts of markdown documents. I'm not the best with words and tend to sometimes create illogical sentences that are hard to understand. AI assisted me with suggestions on how to improve the sentences.
+8. **Github issue templates:** AI wrote the issue templates this repository uses.
 
 ## What AI tools where not used for
 - AI did not plan out the extension on its own.

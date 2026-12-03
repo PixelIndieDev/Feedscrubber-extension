@@ -1,0 +1,71 @@
+name: Bug report
+description: Something in Feedscrubber is not working as expected
+labels: ["bug"]
+body:
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A short description of the problem.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Go to ...
+        2. Click ...
+        3. See error
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect to happen?
+    validations:
+      required: true
+  - type: dropdown
+    id: site
+    attributes:
+      label: Where does it happen?
+      options:
+        - YouTube
+        - YouTube Music
+        - Both
+    validations:
+      required: true
+  - type: dropdown
+    id: browser
+    attributes:
+      label: Browser
+      options:
+        - Chrome
+        - Firefox
+        - Edge
+        - Brave
+        - Other Chromium browser
+        - Other
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+      placeholder: e.g. 1.2.3
+    validations:
+      required: true
+  - type: dropdown
+    id: strictness
+    attributes:
+      label: Strictness setting
+      options:
+        - Strict
+        - Balanced
+        - Relaxed
+  - type: textarea
+    id: extra
+    attributes:
+      label: Extra context
+      description: Screenshots or console errors are helpful.
+      

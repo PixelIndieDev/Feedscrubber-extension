@@ -1,0 +1,39 @@
+name: Channel addition
+description: Suggest an AI-generated channel for the blocklist
+labels: ["channel addition"]
+body:
+  - type: input
+    id: channel
+    attributes:
+      label: Channel ID or username
+      description: Either works. A channel ID (starts with UC) or a username/handle (like @name). A link to the channel is fine too.
+      placeholder: UCxxxxxxxxxxxxxxxxxxxxxx or @channelname
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Why is this channel AI-generated?
+      description: Describe what makes you confident about it being AI-generated.
+    validations:
+      required: true
+  - type: dropdown
+    id: confidence
+    attributes:
+      label: How confident are you?
+      options:
+        - Certain (the channel states it or it is clearly AI)
+        - Very likely
+        - Probably
+    validations:
+      required: true
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checklist
+      options:
+        - label: I checked that this channel is not already in `blockLists/blocklist.json`
+          required: true
+        - label: The channel is mostly or entirely AI-generated content
+          required: true
+          

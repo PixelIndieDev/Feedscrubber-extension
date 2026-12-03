@@ -1,0 +1,36 @@
+name: False positive
+description: Feedscrubber hid or skipped something that is not AI-generated
+labels: ["false positive"]
+body:
+  - type: input
+    id: link
+    attributes:
+      label: Link to the channel
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it not AI-generated?
+      description: Anything that proves it.
+    validations:
+      required: true
+  - type: dropdown
+    id: strictness
+    attributes:
+      label: Strictness setting
+      options:
+        - Strict
+        - Balanced
+        - Relaxed
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Extension version
+  - type: input
+    id: browser
+    attributes:
+      label: Browser
+      placeholder: e.g. Firefox 140
