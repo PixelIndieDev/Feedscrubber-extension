@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T11:18:03Z",
+  "generatedAt": "2026-12-03T11:55:06Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70171,6 +70171,27 @@
     {"id":"UCDP7N8hTTdy-LEXvDdi-2RQ","conf":99},
     {"id":"UCuggMmNwAqYzZpZXRzZ_KjQ","usrn":"@WarmCupJazz-j3c","conf":100},
     {"id":"UCHnKMrX1PVrMACBIppytoRg","usrn":"@YourFocusSpace","conf":100},
-    {"id":"UCmZA9adljcpcWKjEZnIt3Xw","usrn":"@roiseyt","conf":85}
+    {"id":"UCmZA9adljcpcWKjEZnIt3Xw","usrn":"@roiseyt","conf":85},
+    {"id":"UC2ZKm56raoGv6gLMneftBxw","usrn":"@artificialalbums7","conf":95},
+    {"id":"UC6c6cGUhx3SHnlTtqUBuhyg","usrn":"@HitPause","conf":67},
+    {"id":"UCUWQ-ToTg5MgkHstL459Lyw","usrn":"@taskwavebeats","conf":100},
+    {"id":"UCgelKA3frfSI4WSnRr4b85A","usrn":"@FocusSanctuaryMusic","conf":100},
+    {"id":"UCf3t4KBva-z9KfIMjuW5Gaw","usrn":"@DriftASMR-n1t","conf":99},
+    {"id":"UCIaZtoRZtUli3WtBubbh-Cw","usrn":"@QuietMindStudio-d4m","conf":100},
+    {"id":"UC8UX-vlNPFH64oC6tlv3w5w","usrn":"@KingdomFreqOfficial","conf":75},
+    {"id":"UCuO966-zp5FgBO0K9MbE_bw","usrn":"@Afro_Whisper","conf":85},
+    {"id":"UCFepZ3DOQrBwhw__Dx9rlPw","usrn":"@SoulshineAfrobeat","conf":69},
+    {"id":"UC1u5jIHZhZyl02ynEg-u2-w","usrn":"@favornflowmelodies","conf":100},
+    {"id":"UCY_-ysx193lRJvtoWk_2QFg","usrn":"@No_Distractions1","conf":100},
+    {"id":"UC303P9rikUd1m5437y8xm3A","usrn":"@ZAYARAAFRODEEP","conf":99},
+    {"id":"UC9PSWV5WQTfkuFoPMPoYwAg","usrn":"@E.remixx","conf":100},
+    {"id":"UCkkm3Pfby3PDEHETSaNw2tA","usrn":"@AfroAfrica_official","conf":100},
+    {"id":"UCdspfFeJVpnENi-I8JcYldA","usrn":"@TurkicSoul123","conf":100},
+    {"id":"UCIs7An6JkJdoUpYLcbZwQuA","usrn":"@MORNINGAFFIRMBEATS","conf":100},
+    {"id":"UCSsru5AnFx7EQbaakgdocHA","usrn":"@Graciadonah","conf":75},
+    {"id":"UC-wfjmST6m_RSSwL94AcUkw","usrn":"@SacredVirvaya","conf":100},
+    {"id":"UCMSY8Wsq6EumjDJ6hbqguLA","usrn":"@AffirmationGirlDaily","conf":100},
+    {"id":"UCcx1ykUe6PyAa7Gyy46pLxg","usrn":"@RunaAndEirik","conf":75},
+    {"id":"UCIkzl98KF9GrfQ4W51F21Cg","usrn":"@DreamLabSounds","conf":75}
   ]
 }
