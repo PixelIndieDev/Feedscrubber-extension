@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T13:49:11Z",
+  "generatedAt": "2026-12-03T14:25:01Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -69411,7 +69411,7 @@
     {"id":"UCFzaz8GZVFSpy-7QkmxvRBw","usrn":"@BenchAuthority-t2y","conf":60},
     {"id":"UCCrew-wfuu5zDCllDnSfVsw","usrn":"@CrisisReportAussie","conf":60},
     {"id":"UCstWlNOaXFl18Y5Ud1jeXMg","usrn":"@NumonicLabs","conf":60},
-    {"id":"UCmu7IgWPUTBWQ2TcjVbAXZg","usrn":"@itsnataliefong","conf":60},
+    {"id":"UCmu7IgWPUTBWQ2TcjVbAXZg","usrn":"@itsnataliefong","conf":96},
     {"id":"UCZxAsuJDYxPYxs-cuHhBO4g","usrn":"@djmusizvezdata","conf":60},
     {"id":"UCqgChCuIqSXfe8Qvr6DDYBA","usrn":"@soncubano6688","conf":60},
     {"id":"UC73J4LOqaz9ybAC4lO_mW6A","usrn":"@WoWCampfire","conf":60},
@@ -70253,6 +70253,29 @@
     {"id":"UCrUaQbW91Wwx80KdtEVfI0Q","usrn":"@phile44","conf":67},
     {"id":"UC2aPb2oy3uaqyI35s5-prig","usrn":"@VikingLament8386","conf":75},
     {"id":"UCY7LioC7UAZ0YKO4phaHKyQ","usrn":"@AIMusicInsider","conf":100},
-    {"id":"UCoEqrmxM-lokZFCxqGBE6sw","usrn":"@NEWDEEPHOUSE-f1j","conf":99}
+    {"id":"UCoEqrmxM-lokZFCxqGBE6sw","usrn":"@NEWDEEPHOUSE-f1j","conf":99},
+    {"id":"UCV-hxCgjOVN6FCANoi3oAzg","usrn":"@DreamLyric-k3v","conf":85},
+    {"id":"UCXiZXiTVgbBzAUmqeJJA0mw","usrn":"@RajbirViani","conf":73},
+    {"id":"UCMa_SkCJDKuwqxTW4sIi2QA","usrn":"@BibleFocus-n4k","conf":75},
+    {"id":"UCw9Revz-CrbZvWdIU0lkzPQ","usrn":"@HIGH-FLOW-k9x","conf":100},
+    {"id":"UCzp5IbO2oyDPZM8dDBkm6Bw","usrn":"@AFRODEEPVANTA","conf":100},
+    {"id":"UC3Bm9Yyn1Vb1sbTetfu4q5w","usrn":"@classivolt","conf":75},
+    {"id":"UCJOL_zJmpzptssJkcj_tvwg","usrn":"@ArabDeep-b3y","conf":100},
+    {"id":"UCc_uobi69j59mcBP4Jtt9_g","usrn":"@AnimatedBibleTales-12","conf":98},
+    {"id":"UCXP4_3OMLgkWhj0drd7bDQA","usrn":"@TestamentTalesAnimated","conf":100},
+    {"id":"UCEjnCeynlT8J0et9ak_J9aA","usrn":"@DarkTechLab86","conf":100},
+    {"id":"UC7rh1IrL8x_FjuWVhUk2Fuw","usrn":"@fateehmix","conf":100},
+    {"id":"UCnOUAHXxm5L8Fsxe_I0WZhw","usrn":"@TheGospelAtlas","conf":99},
+    {"id":"UCAm2A3bjrJ7lJp0iqOHePng","usrn":"@Mazaganoud","conf":100},
+    {"id":"UC_FanC9eLAO7IIHvJ9NW3dg","usrn":"@ZURIWAVES-c3o","conf":75},
+    {"id":"UC_jpS4r8_lGOygEKFOWt7Lg","usrn":"@Progressive-Motion","conf":75},
+    {"id":"UC1ib_lQgrX5TVFHKKDa46_w","usrn":"@GGsound1","conf":99},
+    {"id":"UCyD2hsqSZvBAsrzLGeyupGg","usrn":"@OwensBible","conf":99},
+    {"id":"UC0IWjtvgnS6wWaskkhgn07Q","usrn":"@NextPulse-s2k","conf":99},
+    {"id":"UCzRnwWDFRj51SnT3uGSfdww","usrn":"@TikTokHitsLab","conf":85},
+    {"id":"UCrugn5E8Hv2hrtEZCoVCHGA","usrn":"@FlowixMusic","conf":67},
+    {"id":"UCfzNLIBaJgNiWzy5wzPdlMw","usrn":"@Inspired_Beginnings","conf":75},
+    {"id":"UCCKeW9Eq5Mp3JFaSpGsggkg","usrn":"@MusicfromtheFuture-i6g","conf":75},
+    {"id":"UCKyny8_RFioJDMB2_2S3DZw","usrn":"@NoirGentlemanClub","conf":100}
   ]
 }
