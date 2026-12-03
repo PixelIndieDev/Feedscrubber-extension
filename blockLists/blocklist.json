@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-03T12:20:16Z",
+  "generatedAt": "2026-12-03T12:46:11Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -70197,6 +70197,15 @@
     {"id":"UCwE9GBVq2pOP7au2gRShNWQ","conf":96},
     {"id":"UCaph-NshdM9jRENIdQDFNHg","conf":99},
     {"id":"UCd3h7Ro1AlyREmtDIX4ID-w","conf":100},
-    {"id":"UCqPAC7arwryJ1WugtuHzLsw","usrn":"@thesoulkitchensoulfulhouse","conf":99}
+    {"id":"UCqPAC7arwryJ1WugtuHzLsw","usrn":"@thesoulkitchensoulfulhouse","conf":99},
+    {"id":"UCFdaFTrnzYt-Dm_jO3OtJdg","usrn":"@AI_Verse_ASMR","conf":100},
+    {"id":"UCsbetbugWOn67F9h_Gy_Ang","usrn":"@Vaelora-z8n","conf":75},
+    {"id":"UC7zKYkNBTwMOD0JVB89bsTw","usrn":"@KnightfallYTChess","conf":75},
+    {"id":"UCxI3-49z98MUKF3wTVJ9nkg","usrn":"@Romayroh","conf":79},
+    {"id":"UC-D4Ua7hP1rTVZb_xx1F7mQ","usrn":"@POVWealth-w8k","conf":100},
+    {"id":"UCSAKn7R948auGKixely8yLg","usrn":"@BaldyPOVs","conf":75},
+    {"id":"UCgE6xffz-EZ73U1cWQnbT_g","usrn":"@WisdomTales76","conf":100},
+    {"id":"UCIyvOj6L1FuRjn50FFzZ8yA","usrn":"@Simplequietdays","conf":85},
+    {"id":"UCYAEh6xuVsOZ_EiwUJGF1cQ","usrn":"@NASSER-bv1jc","conf":73}
   ]
 }
