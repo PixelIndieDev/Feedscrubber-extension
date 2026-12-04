@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T10:08:42Z",
+  "generatedAt": "2026-12-04T10:11:02Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -71788,6 +71788,17 @@
     {"id":"UC0nOQ1R3Z-vRO7K6g-W7Jkg","usrn":"@FearlessSoulOfficial","conf":73},
     {"id":"UCsY2RpZUPjgZjIEvfmgKGFg","usrn":"@cordbone","conf":85},
     {"id":"UCOgFifSOD6_JvQV_98PyH1g","usrn":"@CozyRelaxingJazzMusic","conf":88},
-    {"id":"UCGwNUaE_4UCkmPNpGo8edSg","usrn":"@AMtoPM-m3m","conf":75}
+    {"id":"UCGwNUaE_4UCkmPNpGo8edSg","usrn":"@AMtoPM-m3m","conf":75},
+    {"id":"UCkdT1mBYBbkkMPoDMFzaqpQ","usrn":"@PranaSleepDreams","conf":91},
+    {"id":"UC9gOXMBLLzRGiHxZrc0xYRQ","usrn":"@AinLight44","conf":98},
+    {"id":"UCH9CT7-huuanVMTEr3v29RA","usrn":"@grammiesquiethour","conf":98},
+    {"id":"UCyK5WwKVjNANxqEcORGtfsQ","usrn":"@remarkablefates","conf":88},
+    {"id":"UCZktZ6ojVyqjOrm_Rs5fAgQ","usrn":"@calmloop_kmw","conf":98},
+    {"id":"UCL0otmJyprE_zHs6jE0liwA","conf":94},
+    {"id":"UCTdvrr1Lw71-veiVQ2zfsYA","usrn":"@HistorysLooseEndss","conf":99},
+    {"id":"UCy4mC9i9yXmdnA2sDriqjqg","usrn":"@AncientechoesAi-o6b","conf":62},
+    {"id":"UCYl5YXbKzCPC-dS4BHQHQ8Q","usrn":"@DeepSleepLullabiesMusic","conf":98},
+    {"id":"UCeQ9BVaWyJs2mT9i2A3q1Jw","usrn":"@sleepylittleposey","conf":85},
+    {"id":"UClWQfoxlkD2LF4Xs27sWWRQ","usrn":"@PositiveVibesForSuccess","conf":88}
   ]
 }
