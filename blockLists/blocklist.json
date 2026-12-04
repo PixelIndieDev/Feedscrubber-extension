@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T18:13:00Z",
+  "generatedAt": "2026-12-04T18:30:07Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -73820,6 +73820,8 @@
     {"id":"UCGaMbOSAcH8aA_dX9b3GTNQ","usrn":"@SalmosAlbordeBetania","conf":100},
     {"id":"UCKDMCGfa3HsIqUTpemgDLSw","usrn":"@freyacountry","conf":100},
     {"id":"UCN6FZCjYuy-kdhXMW924hlQ","usrn":"@amcountry","conf":100},
-    {"id":"UCJABgI8fUsDUqaQpTWpHPOg","usrn":"@goldencountry-q4g","conf":75}
+    {"id":"UCJABgI8fUsDUqaQpTWpHPOg","usrn":"@goldencountry-q4g","conf":75},
+    {"id":"UCTJcR_6sZSy2GPbn47yeong","usrn":"@PlacidJazzCafé","conf":85},
+    {"id":"UCdC0An4ZPNr_YiFiYoVbwaw","usrn":"@DailyDoseOfInternet","conf":88}
   ]
 }
