@@ -41,7 +41,7 @@ I got annoyed by the amount of AI music and video's and I kept needing to manual
 ## Public AI Channel Blocklist JSON
 [![Channels on the blocklist](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2FPixelIndieDev%2FFeedscrubber-extension%2Frefs%2Fheads%2Fmain%2FblockLists%2Fblocklist.json&query=%24.channels.length&label=Channels%20on%20the%20blocklist&style=for-the-badge&logo=youtube&logoColor=white&color=0176bf)](https://raw.githubusercontent.com/PixelIndieDev/Feedscrubber-extension/refs/heads/main/blockLists/blocklist.json)
 
-You can access the blocklist data directly from:
+You can access the blocklist data/dataset directly from:
 > https://raw.githubusercontent.com/PixelIndieDev/Feedscrubber-extension/refs/heads/main/blockLists/blocklist.json
 
 Each entry in the blocklist contains the following fields:
