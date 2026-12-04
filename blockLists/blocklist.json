@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T10:02:32Z",
+  "generatedAt": "2026-12-04T10:04:46Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -71779,6 +71779,13 @@
     {"id":"UC5ssZV3GFxkinmyNZGrkIpQ","usrn":"@WildHeartCountry-p4y","conf":98},
     {"id":"UCxJO_ZfmGTNdMF6sGfLYQ6g","usrn":"@Jessie-Heartbeats","conf":100},
     {"id":"UCTYX0oRzYfZ7wKp9GqwjztQ","usrn":"@HeartbeatMusic-z9k","conf":100},
-    {"id":"UC6og0woLWLXOvAFSOMle4kg","usrn":"@cozyemberfireplaces","conf":94}
+    {"id":"UC6og0woLWLXOvAFSOMle4kg","usrn":"@cozyemberfireplaces","conf":94},
+    {"id":"UC31sVr_Yc4cA52Z4UGiaG7w","usrn":"@TuneVanta-g7e","conf":100},
+    {"id":"UCv6ALHZ9BlMWzofSuM5_K2w","usrn":"@Golden_Riff","conf":85},
+    {"id":"UCDWYK3T672DbclCyqfU6Mrw","usrn":"@cozyfireplacedreamsambience","conf":85},
+    {"id":"UCwdkAMcDN-g4EsGd-Nt0bgQ","usrn":"@Halseyxxy","conf":85},
+    {"id":"UCZD8XIvUwepUHz7rZ1BhdBg","usrn":"@Nyxaro-d68","conf":100},
+    {"id":"UC0nOQ1R3Z-vRO7K6g-W7Jkg","usrn":"@FearlessSoulOfficial","conf":73},
+    {"id":"UCsY2RpZUPjgZjIEvfmgKGFg","usrn":"@cordbone","conf":85}
   ]
 }
