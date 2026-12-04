@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T14:26:53Z",
+  "generatedAt": "2026-12-04T14:37:15Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -72765,6 +72765,24 @@
     {"id":"UCjlSOvjOJhhocnJ5FWfOZXQ","usrn":"@bobmartins1533","conf":85},
     {"id":"UCGpYIvpejvlMmBBRKj4QjVQ","usrn":"@destinoscruzadosESP","conf":98},
     {"id":"UCwkeldUseiSzN3wwACCZi4A","usrn":"@Susurros-del-Corazón01","conf":100},
-    {"id":"UCEpXFvdkY6HWBSWypg13XEQ","usrn":"@BravíodelAlma","conf":100}
+    {"id":"UCEpXFvdkY6HWBSWypg13XEQ","usrn":"@BravíodelAlma","conf":100},
+    {"id":"UCrg7FNZDI2eD308Tzn77FvQ","usrn":"@peacefulchristianmusictv","conf":100},
+    {"id":"UCSBKTrm_DWP5cInA9qV96BQ","usrn":"@FuegodeLuna-mc","conf":98},
+    {"id":"UC7FeXqKyihZbRLdeGcP-AgQ","usrn":"@RomancedelAlma","conf":75},
+    {"id":"UCqYqoc_at9ygZShf7hy4eYw","usrn":"@AmoraMelodies","conf":100},
+    {"id":"UCIW1UJzKk83QluhnHR6BKcA","usrn":"@PasionFlamenca-j6z","conf":100},
+    {"id":"UCMjuSNjNousrYr4HdPcpyzw","usrn":"@thiagonavarroechoes","conf":100},
+    {"id":"UCa3VCP1fVfxsCxXtOBD-FQg","usrn":"@Accoflamea","conf":97},
+    {"id":"UC9dA_BOAZmPGJTZkcQlinGQ","usrn":"@VivaFlamencoSounds","conf":75},
+    {"id":"UCEhzts8Ykb6zUZurpHKjyXQ","usrn":"@GMusicInspired","conf":100},
+    {"id":"UCN2MUi07Q7M8_el4b3c5uVQ","usrn":"@SusurrodelAlma-l2f3l","conf":75},
+    {"id":"UCOK4BlYfQ15CtwmrY8Suc8w","usrn":"@EternalLoveSongs-u7v","conf":75},
+    {"id":"UC-_xMIY7Oi_s0VSW5lL1bNA","usrn":"@CartelFlamenco","conf":85},
+    {"id":"UC1M2Os9bwI9HAVi3PexdONw","usrn":"@LatidoRegional-s7r","conf":85},
+    {"id":"UCMxYd0L8iySlw_ZjbzFCuEA","usrn":"@MundoZenthFlamencoTrap","conf":69},
+    {"id":"UClK9j8njtKswPsS4jZZS9Ug","usrn":"@MeharbanRaj-w5o","conf":75},
+    {"id":"UCB9RjA62Y9k4VlXP4Vkl9zw","usrn":"@ZuninaMusic","conf":85},
+    {"id":"UCZ45XopmBhwRfX0NJBgHWCQ","usrn":"@AlmadeLeón-n4n","conf":85},
+    {"id":"UCzxb2SkU45VM_RBJR2kG6dA","usrn":"@BadBunnysession","conf":91}
   ]
 }
