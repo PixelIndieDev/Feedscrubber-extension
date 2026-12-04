@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-04T18:30:07Z",
+  "generatedAt": "2026-12-04T18:58:10Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -73822,6 +73822,20 @@
     {"id":"UCN6FZCjYuy-kdhXMW924hlQ","usrn":"@amcountry","conf":100},
     {"id":"UCJABgI8fUsDUqaQpTWpHPOg","usrn":"@goldencountry-q4g","conf":75},
     {"id":"UCTJcR_6sZSy2GPbn47yeong","usrn":"@PlacidJazzCafé","conf":85},
-    {"id":"UCdC0An4ZPNr_YiFiYoVbwaw","usrn":"@DailyDoseOfInternet","conf":88}
+    {"id":"UCdC0An4ZPNr_YiFiYoVbwaw","usrn":"@DailyDoseOfInternet","conf":88},
+    {"id":"UCeTtVoYFW8fq6fGox_XLJgw","usrn":"@ai.coversong","conf":92},
+    {"id":"UC8jXScmawHErUqe2WdEJUGg","conf":99},
+    {"id":"UCuCZOJbvsYzmj1SDlg4irnw","conf":88},
+    {"id":"UCYHUe-B3yY-9cklWHSY40Ng","usrn":"@LylaGarrett-1969","conf":62},
+    {"id":"UCbWHkcGz5hJbEfRooJ5vsYQ","usrn":"@MedicalSecretsOver50","conf":88},
+    {"id":"UCBZPB3MoFvdhmejGUX0oBdQ","usrn":"@agelesswellness-m9s","conf":96},
+    {"id":"UCBe-S7RQltQoGNIWwixRqGg","usrn":"@riat_eng","conf":91},
+    {"id":"UCjn8yIBGEy8893JTd_f49KQ","usrn":"@ajoydomingo9363","conf":88},
+    {"id":"UCqa3R5cI5e-g768ySO7lMPA","usrn":"@PasiónMafiosa-r4g","conf":96},
+    {"id":"UCpc8RuHusJAQvCWLcGQJWNw","usrn":"@Deep_Zorn","conf":100},
+    {"id":"UC5tpZjCb7ni1__KYk2cPn-Q","usrn":"@lumenstickstudio","conf":95},
+    {"id":"UCueS9oZQnNsmG3teHXNs3TQ","usrn":"@SecretosdelJefe-p4x","conf":99},
+    {"id":"UCev6J20wHMhI_UaV4vteRJQ","usrn":"@neelnafis","conf":88},
+    {"id":"UCfvugT4g6nEcjSVAwzMOPZQ","usrn":"@OneMindManyRooms","conf":96}
   ]
 }
