@@ -51,6 +51,26 @@ Each entry in the blocklist contains the following fields:
 
 The blocklist is updated through manual additions, but primarily relies on automated detection. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. The blocklist is probably one of the most complete AI channel lists.
 
+### What qualifies as an AI channel?
+- Uses mainly AI voiceovers
+- Uses mainly AI visuals
+- Uses mainly AI "person" as the "creator"
+- Uses AI generated (video)scripts
+- Uses mainly AI songs
+- Uploads mainly AI songs
+- Uses mainly AI automation
+- Uploads mainly AI slop automation tutorials
+    - AI educational videos do not count as AI slop automation tutorials.
+
+### What does not qualify as an AI channel?
+- Uses AI as a tool
+    - Think of spellchecks, grammatical checks, suggestions, etc.
+- Uploads AI educational videos
+- Uses AI only a couple of times for small parts.
+    - Think of a single image, etc.
+- Uses AI for small specific tool creation for use as a way to get data for a specific video.
+    - The tool should not be the main part of the video. The tool should only assist on the video creation. Think of tools like, a tool that looks at Youtube channels and finds patterns in the titles, and then the creator creating a video about what patterns channels have and why they have those patterns (without the AI telling why those patterns exist).
+  
 ------------
 
 *Feedscrubber is not affiliated with YouTube, Youtube Music or Google.*
