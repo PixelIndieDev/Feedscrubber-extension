@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T10:59:42Z",
+  "generatedAt": "2026-12-06T11:03:02Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -77785,6 +77785,7 @@
     {"id":"UCR8KKI6MRmKM9ARNT5BaYBg","usrn":"@aisrozumem","conf":69},
     {"id":"UCH5qa2z2qK9aG2Utws5yHHQ","usrn":"@Top15guy","conf":91},
     {"id":"UCltcPINYlupU9b23JvfwLew","usrn":"@Alaskan.CHAMPION","conf":73},
-    {"id":"UCQNw27dvz6hJawQCUlakzJQ","usrn":"@HlasemNoci","conf":88}
+    {"id":"UCQNw27dvz6hJawQCUlakzJQ","usrn":"@HlasemNoci","conf":88},
+    {"id":"UCrbVHSntnXjcxaWP0YBs8GQ","usrn":"@esencie","conf":88}
   ]
 }
