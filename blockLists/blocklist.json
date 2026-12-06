@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T12:53:15Z",
+  "generatedAt": "2026-12-06T14:09:42Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -78271,6 +78271,9 @@
     {"id":"UCy1livbgciABQyD_knKibtw","usrn":"@Cestamilosti","conf":96},
     {"id":"UC7niTIQokEe_nVRv8Hylv8w","usrn":"@MafiaEmpireStoriesTTM1123","conf":98},
     {"id":"UCZyq874hO76tdmtq13BwFhA","usrn":"@DarkMafiaRomance-v8y","conf":99},
-    {"id":"UC_t65SWBdMLvMb9V88VZEng","usrn":"@TheMafiaLoveTales-j7z","conf":69}
+    {"id":"UC_t65SWBdMLvMb9V88VZEng","usrn":"@TheMafiaLoveTales-j7z","conf":69},
+    {"id":"UCwPq8L2raX2UZ9qp1KftfGg","conf":99},
+    {"id":"UCYG5ef_wP45qHtiwScqlsXA","usrn":"@BibleFromBeginning","conf":85},
+    {"id":"UCH5485f3KYHTPgnrpLLdBSA","usrn":"@rapfrog_1","conf":98}
   ]
 }
