@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T14:09:42Z",
+  "generatedAt": "2026-12-06T14:40:04Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -78274,6 +78274,24 @@
     {"id":"UC_t65SWBdMLvMb9V88VZEng","usrn":"@TheMafiaLoveTales-j7z","conf":69},
     {"id":"UCwPq8L2raX2UZ9qp1KftfGg","conf":99},
     {"id":"UCYG5ef_wP45qHtiwScqlsXA","usrn":"@BibleFromBeginning","conf":85},
-    {"id":"UCH5485f3KYHTPgnrpLLdBSA","usrn":"@rapfrog_1","conf":98}
+    {"id":"UCH5485f3KYHTPgnrpLLdBSA","usrn":"@rapfrog_1","conf":98},
+    {"id":"UCx7EWheHmjCW3vX8K2d09vg","usrn":"@geopop","conf":88},
+    {"id":"UCx3-u6V-TRswqEvvwPyV8ww","usrn":"@jiggynubel","conf":96},
+    {"id":"UCAmN07F_YCcz5aUAGFaPifw","usrn":"@Geopopcienciadecadadia","conf":88},
+    {"id":"UCzmAB4Dg9MvL57QDp-MqzuQ","usrn":"@ChefMasonKitchen","conf":99},
+    {"id":"UCNAJlRrXYFi8jo889TbxPiw","usrn":"@CaracolRadioOficial","conf":62},
+    {"id":"UC8BNoY-18q7q31rpaglA8SA","usrn":"@hivehunterstales","conf":91},
+    {"id":"UCHrYYOWhriah49iimSbFXDg","usrn":"@Cronopaís9","conf":98},
+    {"id":"UClbAmVHXyvrLd3XTuiVQ8Eg","usrn":"@ProcessNation.n","conf":95},
+    {"id":"UCj_iw62BwHnpV5ZfgJQ_iuQ","usrn":"@ProcessBeast.u","conf":62},
+    {"id":"UCWMpnai4wKjpdOE2wetNdqQ","usrn":"@CalmMySoul-Sam","conf":85},
+    {"id":"UCZeUgPMK4mfJXxNBXNnZIrQ","usrn":"@NNAManufacturingPlant","conf":98},
+    {"id":"UCFahrsfBhuTxEjBaggNULxA","usrn":"@FactoryLens8386","conf":100},
+    {"id":"UCAKhTWnpMaItsKp3stcyTlg","usrn":"@OwenJiang-AI","conf":83},
+    {"id":"UCsMCncRATFvihTGsn7Z4C9w","usrn":"@MACHINERYATLAS","conf":98},
+    {"id":"UCL9BomjCsxEg3BnLmMgNRKw","usrn":"@MegaFrontierTV","conf":99},
+    {"id":"UCsUbMLEgv1sQgTKjCnqs3MQ","usrn":"@goodasmrshow","conf":100},
+    {"id":"UCPZkcy_PCyzST1CTfztb_yw","usrn":"@FactoryPulse.u","conf":100},
+    {"id":"UCRrqUzccPpMGogdtOPWCLUQ","usrn":"@BeyondGlobalFactory","conf":100}
   ]
 }
