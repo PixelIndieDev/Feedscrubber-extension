@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-06T19:34:37Z",
+  "generatedAt": "2026-12-07T07:55:56Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -79471,6 +79471,11 @@
     {"id":"UCfteJn6Cn4fZan2MzjXDIow","usrn":"@FreyaRussell-u1j","conf":85},
     {"id":"UC1_-OAq-AKYlGEnMd51Hi3g","usrn":"@CancaoQueGuia","conf":85},
     {"id":"UCeR9h3NScbgsEIKiFju4LJQ","usrn":"@HumodeFrontera","conf":85},
-    {"id":"UCsLgTre9zFjvEuKXnBAK5zQ","usrn":"@LevántateGuerrera-g3s","conf":85}
+    {"id":"UCsLgTre9zFjvEuKXnBAK5zQ","usrn":"@LevántateGuerrera-g3s","conf":85},
+    {"id":"UCAFgq0pB8AgJIykETaKNtIA","usrn":"@techmobail9826","conf":95},
+    {"id":"UC38XziA8s8VDeWEIMzYfcTg","usrn":"@Motiari","conf":95},
+    {"id":"UCYNnFcCe-lhRJbGcgzzVC5Q","usrn":"@lnanoruiz2997","conf":95},
+    {"id":"UC-xr-4V6Hf-cU760L6V59FQ","usrn":"@JeremiahCarter-u3q5n","conf":95},
+    {"id":"UCh7j-XSuGwow4v_3FET-7Cg","usrn":"@BLinesTv","conf":95}
   ]
 }
