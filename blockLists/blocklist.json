@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T15:34:40Z",
+  "generatedAt": "2026-12-08T15:56:41Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -82978,6 +82978,9 @@
     {"id":"UC1D2IAbLWttIEl53QQHolqA","usrn":"@RedFlagsGreenCards","conf":75},
     {"id":"UCYh_VSwlTPOF-fNydNihKWQ","usrn":"@HitCentralA","conf":85},
     {"id":"UCCdNc-ztQKxCJFLfqnfBg8A","usrn":"@AuraArtTV","conf":100},
-    {"id":"UCVXLeMDbqqKF014Nz07FqyQ","usrn":"@GreenBossaJazz","conf":100}
+    {"id":"UCVXLeMDbqqKF014Nz07FqyQ","usrn":"@GreenBossaJazz","conf":100},
+    {"id":"UCjRrjvO3OWE-c7ow5OlVAAw","usrn":"@Prayerroomgroup","conf":62},
+    {"id":"UCjAUGpKU3TR45btgYm4-jDg","usrn":"@XmasCrooners_hg","conf":85},
+    {"id":"UCk-_sDHrmEcPeSOmtt3a5tA","usrn":"@christmascoffeejazz","conf":75}
   ]
 }
