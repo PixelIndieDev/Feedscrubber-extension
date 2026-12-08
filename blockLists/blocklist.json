@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T19:33:32Z",
+  "generatedAt": "2026-12-08T19:42:09Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -69712,7 +69712,7 @@
     {"id":"UCUvkPEm38w6pq8w5QYgtPPw","usrn":"@cyberflow10","conf":60},
     {"id":"UCT6jd5NpkPnWechVoOCYQog","usrn":"@2009aero","conf":60},
     {"id":"UCKYOQhdO8bga_gSRPcTMaRQ","usrn":"@VivaMomentsHub","conf":60},
-    {"id":"UCKOTiVw2u_e5LK40-YBTVlQ","usrn":"@Jacksons_ai","conf":60},
+    {"id":"UCKOTiVw2u_e5LK40-YBTVlQ","usrn":"@Jacksons_ai","conf":96},
     {"id":"UCOjUdjki4E8ZqJ6DTuc-R5Q","usrn":"@WeirdMovieFacts-qh2","conf":60},
     {"id":"UCbSfTD2owtQJZGx7m_ox6nw","usrn":"@ScienceScopeChannel","conf":60},
     {"id":"UCWj49hVbvKO1sL56RMIWw5g","usrn":"@chill_duck_lofi_2412","conf":60},
@@ -83377,6 +83377,29 @@
     {"id":"UCb7Q47j0I_Gse3unSf8Y8YQ","usrn":"@PaulLee-q5s","conf":99},
     {"id":"UCffLBcsLzA44X7BhqG6RTVw","usrn":"@StartATimer","conf":77},
     {"id":"UCgWbfrXXOEs_aRQd8U7yPkQ","usrn":"@hollyjingleradio","conf":85},
-    {"id":"UCo-YMWgqh_UX-v8PJA4tNUw","usrn":"@VelvetRushDrama","conf":96}
+    {"id":"UCo-YMWgqh_UX-v8PJA4tNUw","usrn":"@VelvetRushDrama","conf":96},
+    {"id":"UC0kzowfVrIm-krHl4lZDRSA","usrn":"@BEATCinema3","conf":100},
+    {"id":"UCsmHHaZtUAGUYf-r9bXfymw","usrn":"@LoveSacrificeStories","conf":99},
+    {"id":"UCthN42IQGE9qe_j-9nEMSkg","usrn":"@tales2rutime","conf":99},
+    {"id":"UC5zWOAClWMDjzEy7GvtPmdQ","usrn":"@NOIRVELLESTUDIOS1","conf":91},
+    {"id":"UCzt1wTyMteLO5283fuRsiXQ","usrn":"@AmolItalia-a379z","conf":85},
+    {"id":"UCxigr3MXJRzK6NUKI4LJOlQ","usrn":"@Unsaidmindss","conf":99},
+    {"id":"UCFH-GxYOo0Fe4pBf-cgzLkA","usrn":"@Fateandfiction001","conf":91},
+    {"id":"UCeSWgF-i8hiMFZ2BB_1nDFw","usrn":"@MILTIVEXA","conf":96},
+    {"id":"UC7AOUPcTq0Em2drHWGxyTfw","usrn":"@MoonDrum-n3s","conf":91},
+    {"id":"UCE7HRMsYva8hF9sMgSP9ETg","usrn":"@BEATVignette","conf":75},
+    {"id":"UClJv4z6w5mSt3BbYEMV3PZQ","usrn":"@QuizFactory-g2c","conf":75},
+    {"id":"UCRSkYYa2e-iyHL8TrTRyAQw","usrn":"@PrimeStarTales-i2p","conf":100},
+    {"id":"UCf8747sbdHJGybeN45JfdYg","usrn":"@DolceAura12","conf":100},
+    {"id":"UCuKva3mekR7sJ3UPstVnf_A","usrn":"@malfoid-K","conf":98},
+    {"id":"UC19HYhpelyL4i0liKoBMcQA","usrn":"@DramaWorldPoint","conf":100},
+    {"id":"UCT49yCX4Ky0zDK4rBtNsyaA","usrn":"@movemodefit","conf":85},
+    {"id":"UCo1gcb4PY-FdumK__m-uhLw","usrn":"@KiruMinecraft","conf":69},
+    {"id":"UCR0gqHiPZ9HCE3EDrJVpGOw","usrn":"@luluandbo.english","conf":85},
+    {"id":"UCAyi8cm3BdfrWqx0iKVv-2w","usrn":"@ChristmasCandyTunes","conf":100},
+    {"id":"UCOWV_p9dvygdp_kGXNb0Z5g","usrn":"@TresEspiasDemaisPortugues","conf":92},
+    {"id":"UCy_FUAMjok2rVqYGeb9OfJA","usrn":"@FitEazy","conf":85},
+    {"id":"UCkIZ_2PN0shKGA6j7CEQBGQ","usrn":"@LateNightJazz-f9h","conf":85},
+    {"id":"UCKA6a3Bwug36nODd8IkTePA","usrn":"@SecondShiftPOV","conf":85}
   ]
 }
