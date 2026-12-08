@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-08T19:02:33Z",
+  "generatedAt": "2026-12-08T19:33:32Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -83358,6 +83358,25 @@
     {"id":"UCXpb_d03APcnGa1PqrQA_Zw","usrn":"@ZADranks-p6y","conf":99},
     {"id":"UCzogT8dgzg0FTCsL2oxWt-w","usrn":"@Lina_Fitness","conf":79},
     {"id":"UCS4iElUsDXSnd8N9iMqjzKg","usrn":"@Wrath_Drama","conf":88},
-    {"id":"UC15AeekxlF7vN1AGb8YTgog","usrn":"@BoxoQuiz","conf":100}
+    {"id":"UC15AeekxlF7vN1AGb8YTgog","usrn":"@BoxoQuiz","conf":100},
+    {"id":"UCX4HxxNHh3sFB-xyrVnFVJg","usrn":"@MilanKidsStories","conf":85},
+    {"id":"UCt5t40uXdBfTTuhfrc9Uv8Q","usrn":"@SlickSlimeSamGlobal","conf":95},
+    {"id":"UCKPc8VrjtYd4v2th_sG-hjQ","usrn":"@SlickSlimeWowSamGlobalSpanish","conf":95},
+    {"id":"UCtG0O1M63K3cYaPxioJN6Rg","usrn":"@SLICKSLIMESAMLive","conf":88},
+    {"id":"UCEde90XVbxgNZvpMdGVDgNw","usrn":"@dailyeasyyoga","conf":99},
+    {"id":"UClELA8rLMvrOY5iI5napasg","usrn":"@SAMsiJeliLincahGlobal","conf":95},
+    {"id":"UC5yg84sHmv7fj5WIoR50fwQ","usrn":"@TheBridgeKidsTV","conf":100},
+    {"id":"UCw5VDXH8up3pKUppIvcstNQ","usrn":"@SLICKSLIMESAMDIYComedyScience","conf":99},
+    {"id":"UCYYwLv53cAYLEZPwBKTttHA","usrn":"@super-slick-slime-sam-live","conf":88},
+    {"id":"UCeuCusk31pZdvI8ap69A2DA","usrn":"@TotallySpiesChannel","conf":88},
+    {"id":"UCydbyjQca8YMeUp6_JXt74A","usrn":"@kidshandbook6220","conf":85},
+    {"id":"UCa3IXNAN5ujTMcnB1j_UC-g","usrn":"@BelieveinJesus-z2s","conf":65},
+    {"id":"UCDYQAyileiYp44vcztAeLTQ","usrn":"@SlickSlimeSuperSamThaiLIVE","conf":91},
+    {"id":"UCtbMU7QPP8JZtaqxvrERNRA","usrn":"@TopTracksRecords","conf":67},
+    {"id":"UCWphZTSzfy0h2f8I6SvFn0A","usrn":"@RecordsFrameTV","conf":75},
+    {"id":"UCb7Q47j0I_Gse3unSf8Y8YQ","usrn":"@PaulLee-q5s","conf":99},
+    {"id":"UCffLBcsLzA44X7BhqG6RTVw","usrn":"@StartATimer","conf":77},
+    {"id":"UCgWbfrXXOEs_aRQd8U7yPkQ","usrn":"@hollyjingleradio","conf":85},
+    {"id":"UCo-YMWgqh_UX-v8PJA4tNUw","usrn":"@VelvetRushDrama","conf":96}
   ]
 }
