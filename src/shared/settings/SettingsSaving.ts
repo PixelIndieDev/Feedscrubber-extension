@@ -17,7 +17,7 @@ export class SettingsSaving {
 
     async loadSettings(): Promise<ExtensionSettings> {
         const storedSettings = (await this.storage.getValues([StorageKeyConstants.SETTINGS]))[StorageKeyConstants.SETTINGS] as Partial<ExtensionSettings> | undefined;
-        const settings: ExtensionSettings = { mode: SettingsSaving.isStrictnessMode(storedSettings?.mode) ? storedSettings.mode : ListFormatConstants.DEFAULT_MODE, feedbackEnabled: storedSettings?.feedbackEnabled === true };
+        const settings: ExtensionSettings = { mode: SettingsSaving.isStrictnessMode(storedSettings?.mode) ? storedSettings.mode : ListFormatConstants.DEFAULT_MODE, feedbackEnabled: storedSettings?.feedbackEnabled === true, shareManualAdditions: storedSettings?.shareManualAdditions === true };
         return settings;
     }
 

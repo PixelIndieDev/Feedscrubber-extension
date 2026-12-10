@@ -6,10 +6,13 @@ import { FeedbackTabSelector } from "./feedback/FeedbackTabSelector";
 import { ActiveListBuilder } from "./lists/ActiveListBuilder";
 import { ListSyncScheduler } from "./lists/ListSyncScheduler";
 import { ListSyncService } from "./lists/ListSyncService";
+import { ManualAdditionSaving } from "./manual/ManualAdditionSaving";
+import { ManualAdditionSharer } from "./manual/ManualAdditionSharer";
 import { PlayerQuestionController } from "./onboarding/PlayerQuestionController";
 import { SubsPageSync } from "./subscriptions/SubsPageSync";
 import { SubsSaving } from "../content/isolated/SubsSaving";
 import { AlarmsAccessor } from "../platform/AlarmsAccessor";
+import { PermissionsAccessor } from "../platform/PermissionsAccessor";
 import { RuntimeAccessor } from "../platform/RuntimeAccessor";
 import { StorageAccessor } from "../platform/StorageAccessor";
 import { TabsAccessor } from "../platform/TabsAccessor";
@@ -34,11 +37,15 @@ export class BackgroundServices {
     private readonly listSyncScheduler: ListSyncScheduler;
     private readonly playerQuestionController: PlayerQuestionController;
     private readonly subsPageSync = new SubsPageSync(new SubsSaving(this.storage));
+    private readonly manualAdditionSaving: ManualAdditionSaving;
+    readonly manualAdditionSharer: ManualAdditionSharer;
 
     constructor(readExtraChannels?: () => Promise<Readonly<Record<string, DevChannelAddition>>>, readExtraListValues?: (parsedBlocklist: ParsedBlocklist) => Record<string, unknown>) {
         this.activeListBuilder = new ActiveListBuilder(this.storage, readExtraChannels);
-        this.listSyncScheduler = new ListSyncScheduler(this.alarms, new ListSyncService(__FEEDSCR_LIST_URL__ === "" ? this.runtime.packagedFileUrl(ListFormatConstants.PACKAGED_LIST_FILE_NAME) : __FEEDSCR_LIST_URL__, this.storage, this.activeListBuilder, this.settingsSaving, readExtraListValues));
+        this.manualAdditionSaving = new ManualAdditionSaving(this.storage, this.activeListBuilder, this.settingsSaving);
+        this.listSyncScheduler = new ListSyncScheduler(this.alarms, new ListSyncService(__FEEDSCR_LIST_URL__ === "" ? this.runtime.packagedFileUrl(ListFormatConstants.PACKAGED_LIST_FILE_NAME) : __FEEDSCR_LIST_URL__, this.storage, this.activeListBuilder, this.settingsSaving, this.manualAdditionSaving, readExtraListValues));
         const tabs = new TabsAccessor();
+        this.manualAdditionSharer = new ManualAdditionSharer(this.storage, this.alarms, this.settingsSaving, this.manualAdditionSaving, new PermissionsAccessor());
         this.playerQuestionController = new PlayerQuestionController(this.storage, tabs, this.runtime);
         const feedbackRateLimiter = new FeedbackRateLimiter(this.storage);
         this.feedbackScheduler = new FeedbackScheduler(this.alarms, new FeedbackQueue(this.storage, feedbackRateLimiter), feedbackRateLimiter, new FeedbackPauser(this.storage), new FeedbackTabSelector(tabs), async () => (await this.settingsSaving.loadSettings()).feedbackEnabled);
@@ -53,6 +60,7 @@ export class BackgroundServices {
         this.alarms.addAlarmListener((alarmName) => {
             AsyncFailureHelper.runSafely(this.listSyncScheduler.handleAlarm(alarmName), "handleAlarm");
             AsyncFailureHelper.runSafely(this.feedbackScheduler.handleAlarm(alarmName), "handleAlarm");
+            AsyncFailureHelper.runSafely(this.manualAdditionSharer.handleAlarm(alarmName), "handleAlarm");
         });
         this.runtime.addMessageListener((message) => {
             const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};
@@ -64,6 +72,18 @@ export class BackgroundServices {
 
             if (requestFields.type === "settings.setFeedback" && typeof requestFields.feedbackEnabled === "boolean") {
                 return this.changeFeedback(requestFields.feedbackEnabled);
+            }
+
+            if (requestFields.type === "settings.setShareManualAdditions" && typeof requestFields.shareManualAdditions === "boolean") {
+                return this.changeSharing(requestFields.shareManualAdditions);
+            }
+
+            if (requestFields.type === "manualAddition.add" && ManualAdditionSaving.isValidTarget(requestFields.target)) {
+                return this.manualAdditionSaving.addChannel(requestFields.target);
+            }
+
+            if (requestFields.type === "manualAddition.remove" && typeof requestFields.channelId === "string" && ListFormatConstants.CHANNEL_ID_PATTERN.test(requestFields.channelId)) {
+                return this.manualAdditionSaving.removeChannel(requestFields.channelId);
             }
 
             if (requestFields.type === "feedback.enqueue" && Array.isArray(requestFields.actions)) {
@@ -81,6 +101,7 @@ export class BackgroundServices {
         });
         AsyncFailureHelper.runSafely(this.listSyncScheduler.ensurePeriodicSync(), "ensurePeriodicSync");
         AsyncFailureHelper.runSafely(this.feedbackScheduler.ensureScheduled(), "ensureScheduled");
+        AsyncFailureHelper.runSafely(this.manualAdditionSharer.ensureScheduled(), "ensureScheduled");
     }
 
     private async syncAfterInstallOrUpdate(): Promise<void> {
@@ -90,6 +111,11 @@ export class BackgroundServices {
     private async changeMode(mode: StrictnessMode): Promise<void> {
         await this.settingsSaving.updateSettings({ mode });
         await this.activeListBuilder.buildActiveList(mode);
+    }
+
+    private async changeSharing(shareManualAdditions: boolean): Promise<void> {
+        await this.settingsSaving.updateSettings({ shareManualAdditions });
+        if (shareManualAdditions) AsyncFailureHelper.runSafely(this.manualAdditionSharer.shareWaitingAdditions(false), "shareWaitingAdditions");
     }
 
     private async changeFeedback(feedbackEnabled: boolean): Promise<void> {

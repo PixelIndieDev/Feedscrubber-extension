@@ -1,10 +1,10 @@
 import type { StorageAccessor } from "../../platform/StorageAccessor";
 import { ListFormatConstants } from "../../shared/constants/ListFormatConstants";
-import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
 import { ChannelReferenceParser } from "../../shared/helpers/ChannelReferenceParser";
 import type { SettingsSaving } from "../../shared/settings/SettingsSaving";
 import type { ParsedBlocklist } from "../../shared/structs/ParsedBlocklistStruct";
 import type { ActiveListBuilder } from "../lists/ActiveListBuilder";
+import { ManualAdditionSaving } from "../manual/ManualAdditionSaving";
 
 import type { ChannelUsernameResolver } from "./ChannelUsernameResolver";
 import { DevToolConstants } from "../../shared/constants/DevToolConstants";
@@ -37,7 +37,7 @@ export class DevChannelSaving {
             return DevChannelSaving.failedAdd(`confidence must be a whole number from 0 to ${ListFormatConstants.MAX_CONFIDENCE}`);
         }
 
-        const storedValues = await this.storage.getValues([DevToolConstants.DEV_ADDITIONS_KEY, DevToolConstants.LIST_USERNAMES_KEY, StorageKeyConstants.LIST_CHANNEL_IDS]);
+        const storedValues = await this.storage.getValues([DevToolConstants.DEV_ADDITIONS_KEY, DevToolConstants.LIST_USERNAMES_KEY]);
         const devAdditions = (storedValues[DevToolConstants.DEV_ADDITIONS_KEY] as Record<string, DevChannelAddition> | undefined) ?? {};
         let channelId = channelReference.channelId;
         let lookedUpOnYT = false;
@@ -46,7 +46,9 @@ export class DevChannelSaving {
             const usernameKey = channelReference.username.toLowerCase();
             channelId = (storedValues[DevToolConstants.LIST_USERNAMES_KEY] as Record<string, string> | undefined)?.[usernameKey] ?? null;
             for (const devId in devAdditions) {
-                if (channelId === null && devAdditions[devId]?.username?.toLowerCase() === usernameKey) channelId = devId;
+                if (channelId === null && devAdditions[devId]?.username?.toLowerCase() === usernameKey) {
+                    channelId = devId;
+                }
             }
         }
 
@@ -70,14 +72,9 @@ export class DevChannelSaving {
             }
         }
 
-        const listedIds = new Set(Object.keys(devAdditions));
-        const storedListIds = storedValues[StorageKeyConstants.LIST_CHANNEL_IDS];
-        const joinedIds = typeof storedListIds === "string" ? storedListIds : "";
-        for (let offset = 0; offset + ListFormatConstants.CHANNEL_ID_LENGTH <= joinedIds.length; offset += ListFormatConstants.CHANNEL_ID_LENGTH) {
-            listedIds.add(joinedIds.slice(offset, offset + ListFormatConstants.CHANNEL_ID_LENGTH));
-        }
-        const addMain = !listedIds.has(channelId);
-        const addLinked = linkedChannelId !== null && !listedIds.has(linkedChannelId);
+        const listIndex = await ManualAdditionSaving.loadListIndex(this.storage);
+        const addMain = devAdditions[channelId] === undefined && !listIndex.has(channelId);
+        const addLinked = linkedChannelId !== null && devAdditions[linkedChannelId] === undefined && !listIndex.has(linkedChannelId);
         const username = channelReference.username ?? devAdditions[channelId]?.username ?? null;
 
         if (!addMain && !addLinked) {
@@ -94,6 +91,7 @@ export class DevChannelSaving {
             const devAddition: DevChannelAddition = { confidence, username, addedAt };
             devAdditions[channelId] = devAddition;
         }
+
         if (addLinked && linkedChannelId !== null) {
             const linkedAddition: DevChannelAddition = { confidence, username: null, addedAt };
             devAdditions[linkedChannelId] = linkedAddition;

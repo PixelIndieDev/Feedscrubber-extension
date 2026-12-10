@@ -6,6 +6,8 @@ import { IsolatedFeedbackBridge } from "./IsolatedFeedbackBridge";
 import { IsolatedPageConnector } from "./IsolatedPageConnector";
 import { IsolatedSubsBridge } from "./IsolatedSubsBridge";
 import { ItemRegistry } from "./ItemRegistry";
+import { MenuTargetReader } from "./MenuTargetReader";
+import { PageMenuItemAdder } from "./PageMenuItemAdder";
 import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
 import { SubsSaving } from "./SubsSaving";
 import { FindingsService } from "./FindingsService";
@@ -24,7 +26,9 @@ import { AsyncFailureHelper } from "../../shared/helpers/AsyncFailureHelper";
 const storage = new StorageAccessor();
 const itemRegistry = new ItemRegistry();
 const findingsService = new FindingsService(storage);
-const domBlocker = new DomBlocker(findingsService, new DomItemIdResolver(itemRegistry));
+const domItemIdResolver = new DomItemIdResolver(itemRegistry);
+const domBlocker = new DomBlocker(findingsService, domItemIdResolver);
+const menuTargetReader = new MenuTargetReader(domItemIdResolver, itemRegistry);
 const subscriptionSaving = new SubsSaving(storage);
 const runtime = new RuntimeAccessor();
 const feedbackCollector = new FeedbackCollector(findingsService, itemRegistry, location.hostname, (actions) => {
@@ -68,6 +72,11 @@ async function executeFeedback(action: FeedbackAction): Promise<FeedbackResult> 
 
 domBlocker.start();
 feedbackBridge.listen();
+menuTargetReader.listen();
+new PageMenuItemAdder(menuTargetReader, (target) => {
+    const addRequest: ExtensionRequest = { type: "manualAddition.add", target };
+    return runtime.sendToServiceWorker(addRequest);
+}).listen();
 runtime.addMessageListener((message) => {
     const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};
     if (requestFields.type === "feedback.execute" && FeedbackMessageChecker.isValidFeedbackAction(requestFields.action)) {

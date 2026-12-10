@@ -6,6 +6,9 @@ export class PageTextConstants {
     static readonly FEEDBACK_LEGEND = "Send feedback to YouTube";
     static readonly FEEDBACK_SWITCH_LABEL = "Send \"Not interested\" and \"Don't recommend channel\" requests for the AI videos Feedscrubber hides";
     static readonly FEEDBACK_SWITCH_HINT = "Off by default. Requests go to YouTube in your own account, slowly and in the background.";
+    static readonly PAGE_MENU_BLOCK_CHANNEL = "Block this channel with Feedscrubber";
+    static readonly PAGE_MENU_BLOCKED = "Blocked with Feedscrubber";
+    static readonly PAGE_MENU_NOT_ADDED = "Already added, or your manual additions are full";
 
     // popup
     static readonly MODE_LEGEND = "Mode";
@@ -27,6 +30,22 @@ export class PageTextConstants {
     static readonly SYNC_UNCHANGED = "No changes";
     static readonly SYNC_TOO_SOON = (waitSec: number): string => `Checked just now, try again in ${waitSec}s`;
     static readonly SYNC_FAILED = "Sync failed";
+    static readonly MANUAL_TOGGLE = (additionCount: number): string => `Manual additions (${additionCount})`;
+    static readonly MANUAL_TITLE = "Manual additions";
+    static readonly MANUAL_BACK = "Back";
+    static readonly MANUAL_HINT = "Add channels with \"Block this channel with Feedscrubber\" in the three-dot menu of a video, Short or song. They are blocked in every mode. Crossed out ones are on the blocklist now.";
+    static readonly MANUAL_SEARCH_LABEL = "Search";
+    static readonly MANUAL_SEARCH_PLACEHOLDER = "Channel name or ID";
+    static readonly MANUAL_HIDE_LISTED = "Only show channels that are not on the blocklist";
+    static readonly MANUAL_EMPTY = "No manual additions yet.";
+    static readonly MANUAL_NO_MATCH = "No manual additions match.";
+    static readonly MANUAL_UNNAMED = "Unknown name";
+    static readonly MANUAL_LISTED = "On the blocklist now";
+    static readonly MANUAL_REMOVE = "Remove";
+    static readonly MANUAL_REMOVE_LABEL = (channelName: string): string => `Remove ${channelName}`;
+    static readonly SHARE_LEGEND = "Help the blocklist";
+    static readonly SHARE_SWITCH_LABEL = "Share my manual additions with Feedscrubber";
+    static readonly SHARE_SWITCH_HINT = "Off by default. About once a day, the IDs of new additions that are not on the blocklist are sent to Feedscrubber's server to be checked. Nothing else is sent.";
 
     // player question
     static readonly PLAYER_QUESTION_TITLE = "Feedscrubber is installed";

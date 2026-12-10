@@ -1,4 +1,6 @@
 import type { ActiveListBuilder } from "./ActiveListBuilder";
+import type { ManualAdditionSaving } from "../manual/ManualAdditionSaving";
+import { ChannelIdHashIndex } from "../../shared/ChannelIdHashIndex";
 import type { StorageAccessor } from "../../platform/StorageAccessor";
 import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
 import { ListSyncOutcome } from "../../shared/enums/ListSyncOutcomeEnum";
@@ -10,7 +12,7 @@ import type { ParsedBlocklist } from "../../shared/structs/ParsedBlocklistStruct
 export class ListSyncService {
     private runningSync: Promise<ListSyncOutcome> | null = null;
 
-    constructor(private readonly listUrl: string, private readonly storage: StorageAccessor, private readonly activeListBuilder: ActiveListBuilder, private readonly settingsSaving: SettingsSaving, private readonly readExtraListValues: (parsedBlocklist: ParsedBlocklist) => Record<string, unknown> = () => ({})) {
+    constructor(private readonly listUrl: string, private readonly storage: StorageAccessor, private readonly activeListBuilder: ActiveListBuilder, private readonly settingsSaving: SettingsSaving, private readonly manualAdditionSaving: ManualAdditionSaving, private readonly readExtraListValues: (parsedBlocklist: ParsedBlocklist) => Record<string, unknown> = () => ({})) {
         
     }
 
@@ -50,14 +52,17 @@ export class ListSyncService {
             for (const byte of new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(listText)))) {
                 hash += byte.toString(16).padStart(2, "0");
             }
+
             if (hash === previousMeta.hash) {
                 const sameContentMeta: ListMeta = { ...previousMeta, etag: response.headers.get("ETag"), syncedAt: Date.now(), lastError: null, retryCount: 0 };
                 await this.storage.setValues({ [StorageKeyConstants.LIST_META]: sameContentMeta });
                 return ListSyncOutcome.UNCHANGED;
             }
             const parsedBlocklist = BlocklistFileParser.parseBlocklistText(listText);
+            const listTableText = ChannelIdHashIndex.buildTableText(parsedBlocklist.channelIds);
             const syncedMeta: ListMeta = { ...previousMeta, etag: response.headers.get("ETag"), hash, channelCount: parsedBlocklist.channelCount, generatedAt: parsedBlocklist.generatedAt, syncedAt: Date.now(), lastError: null, retryCount: 0 };
-            await this.storage.setValues({ ...this.readExtraListValues(parsedBlocklist), [StorageKeyConstants.LIST_CHANNEL_IDS]: parsedBlocklist.channelIds, [StorageKeyConstants.LIST_CONFIDENCES]: parsedBlocklist.confidences, [StorageKeyConstants.LIST_META]: syncedMeta });
+            await this.storage.setValues({ ...this.readExtraListValues(parsedBlocklist), [StorageKeyConstants.LIST_CHANNEL_IDS]: parsedBlocklist.channelIds, [StorageKeyConstants.LIST_CHANNEL_TABLE]: listTableText, [StorageKeyConstants.LIST_CONFIDENCES]: parsedBlocklist.confidences, [StorageKeyConstants.LIST_META]: syncedMeta });
+            await this.manualAdditionSaving.markListedAdditions(new ChannelIdHashIndex(parsedBlocklist.channelIds, listTableText));
             await this.activeListBuilder.buildActiveList((await this.settingsSaving.loadSettings()).mode);
             return ListSyncOutcome.UPDATED;
         } catch (error) {

@@ -27,6 +27,24 @@
       <span id="sync-result" role="status"></span>
     </div>
   </section>
+  <button id="manual-toggle" class="manual-toggle" type="button" aria-expanded="false" aria-controls="manual-panel"></button>
+  <section id="manual-panel" class="manual-panel" hidden>
+    <h2 data-text="MANUAL_TITLE"></h2>
+    <p class="hint" data-text="MANUAL_HINT"></p>
+    <label class="manual-search">
+      <span data-text="MANUAL_SEARCH_LABEL"></span>
+      <input type="search" id="manual-search" autocomplete="off" spellcheck="false">
+    </label>
+    <label class="manual-filter"><input type="checkbox" id="manual-hide-listed"> <span data-text="MANUAL_HIDE_LISTED"></span></label>
+    <p id="manual-empty" class="hint" hidden></p>
+    <ul id="manual-list" class="manual-list"></ul>
+    <fieldset id="share-options" hidden>
+      <legend data-text="SHARE_LEGEND"></legend>
+      <label><input type="checkbox" id="share-enabled"> <span data-text="SHARE_SWITCH_LABEL"></span></label>
+      <p class="hint" data-text="SHARE_SWITCH_HINT"></p>
+    </fieldset>
+    <button id="manual-back" class="manual-back" type="button" data-text="MANUAL_BACK"></button>
+  </section>
   <p class="flavor" id="flavor-text"></p>
   <script src="assets/typescript/popup.js"></script>
 </body>

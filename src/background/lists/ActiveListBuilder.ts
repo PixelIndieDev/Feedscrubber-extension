@@ -4,6 +4,7 @@ import { ListFormatConstants } from "../../shared/constants/ListFormatConstants"
 import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
 import type { StrictnessMode } from "../../shared/enums/StrictnessModeEnum";
 import type { ActiveListMeta } from "../../shared/structs/ActiveListMetaStruct";
+import type { ManualChannelAddition } from "../../shared/structs/ManualChannelAdditionStruct";
 
 import type { DevChannelAddition } from "../../shared/structs/DevChannelAdditionStruct";
 
@@ -30,32 +31,37 @@ export class ActiveListBuilder {
     }
 
     private async writeActiveList(mode: StrictnessMode): Promise<void> {
-        const storedList = await this.storage.getValues([StorageKeyConstants.LIST_CHANNEL_IDS, StorageKeyConstants.LIST_CONFIDENCES]);
+        const storedList = await this.storage.getValues([StorageKeyConstants.LIST_CHANNEL_IDS, StorageKeyConstants.LIST_CONFIDENCES, StorageKeyConstants.MANUAL_ADDITIONS]);
         const storedIds = storedList[StorageKeyConstants.LIST_CHANNEL_IDS];
         const storedConfidences = storedList[StorageKeyConstants.LIST_CONFIDENCES];
         const channelIds = typeof storedIds === "string" ? storedIds : "";
         const confidences = typeof storedConfidences === "string" ? storedConfidences : "";
         const minConfidence = ListFormatConstants.MIN_CONFIDENCE_BY_MODE[mode];
-        const devAdditions = await this.readExtraChannels();
-        const devIds = Object.keys(devAdditions).sort();
-        let devIndex = 0;
+        const extraConfidences = new Map<string, number>();
+        for (const [devId, devAddition] of Object.entries(await this.readExtraChannels())) extraConfidences.set(devId, devAddition.confidence);
+        for (const manualId of Object.keys((storedList[StorageKeyConstants.MANUAL_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {})) {
+            extraConfidences.set(manualId, ListFormatConstants.MAX_CONFIDENCE);
+        }
+        const extraIds = [...extraConfidences.keys()].sort();
+        let extraIndex = 0;
         let activeChannels = "";
         for (let index = 0; index < confidences.length; index++) {
             const listId = channelIds.slice(index * ListFormatConstants.CHANNEL_ID_LENGTH, (index + 1) * ListFormatConstants.CHANNEL_ID_LENGTH);
-            for (; devIndex < devIds.length && (devIds[devIndex] ?? "") < listId; devIndex++) {
-                if ((devAdditions[devIds[devIndex] ?? ""]?.confidence ?? 0) >= minConfidence) activeChannels += devIds[devIndex];
+            for (; extraIndex < extraIds.length && (extraIds[extraIndex] ?? "") < listId; extraIndex++) {
+                if ((extraConfidences.get(extraIds[extraIndex] ?? "") ?? 0) >= minConfidence) activeChannels += extraIds[extraIndex];
             }
-            const overridingAddition = devAdditions[listId];
-            if (overridingAddition !== undefined) {
-                devIndex++;
+            const overridingConfidence = extraConfidences.get(listId);
+            if (overridingConfidence !== undefined) {
+                extraIndex++;
             }
-            if ((overridingAddition?.confidence ?? confidences.charCodeAt(index)) >= minConfidence) {
+
+            if ((overridingConfidence ?? confidences.charCodeAt(index)) >= minConfidence) {
                 activeChannels += listId;
             }
         }
 
-        for (; devIndex < devIds.length; devIndex++) {
-            if ((devAdditions[devIds[devIndex] ?? ""]?.confidence ?? 0) >= minConfidence) activeChannels += devIds[devIndex];
+        for (; extraIndex < extraIds.length; extraIndex++) {
+            if ((extraConfidences.get(extraIds[extraIndex] ?? "") ?? 0) >= minConfidence) activeChannels += extraIds[extraIndex];
         }
         const activeMeta: ActiveListMeta = { channelCount: activeChannels.length / ListFormatConstants.CHANNEL_ID_LENGTH };
         await this.storage.setValues({ [StorageKeyConstants.ACTIVE_CHANNELS]: activeChannels, [StorageKeyConstants.ACTIVE_CHANNEL_TABLE]: ChannelIdHashIndex.buildTableText(activeChannels), [StorageKeyConstants.ACTIVE_META]: activeMeta });

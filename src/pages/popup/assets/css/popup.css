@@ -126,3 +126,129 @@ button:disabled {
     align-items: flex-start;
     gap: 0.4rem;
 }
+
+.manual-toggle {
+    margin-top: 0.8rem;
+}
+
+body.manual-open > :not(.title, #manual-panel) {
+    display: none;
+}
+
+body.manual-open {
+    display: flex;
+    flex-direction: column;
+}
+
+body.manual-open .manual-panel {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+body.manual-open .manual-panel > * {
+    flex-shrink: 0;
+}
+
+body.manual-open .manual-list {
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    flex: 1 1 auto;
+    min-height: 2rem;
+    max-height: none;
+}
+
+.manual-back {
+    margin-top: 0.6rem;
+    align-self: flex-start;
+}
+
+.manual-panel {
+    padding: 0.4rem 0.6rem 0.6rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.4rem;
+    background-color: var(--surface);
+}
+
+h2 {
+    font-size: 1.05rem;
+    margin: 0;
+    color: var(--accent);
+}
+
+.manual-search {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+    margin-top: 0.5rem;
+}
+
+input[type="search"] {
+    font: inherit;
+    padding: 0.25rem 0.4rem;
+    border: 0.1rem solid var(--border);
+    border-radius: 0.3rem;
+    background-color: rgba(0, 0, 0, 0.2);
+    color: var(--text);
+}
+
+.manual-filter {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 0.4rem;
+}
+
+.manual-list {
+    list-style: none;
+    margin: 0.5rem 0 0;
+    padding: 0;
+    max-height: 20rem;
+    overflow-y: auto;
+}
+
+.manual-list li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.4rem 0.25rem 0;
+    border-top: 0.05rem solid var(--border);
+}
+
+.manual-channel {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.manual-name {
+    overflow-wrap: anywhere;
+}
+
+.manual-id {
+    font-family: monospace;
+    font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+.listed .manual-name,
+.listed .manual-id {
+    text-decoration: line-through;
+    opacity: 0.6;
+}
+
+.manual-list button {
+    padding: 0.15rem 0.5rem;
+    font-size: 0.85em;
+}
+
+.manual-panel fieldset {
+    margin-top: 0.6rem;
+}
+
+.dev-share-now {
+    margin-top: 0.6rem;
+    align-self: flex-start;
+}

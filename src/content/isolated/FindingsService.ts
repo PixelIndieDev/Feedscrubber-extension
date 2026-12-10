@@ -40,17 +40,18 @@ export class FindingsService {
 
     findBlockedChannel(itemIds: ItemIds): string | null {
         let listedChannel: string | null = null;
-        for (let channelIndex = 0; channelIndex < itemIds.channelIds.length; channelIndex++) {
-            const channelId = itemIds.channelIds[channelIndex] ?? "";
-            if (this.subscribedChannels.has(channelId)) return null;
+        for (const channelId of itemIds.channelIds) {
+            if (!this.blockedChannels.has(channelId)) continue;
+            listedChannel = channelId;
+            break;
+        }
 
+        if (listedChannel === null) return null;
+        for (let channelIndex = 0; channelIndex < itemIds.channelIds.length; channelIndex++) {
+            if (this.subscribedChannels.has(itemIds.channelIds[channelIndex] ?? "")) return null;
             const topicArtistName = ChannelNameHashHelper.topicArtistName(itemIds.channelNames[channelIndex] ?? "");
             if (topicArtistName !== null && this.subscribedNameHashes.has(ChannelNameHashHelper.hashName(topicArtistName))) {
                 return null;
-            }
-
-            if (listedChannel === null && this.blockedChannels.has(channelId)) {
-                listedChannel = channelId;
             }
         }
         return listedChannel;

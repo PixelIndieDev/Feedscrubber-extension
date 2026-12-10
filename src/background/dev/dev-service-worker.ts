@@ -10,6 +10,7 @@ const devChannelSaving = new DevChannelSaving(backgroundServices.storage, new Ch
 backgroundServices.runtime.addMessageListener((message) => {
     const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};
     if (requestFields.type === "dev.sendNextFeedback") return backgroundServices.feedbackScheduler.sendNextNow();
+    if (requestFields.type === "dev.shareManualAdditions") return backgroundServices.manualAdditionSharer.shareWaitingAdditions(true);
 
     if (requestFields.type === "dev.addChannel" && typeof requestFields.input === "string" && typeof requestFields.confidence === "number") {
         return devChannelSaving.addChannel(requestFields.input, requestFields.confidence);

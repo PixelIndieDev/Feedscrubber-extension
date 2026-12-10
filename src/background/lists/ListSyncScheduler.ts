@@ -13,7 +13,9 @@ export class ListSyncScheduler {
     }
 
     async handleAlarm(alarmName: string): Promise<void> {
-        if (alarmName === "list-sync" || alarmName === "list-sync-retry") await this.syncNow();
+        if (alarmName === "list-sync" || alarmName === "list-sync-retry") {
+            await this.syncNow();
+        }
     }
 
     async syncIfDue(): Promise<void> {

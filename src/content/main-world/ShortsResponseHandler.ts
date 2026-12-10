@@ -22,7 +22,8 @@ export class ShortsResponseHandler {
         }
 
         this.rememberSeenShorts(checkedItems);
-        const blockedVideoIds = await this.checkShorts({ items: checkedItems, usernameChannels: walkResult.extraction.usernameChannels });
+        const reelExtraction: ExtractionResult = { items: checkedItems, usernameChannels: walkResult.extraction.usernameChannels };
+        const blockedVideoIds = await this.checkShorts(reelExtraction);
         if (__FEEDSCR_DEV__ && blockedVideoIds.length > 0) {
             console.debug(`[feedscr] ${endpoint}: ${blockedVideoIds.length} blocked Shorts, skipped when they play`);
         }
@@ -34,16 +35,21 @@ export class ShortsResponseHandler {
             return;
         }
         this.rememberSeenShorts([playerItem]);
-        await this.checkShorts({ items: [playerItem], usernameChannels: [] });
+        const playerExtraction: ExtractionResult = { items: [playerItem], usernameChannels: [] };
+        await this.checkShorts(playerExtraction);
     }
 
     async recheckSeenShorts(): Promise<void> {
-        if (this.seenShorts.size > 0) await this.checkShorts({ items: [...this.seenShorts.values()], usernameChannels: [] });
+        if (this.seenShorts.size === 0) return;
+        const seenExtraction: ExtractionResult = { items: [...this.seenShorts.values()], usernameChannels: [] };
+        await this.checkShorts(seenExtraction);
     }
 
     private rememberSeenShorts(items: readonly ExtractedItem[]): void {
         for (const item of items) {
-            if (item.videoId === null || item.channelIds.length === 0) continue;
+            if (item.videoId === null || item.channelIds.length === 0) {
+                continue;
+            }
             this.seenShorts.delete(item.videoId);
             this.seenShorts.set(item.videoId, item);
             if (this.seenShorts.size > InnerTubeFormatConstants.SHORTS_REMEMBERED_LIMIT) {

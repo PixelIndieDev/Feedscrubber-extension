@@ -5,6 +5,7 @@ import type { ExtractionResult } from "../../shared/structs/ExtractionResultStru
 export class ItemRegistry {
     private readonly videoChannels = new Map<string, readonly string[]>();
     private readonly usernameChannels = new Map<string, string>();
+    private readonly channelUsernames = new Map<string, string>();
     private readonly channelNames = new Map<string, string>();
     private readonly notInterestedTokens = new Map<string, TimedFeedbackToken>();
     private readonly dontRecommendChannelTokens = new Map<string, TimedFeedbackToken>();
@@ -38,6 +39,7 @@ export class ItemRegistry {
         }
         for (const pair of extraction.usernameChannels) {
             this.rememberBounded(this.usernameChannels, ItemRegistry.normalizeUsername(pair.username), pair.channelId);
+            this.rememberBounded(this.channelUsernames, pair.channelId, pair.username);
         }
     }
 
@@ -55,6 +57,10 @@ export class ItemRegistry {
 
     channelNameFor(channelId: string): string | undefined {
         return this.channelNames.get(channelId);
+    }
+
+    usernameFor(channelId: string): string | undefined {
+        return this.channelUsernames.get(channelId);
     }
 
     channelIdForUsername(username: string): string | undefined {

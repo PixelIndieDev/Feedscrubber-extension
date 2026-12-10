@@ -1,8 +1,10 @@
+import { PermissionsAccessor } from "../../../../platform/PermissionsAccessor";
 import { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
 import { StorageAccessor } from "../../../../platform/StorageAccessor";
 import { TabsAccessor } from "../../../../platform/TabsAccessor";
 import { AsyncFailureHelper } from "../../../../shared/helpers/AsyncFailureHelper";
 import { PageTextHelper } from "../../../../shared/helpers/PageTextHelper";
+import { ManualSharingSwitch } from "../../../../shared/settings/ManualSharingSwitch";
 import { SettingsSaving } from "../../../../shared/settings/SettingsSaving";
 import type { ExtensionRequest } from "../../../../shared/structs/ExtensionRequestStruct";
 
@@ -17,4 +19,5 @@ async function renderFeedbackOption(): Promise<void> {
 
 PageTextHelper.fillPageTexts();
 AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
+AsyncFailureHelper.runSafely(new ManualSharingSwitch(new StorageAccessor(), new RuntimeAccessor(), new PermissionsAccessor(), document.getElementById("share-enabled") as HTMLInputElement, document.getElementById("share-options") as HTMLElement).start(), "startSharingSwitch");
 document.getElementById("player-question-close")?.addEventListener("click", () => AsyncFailureHelper.runSafely(new TabsAccessor().closeCurrentTab(), "closeCurrentTab"));

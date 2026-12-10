@@ -1,3 +1,5 @@
+import { ManualAdditionsPanel } from "./ManualAdditionsPanel";
+import { PermissionsAccessor } from "../../../../platform/PermissionsAccessor";
 import { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
 import { StorageAccessor } from "../../../../platform/StorageAccessor";
 import { FeedbackConstants } from "../../../../shared/constants/FeedbackConstants";
@@ -120,3 +122,4 @@ AsyncFailureHelper.runSafely(renderModeOptions(), "renderModeOptions");
 AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
 AsyncFailureHelper.runSafely(renderListStatus(), "renderListStatus");
 AsyncFailureHelper.runSafely(renderFeedbackStatus(), "renderFeedbackStatus");
+new ManualAdditionsPanel(storage, runtime, new PermissionsAccessor()).start();
