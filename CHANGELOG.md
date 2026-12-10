@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.2.0
+- Added "Manual additions" functionality
+    - "Block this channel with Feedscrubber" can be used in the three-dot menu of videos and shorts and in the YouTube Music's song menus (three dots and right-click)
+    - Manual additions can automatically be shared with the automatic system by opting-in "Share my manual additions with Feedscrubber"
+
 ## 1.1.0
 - Added mobile support
 - Improved shorts skip handling
