@@ -1,9 +1,9 @@
 import { createHash } from "node:crypto";
 import { readFile } from "node:fs/promises";
 import { createServer } from "node:http";
-import { resolve } from "node:path";
+import { join, resolve } from "node:path";
 
-const listPath = resolve(process.argv[2] ?? "../blockLists/blocklist.json");
+const listPath = process.argv[2] === undefined ? join(import.meta.dirname, "..", "blockLists", "blocklist.json") : resolve(process.argv[2]);
 const port = 8787;
 
 createServer(async (request, response) => {
