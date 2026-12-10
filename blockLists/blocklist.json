@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-10T19:43:54Z",
+  "generatedAt": "2026-12-10T19:46:10Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -93221,6 +93221,7 @@
     {"id":"UC8DZRCn69nH3sjb0ltDHedQ","usrn":"@deepins_peremotka_fan","conf":67},
     {"id":"UCvERdoCVbuWKl4EEORevNig","usrn":"@Kripnarezka","conf":67},
     {"id":"UCHckWYAxA1sKVruQG-zjO_A","usrn":"@deepinsslive","conf":73},
-    {"id":"UCI3kPhb0-6fAt3hMqSNt68w","usrn":"@deepinsvibe","conf":73}
+    {"id":"UCI3kPhb0-6fAt3hMqSNt68w","usrn":"@deepinsvibe","conf":73},
+    {"id":"UC2_ple4WT0E2WieWmN37Vvw","usrn":"@shtozatim","conf":69}
   ]
 }
