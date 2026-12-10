@@ -5,7 +5,7 @@
 Feedscrubber is a browser extension that hides AI-generated videos and AI music from known AI channels on its curated blocklist and automatically sends "Not interested" and "Don't recommend channel" requests to Youtube.
 
 ## How Blocking Works
-Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically. If you come across an AI channel that is not yet blocked, you can submit the AI channe; by opening a new issue on the 'PixelIndieDev/Feedscrubber-extension' GitHub repository.
+Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically, unless you block them yourself with "Block this channel with Feedscrubber" in the three-dot menu of a video, Short or song. If you come across an AI channel that is not yet blocked, you can submit the AI channel by enabling the enabling the 'Share my manual additions with Feedscrubber' setting or by opening a new issue on the 'PixelIndieDev/Feedscrubber-extension' GitHub repository.
 
 ## Key Features
 * **Hide AI Videos and Shorts on YouTube:** Visually filters out videos and Shorts from blocklisted AI-generated channels.
@@ -35,6 +35,12 @@ This extension has the following settings:
     - The strictness mode controls how certain AI detections should be before they are removed from your feed.
 - Feedback sending checkbox.
     - This checkbox enables the optional automatic feedback sending.
+- Manual additions (the "Manual additions" button).
+    - Lists the channels you blocked yourself with the "Block this channel with Feedscrubber" option in the three-dot menu of a video, Short or song (on YouTube Music also by right-clicking a song).
+    - Search the list by channel name or ID, and remove a channel with its 'remove' button.
+    - Channels that are on the blocklist by now are crossed out. The "Only show channels that are not on the blocklist" checkbox hides them.
+- Share my manual additions checkbox (off by default).
+    - When enabled, the channel IDs of your manual additions that are not on the blocklist yet are sent to Feedscrubber's server about once a day, to be checked by the automated detection. Only the channel IDs are sent. See the [privacy policy](PRIVACY.md).
 
 ![Feedscrubber Chrome extension settings popup showing strictness modes and automatic feedback toggle](/readme_assets/feedscrubber_image_store.png)
 
