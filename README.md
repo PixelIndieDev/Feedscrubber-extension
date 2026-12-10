@@ -2,11 +2,14 @@
 
 ![Feedscrubber icon](/icons/icon-128.png) 
 
-Feedscrubber is a browser extension that cleans/removes AI-Generated videos and AI music from your feed and automatically sends "Not interested" and "Don't recommend channel" requests to Youtube.
+Feedscrubber is a browser extension that hides AI-generated videos and AI music from known AI channels on its curated blocklist and automatically sends "Not interested" and "Don't recommend channel" requests to Youtube.
+
+## How Blocking Works
+Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically. If you come across an AI channel that is not yet blocked, you can submit the AI channe; by opening a new issue on the 'PixelIndieDev/Feedscrubber-extension' GitHub repository.
 
 ## Key Features
-* **Hide AI Videos and Shorts on YouTube:** Visually filters out videos and Shorts from known AI-generated channels.
-* **Skip and Dequeue AI Music on YouTube Music:** Automatically skips tracks from blocked AI artists if they start playing and removes AI songs from your active play queue.
+* **Hide AI Videos and Shorts on YouTube:** Visually filters out videos and Shorts from blocklisted AI-generated channels.
+* **Skip and Dequeue AI Music on YouTube Music:** Automatically skips tracks from blocklisted AI artists if they start playing and removes AI songs from your active play queue.
 * **Persistent Channel ID Blocklist:** Tracks channels by their permanent YouTube Channel ID rather than handle or display name, so channel renames never bypass the filter.
 * **Automatic Algorithm "Training" (optional):** Sends YouTube's built-in **"Not interested"** and **"Don't recommend channel"** feedback requests on all items it hides. Over time, this should train your YouTube algorithm to stop recommending AI content altogether.
 
@@ -49,7 +52,7 @@ Each entry in the blocklist contains the following fields:
 - `usrn` (optional): The username captured at the moment the ID was added.
 - `conf`: The confidence level for the entry. For example, `95%` means there is a 95% chance the channel is AI-generated.
 
-The blocklist is updated through manual additions, but primarily relies on automated detection. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. The blocklist is probably one of the most complete AI channel lists.
+The blocklist is updated through manual additions, but primarily relies on automated detection. Manual additions that users choose to share are checked by the same automated detection, they are never added to the list directly. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. This blocklist is probably one of the most complete AI channel lists.
 
 ### What qualifies as an AI channel?
 - Uses mainly AI voiceovers
