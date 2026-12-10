@@ -3,12 +3,14 @@ import { existsSync } from "node:fs";
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, join, relative, resolve, sep } from "node:path";
 
+const DEFAULT_ADDITIONS_URL = "https://feedscr-additions.pixelindiedev-cloudflare.workers.dev/v1/additions";
 const extensionRoot = join(import.meta.dirname, "..");
 let outdir = join(extensionRoot, "dist");
-let listSource = join(extensionRoot, "..", "blockLists", "blocklist.json");
+let listSource = join(extensionRoot, "blockLists", "blocklist.json");
 let devBuild = false;
 let liveFeedback = false;
 let requireIcons = false;
+let additionsUrl = DEFAULT_ADDITIONS_URL;
 for (const argument of process.argv.slice(2)) {
     if (argument.startsWith("--list-source=")) {
         listSource = argument.slice("--list-source=".length);
@@ -20,6 +22,8 @@ for (const argument of process.argv.slice(2)) {
         liveFeedback = true;
     } else if (argument === "--require-icons") {
         requireIcons = true;
+    } else if (argument.startsWith("--additions-url=")) {
+        additionsUrl = argument.slice("--additions-url=".length);
     } else {
         console.error(`unknown argument ${argument}`);
         process.exit(1);
@@ -34,6 +38,11 @@ if (/^https?:\/\//.test(listSource)) {
         console.error(`--list-source must use https, plain http is only allowed for localhost: ${listSource}`);
         process.exit(1);
     }
+}
+
+if (additionsUrl !== "" && new URL(additionsUrl).protocol !== "https:") {
+    console.error(`--additions-url must use https: ${additionsUrl}`);
+    process.exit(1);
 }
 
 const manifest = JSON.parse(await readFile(join(extensionRoot, "manifest.json"), "utf8"));
@@ -53,7 +62,7 @@ if (missingIcons.length > 0) {
     delete manifest.action.default_icon;
 }
 
-const define = { __FEEDSCR_LIST_URL__: JSON.stringify(remoteListUrl === null ? "" : remoteListUrl.href), __FEEDSCR_DEV__: JSON.stringify(devBuild), __FEEDSCR_LIVE_FEEDBACK__: JSON.stringify(liveFeedback) };
+const define = { __FEEDSCR_LIST_URL__: JSON.stringify(remoteListUrl === null ? "" : remoteListUrl.href), __FEEDSCR_DEV__: JSON.stringify(devBuild), __FEEDSCR_LIVE_FEEDBACK__: JSON.stringify(liveFeedback), __FEEDSCR_ADDITIONS_URL__: JSON.stringify(additionsUrl) };
 const pageEntryPoints = [{ in: "src/content/main-world/index.ts", out: "main-world" }, { in: "src/content/isolated/index.ts", out: "isolated" }, { in: "src/pages/popup/assets/typescript/popup.ts", out: "assets/typescript/popup" }, { in: "src/pages/player-question/assets/typescript/player-question.ts", out: "assets/typescript/player-question" }];
 const pageNames = devBuild ? ["popup", "player-question", "dev"] : ["popup", "player-question"];
 
@@ -111,4 +120,4 @@ if (remoteListUrl === null) {
     await copyFile(resolve(listSource), join(outdir, "blocklist.json"));
 }
 await copyFile(join(extensionRoot, "THIRD_PARTY_LICENSES.txt"), join(outdir, "THIRD_PARTY_LICENSES.txt"));
-console.log(`built ${devBuild ? "dev" : "production"} extension (feedback ${liveFeedback ? "LIVE, requests are sent to YouTube" : `dry run, nothing is sent${devBuild ? ", requests are logged" : ""}`}) in ${outdir} with list source ${remoteListUrl === null ? `packaged file ${resolve(listSource)}` : remoteListUrl.href}`);
+console.log(`built ${devBuild ? "dev" : "production"} extension (feedback ${liveFeedback ? "LIVE, requests are sent to YouTube" : `dry run, nothing is sent${devBuild ? ", requests are logged" : ""}`}) in ${outdir} with list source ${remoteListUrl === null ? `packaged file ${resolve(listSource)}` : remoteListUrl.href}, manual addition sharing ${additionsUrl === "" ? "off (empty --additions-url)" : `to ${additionsUrl}`}`);
