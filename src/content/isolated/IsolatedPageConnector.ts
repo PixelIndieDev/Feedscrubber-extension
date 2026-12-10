@@ -3,6 +3,7 @@ import { PageConnectorMessageChecker } from "../../shared/helpers/PageConnectorM
 import type { ExtractedItemsMessage } from "../../shared/structs/ExtractedItemsMessageStruct";
 import type { FindingsMessage } from "../../shared/structs/FindingsMessageStruct";
 import type { FindingsChangedMessage } from "../../shared/structs/FindingsChangedMessageStruct";
+import type { SkipShortMessage } from "../../shared/structs/SkipShortMessageStruct";
 
 export class IsolatedPageConnector {
     constructor(private readonly onExtractedItems: (message: ExtractedItemsMessage) => readonly number[]) {
@@ -11,6 +12,11 @@ export class IsolatedPageConnector {
 
     sendFindingsChanged(): void {
         const message: FindingsChangedMessage = { source: PageConnectorConstants.MESSAGE_SOURCE, type: "findings-changed" };
+        window.postMessage(message, window.location.origin);
+    }
+
+    sendSkipShort(): void {
+        const message: SkipShortMessage = { source: PageConnectorConstants.MESSAGE_SOURCE, type: "skip-short" };
         window.postMessage(message, window.location.origin);
     }
 

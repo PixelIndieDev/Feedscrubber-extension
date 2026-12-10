@@ -120,6 +120,7 @@ if (!onMusic) {
     }).start();
 }
 pageConnector.listenForFindingsChanges(recheckAfterFindingsChange);
+pageConnector.listenForSkipShort(() => shortsController.skipPlayingShort());
 responseInterceptor.install();
 new MainWorldFeedbackBridge().listenForFeedbackRequests((action) => feedbackDoer.executeFeedback(action));
 subscriptionBridge.listenForSubscriptionRequests((scope) => requestIdleCallback(() => AsyncFailureHelper.runSafely(syncSubscriptions(scope), "syncSubscriptions")));

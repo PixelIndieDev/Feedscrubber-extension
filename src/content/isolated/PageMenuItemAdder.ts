@@ -8,7 +8,7 @@ import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetSt
 export class PageMenuItemAdder {
     private watchFramesLeft = 0;
 
-    constructor(private readonly menuTargetReader: MenuTargetReader, private readonly requestBlock: (target: MenuChannelTarget) => Promise<unknown>) {
+    constructor(private readonly menuTargetReader: MenuTargetReader, private readonly requestBlock: (target: MenuChannelTarget) => Promise<unknown>, private readonly onBlockedMenuClosed: () => void) {
         
     }
 
@@ -71,6 +71,7 @@ export class PageMenuItemAdder {
     private addPopupItem(menuList: Element, sampleItem: Element | null, iconSelector: string, textSelector: string, iconSize: number, openerTarget: MenuChannelTarget | null, atStart: boolean): void {
         const menuItem = PageMenuItemAdder.createElement("div", "", []);
         menuItem.setAttribute("role", "menuitem");
+        menuItem.tabIndex = -1;
         const icon = PageMenuItemAdder.createIcon("", iconSize);
         const label = PageMenuItemAdder.createElement("span", "", []);
         PageMenuItemAdder.copyStyles(sampleItem, menuItem, ManualAdditionConstants.MENU_HOST_STYLES);
@@ -120,6 +121,14 @@ export class PageMenuItemAdder {
         });
     }
 
+    private static whenMenuGone(menuList: Element, onGone: () => void, framesLeft: number): void {
+        if (framesLeft > 0 && menuList.isConnected && menuList.getClientRects().length > 0) {
+            requestAnimationFrame(() => PageMenuItemAdder.whenMenuGone(menuList, onGone, framesLeft - 1));
+            return;
+        }
+        setTimeout(onGone, ManualAdditionConstants.AFTER_MENU_CLOSE_DELAY_MILLISEC);
+    }
+
     private placeItem(menuList: Element, menuItem: HTMLElement, label: HTMLElement, atStart: boolean, openerTarget: MenuChannelTarget | null): void {
         menuItem.setAttribute(ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE, "");
         label.textContent = PageTextConstants.PAGE_MENU_BLOCK_CHANNEL;
@@ -133,7 +142,10 @@ export class PageMenuItemAdder {
             AsyncFailureHelper.runSafely(this.requestBlock(target).then((added) => {
                 if (__FEEDSCR_DEV__) console.debug(`[feedscr] menu block of ${target.channelId}: ${String(added)}`);
                 label.textContent = added === true ? PageTextConstants.PAGE_MENU_BLOCKED : PageTextConstants.PAGE_MENU_NOT_ADDED;
-                if (added === true) PageMenuItemAdder.closeMenu(menuList);
+                if (added === true) {
+                    PageMenuItemAdder.closeMenu(menuList);
+                    PageMenuItemAdder.whenMenuGone(menuList, this.onBlockedMenuClosed, ManualAdditionConstants.MENU_CLOSE_WATCH_FRAMES);
+                }
             }), "requestBlock");
         };
         let pressX = Number.NaN;

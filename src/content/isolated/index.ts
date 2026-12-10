@@ -14,6 +14,7 @@ import { FindingsService } from "./FindingsService";
 import { RuntimeAccessor } from "../../platform/RuntimeAccessor";
 import { StorageAccessor } from "../../platform/StorageAccessor";
 import { FeedbackConstants } from "../../shared/constants/FeedbackConstants";
+import { ManualAdditionConstants } from "../../shared/constants/ManualAdditionConstants";
 import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
 import { FeedbackOutcome } from "../../shared/enums/FeedbackOutcomeEnum";
 import { FeedbackMessageChecker } from "../../shared/helpers/FeedbackMessageChecker";
@@ -76,6 +77,8 @@ menuTargetReader.listen();
 new PageMenuItemAdder(menuTargetReader, (target) => {
     const addRequest: ExtensionRequest = { type: "manualAddition.add", target };
     return runtime.sendToServiceWorker(addRequest);
+}, () => {
+    if (location.pathname.startsWith(ManualAdditionConstants.SHORTS_PATH_PREFIX)) pageConnector.sendSkipShort();
 }).listen();
 runtime.addMessageListener((message) => {
     const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};

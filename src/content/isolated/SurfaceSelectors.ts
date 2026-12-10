@@ -4,7 +4,8 @@ export class SurfaceSelectors {
 
     static readonly LINK_SELECTOR = "a[href]";
     static readonly PAGE_MENU_CONTAINER_SELECTOR = "ytmusic-popup-container, ytd-popup-container, bottom-sheet-container";
-    static readonly PAGE_VIDEO_ROOT_SELECTOR = "ytd-reel-video-renderer, ytd-watch-metadata";
+    static readonly SHORTS_NOT_PLAYER_SELECTOR = "ytd-engagement-panel-section-list-renderer, ytd-masthead, ytm-mobile-topbar-renderer";
+    static readonly SHORTS_CHANNEL_BAR_SELECTOR = "yt-reel-channel-bar-view-model";
     static readonly MUSIC_MENU_LIST_SELECTOR = "ytmusic-popup-container tp-yt-iron-dropdown ytmusic-menu-popup-renderer tp-yt-paper-listbox#items";
     static readonly MUSIC_MENU_ITEM_SELECTOR = "ytmusic-menu-service-item-renderer";
     static readonly MUSIC_MENU_ICON_SELECTOR = "yt-icon.icon";
@@ -17,7 +18,7 @@ export class SurfaceSelectors {
     static readonly DESKTOP_POPUP_ITEM_SELECTOR = "ytd-menu-service-item-renderer tp-yt-paper-item";
     static readonly DESKTOP_POPUP_ICON_SELECTOR = "yt-icon";
     static readonly DESKTOP_POPUP_TEXT_SELECTOR = "yt-formatted-string.title";
-    static readonly SHEET_LIST_MENU_SELECTOR = "bottom-sheet-container yt-list-view-model[role='menu'], ytd-popup-container yt-list-view-model[role='menu']";
+    static readonly SHEET_LIST_MENU_SELECTOR = "bottom-sheet-container yt-list-view-model[role='menu'], ytd-popup-container yt-list-view-model[role='menu'], bottom-sheet-container .bottom-sheet-media-menu-item";
     static readonly SHEET_LIST_ITEM_SELECTOR = "yt-list-item-view-model";
     static readonly MOBILE_BUTTON_MENU_SELECTOR = "bottom-sheet-container .bottom-sheet-media-menu-item";
     static readonly MOBILE_MENU_BUTTON_SELECTOR = "button.menu-item-button";

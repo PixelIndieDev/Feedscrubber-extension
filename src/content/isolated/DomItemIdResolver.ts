@@ -22,7 +22,7 @@ export class DomItemIdResolver {
                 continue;
             }
 
-            const channelId = path.startsWith("/channel/") ? path.slice("/channel/".length) : path.startsWith("/@") ? this.itemRegistry.channelIdForUsername(path.slice(1)) : undefined;
+            const channelId = path.startsWith("/channel/") ? path.slice("/channel/".length) : path.startsWith("/@") ? this.itemRegistry.channelIdForUsername(path.slice(1).split("/")[0] ?? "") : undefined;
             if (channelId !== undefined && ListFormatConstants.CHANNEL_ID_PATTERN.test(channelId) && !channelIds.includes(channelId)) {
                 channelIds.push(channelId);
             }

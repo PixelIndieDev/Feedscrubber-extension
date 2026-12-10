@@ -29,9 +29,7 @@ export class ManualAdditionsPanel {
         this.searchInput.addEventListener("input", () => this.renderList());
         this.hideListedCheckbox.addEventListener("change", () => this.renderList());
         this.storage.addChangeListener((changedKeys) => {
-            if (changedKeys.includes(StorageKeyConstants.MANUAL_ADDITIONS)) {
-                AsyncFailureHelper.runSafely(this.reloadAdditions(), "reloadAdditions");
-            }
+            if (changedKeys.includes(StorageKeyConstants.MANUAL_ADDITIONS)) AsyncFailureHelper.runSafely(this.reloadAdditions(), "reloadAdditions");
         });
         AsyncFailureHelper.runSafely(this.reloadAdditions(), "reloadAdditions");
         AsyncFailureHelper.runSafely(new ManualSharingSwitch(this.storage, this.runtime, this.permissions, document.getElementById("share-enabled") as HTMLInputElement, document.getElementById("share-options") as HTMLElement).start(), "startSharingSwitch");

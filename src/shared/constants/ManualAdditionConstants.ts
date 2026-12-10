@@ -1,9 +1,11 @@
 export class ManualAdditionConstants {
     static readonly MAX_MANUAL_ADDITIONS = 1024;
     static readonly MAX_NAME_LENGTH = 256;
-    static readonly MENU_TARGET_MAX_AGE_MILLISEC = 60000;
+    static readonly SHORTS_PATH_PREFIX = "/shorts/";
     static readonly PAGE_MENU_ITEM_ATTRIBUTE = "data-feedscr-menu-item";
     static readonly PAGE_MENU_WATCH_FRAMES = 90;
+    static readonly MENU_CLOSE_WATCH_FRAMES = 90;
+    static readonly AFTER_MENU_CLOSE_DELAY_MILLISEC = 300;
     static readonly PAGE_MENU_TAP_SLOP_PX = 10;
     static readonly ESCAPE_KEY_CODE = 27;
     static readonly MENU_OPENER_EVENTS = ["contextmenu", "click"];

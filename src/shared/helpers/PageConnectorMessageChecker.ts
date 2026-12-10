@@ -3,6 +3,7 @@ import { PageConnectorConstants } from "../constants/PageConnectorConstants";
 import type { ExtractedItemsMessage } from "../structs/ExtractedItemsMessageStruct";
 import type { FindingsMessage } from "../structs/FindingsMessageStruct";
 import type { FindingsChangedMessage } from "../structs/FindingsChangedMessageStruct";
+import type { SkipShortMessage } from "../structs/SkipShortMessageStruct";
 
 export class PageConnectorMessageChecker {
     static isValidExtractedItemsMessage(data: unknown): data is ExtractedItemsMessage {
@@ -42,6 +43,12 @@ export class PageConnectorMessageChecker {
         }
         const message = data as Record<string, unknown>;
         return message.source === PageConnectorConstants.MESSAGE_SOURCE && message.type === "findings-changed";
+    }
+
+    static isValidSkipShortMessage(data: unknown): data is SkipShortMessage {
+        if (typeof data !== "object" || data === null) return false;
+        const message = data as Record<string, unknown>;
+        return message.source === PageConnectorConstants.MESSAGE_SOURCE && message.type === "skip-short";
     }
 
     static isValidFindingsMessage(data: unknown): data is FindingsMessage {

@@ -28,6 +28,12 @@ export class MainWorldPageConnector {
         });
     }
 
+    listenForSkipShort(onSkipShort: () => void): void {
+        window.addEventListener("message", (event) => {
+            if (event.source === window && PageConnectorMessageChecker.isValidSkipShortMessage(event.data)) onSkipShort();
+        });
+    }
+
     sendExtraction(extraction: ExtractionResult, feedbackAllowed: boolean): void {
         const chunkSize = PageConnectorConstants.MAX_ENTRIES_PER_MESSAGE;
         for (let start = 0; start < Math.max(extraction.items.length, extraction.usernameChannels.length); start += chunkSize) {

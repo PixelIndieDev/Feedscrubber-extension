@@ -7,14 +7,13 @@ import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetSt
 
 export class MenuTargetReader {
     private clickedElement: Element | null = null;
-    private clickedAt = 0;
 
     constructor(private readonly domItemIdResolver: DomItemIdResolver, private readonly itemRegistry: ItemRegistry) {
         
     }
 
     private static readPageVideoId(): string | null {
-        const videoId = location.pathname.startsWith("/shorts/") ? location.pathname.slice("/shorts/".length).split("/")[0] ?? "" : new URLSearchParams(location.search).get("v") ?? "";
+        const videoId = location.pathname.slice(ManualAdditionConstants.SHORTS_PATH_PREFIX.length).split("/")[0] ?? "";
         return PageConnectorConstants.VIDEO_ID_PATTERN.test(videoId) ? videoId : null;
     }
 
@@ -25,7 +24,6 @@ export class MenuTargetReader {
                     return;
                 }
                 this.clickedElement = event.target;
-                this.clickedAt = Date.now();
             }, { capture: true, passive: true });
         }
     }
@@ -33,18 +31,21 @@ export class MenuTargetReader {
     readTarget(): MenuChannelTarget | null {
         const clickedElement = this.clickedElement;
         this.clickedElement = null;
-        if (clickedElement === null || Date.now() - this.clickedAt > ManualAdditionConstants.MENU_TARGET_MAX_AGE_MILLISEC) {
-            return null;
-        }
+        if (clickedElement === null) return null;
 
         const itemRoot = clickedElement.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR);
-        const pageVideoRoot = itemRoot === null ? clickedElement.closest(SurfaceSelectors.PAGE_VIDEO_ROOT_SELECTOR) : null;
-        const resolveRoot = itemRoot ?? pageVideoRoot ?? clickedElement.closest(SurfaceSelectors.LINK_SELECTOR)?.parentElement ?? null;
-        if (resolveRoot === null) return null;
-        const pageVideoId = pageVideoRoot === null ? null : MenuTargetReader.readPageVideoId();
-        const channelId = (pageVideoId === null ? undefined : this.itemRegistry.channelIdsForVideo(pageVideoId)?.[0]) ?? this.domItemIdResolver.resolveItemIds(resolveRoot).channelIds[0];
-        if (channelId === undefined) return null;
-        let username = this.itemRegistry.usernameFor(channelId) ?? resolveRoot.querySelector("a[href^='/@']")?.getAttribute("href")?.slice(1).split(/[/?#]/u)[0] ?? "";
+        const onShortsPlayer = itemRoot === null && location.pathname.startsWith(ManualAdditionConstants.SHORTS_PATH_PREFIX) && clickedElement.closest(SurfaceSelectors.SHORTS_NOT_PLAYER_SELECTOR) === null;
+        const shortsChannelBars = onShortsPlayer ? document.querySelectorAll(SurfaceSelectors.SHORTS_CHANNEL_BAR_SELECTOR) : null;
+        const resolveRoot = itemRoot ?? (shortsChannelBars?.length === 1 ? shortsChannelBars[0] ?? null : null);
+        const pageVideoId = onShortsPlayer ? MenuTargetReader.readPageVideoId() : null;
+        const channelId = (pageVideoId === null ? undefined : this.itemRegistry.channelIdsForVideo(pageVideoId)?.[0]) ?? (resolveRoot === null ? undefined : this.domItemIdResolver.resolveItemIds(resolveRoot).channelIds[0]);
+        if (channelId === undefined) {
+            if (__FEEDSCR_DEV__ && onShortsPlayer) {
+                console.debug(`[feedscr] no channel known for the Short ${pageVideoId ?? "(no ID in the address)"}, the menu gets no block item`);
+            }
+            return null;
+        }
+        let username = this.itemRegistry.usernameFor(channelId) ?? resolveRoot?.querySelector("a[href^='/@']")?.getAttribute("href")?.slice(1).split(/[/?#]/u)[0] ?? "";
         try {
             username = decodeURIComponent(username);
         } catch {

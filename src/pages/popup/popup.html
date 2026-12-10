@@ -31,13 +31,16 @@
   <section id="manual-panel" class="manual-panel" hidden>
     <h2 data-text="MANUAL_TITLE"></h2>
     <p class="hint" data-text="MANUAL_HINT"></p>
-    <label class="manual-search">
-      <span data-text="MANUAL_SEARCH_LABEL"></span>
-      <input type="search" id="manual-search" autocomplete="off" spellcheck="false">
-    </label>
-    <label class="manual-filter"><input type="checkbox" id="manual-hide-listed"> <span data-text="MANUAL_HIDE_LISTED"></span></label>
-    <p id="manual-empty" class="hint" hidden></p>
-    <ul id="manual-list" class="manual-list"></ul>
+    <fieldset class="manual-channels">
+      <legend data-text="MANUAL_LIST_LEGEND"></legend>
+      <label class="manual-search">
+        <span data-text="MANUAL_SEARCH_LABEL"></span>
+        <input type="search" id="manual-search" autocomplete="off" spellcheck="false">
+      </label>
+      <label class="manual-filter"><input type="checkbox" id="manual-hide-listed"> <span data-text="MANUAL_HIDE_LISTED"></span></label>
+      <p id="manual-empty" class="hint" hidden></p>
+      <ul id="manual-list" class="manual-list"></ul>
+    </fieldset>
     <fieldset id="share-options" hidden>
       <legend data-text="SHARE_LEGEND"></legend>
       <label><input type="checkbox" id="share-enabled"> <span data-text="SHARE_SWITCH_LABEL"></span></label>

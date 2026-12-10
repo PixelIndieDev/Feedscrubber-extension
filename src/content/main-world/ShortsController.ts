@@ -41,12 +41,26 @@ export class ShortsController {
 
     private skipBlockedShort(): void {
         if (!location.pathname.startsWith(InnerTubeFormatConstants.SHORTS_PAGE_PREFIX)) return;
+        const playingVideoId = ShortsController.readPlayingVideoId();
+        if (playingVideoId === null || !this.blockedVideoIds.has(playingVideoId) || playingVideoId === this.enteredVideoId || playingVideoId === this.skippedVideoId) return;
+        this.skipShort(playingVideoId);
+        if (__FEEDSCR_DEV__) console.debug(`[feedscr] skipped blocked Short ${playingVideoId}`);
+    }
+
+    skipPlayingShort(): void {
+        if (!location.pathname.startsWith(InnerTubeFormatConstants.SHORTS_PAGE_PREFIX)) return;
+        const playingVideoId = ShortsController.readPlayingVideoId() ?? location.pathname.slice(InnerTubeFormatConstants.SHORTS_PAGE_PREFIX.length).split("/")[0] ?? "";
+        this.skipShort(playingVideoId);
+        if (__FEEDSCR_DEV__) console.debug(`[feedscr] skipped the Short ${playingVideoId} after blocking its channel`);
+    }
+
+    private static readPlayingVideoId(): string | null {
         const shortsPlayer = document.querySelector("#shorts-player, shorts-video #movie_player") as { getVideoData?: () => { video_id?: unknown } } | null;
         const playingVideoId = typeof shortsPlayer?.getVideoData === "function" ? shortsPlayer.getVideoData().video_id : undefined;
-        if (typeof playingVideoId !== "string" || !this.blockedVideoIds.has(playingVideoId) || playingVideoId === this.enteredVideoId || playingVideoId === this.skippedVideoId) {
-            return;
-        }
+        return typeof playingVideoId === "string" ? playingVideoId : null;
+    }
 
+    private skipShort(playingVideoId: string): void {
         this.skippedVideoId = playingVideoId;
         const shortsPage = document.querySelector("ytd-shorts") as { handleNextButtonClick?: (event: undefined, gestureType: string) => unknown } | null;
         if (typeof shortsPage?.handleNextButtonClick === "function") {
@@ -56,6 +70,5 @@ export class ShortsController {
         } else {
             window.dispatchEvent(new Event(InnerTubeFormatConstants.MOBILE_NEXT_SHORT_EVENT));
         }
-        if (__FEEDSCR_DEV__) console.debug(`[feedscr] skipped blocked Short ${playingVideoId}`);
     }
 }

@@ -34,6 +34,7 @@ export class PageTextConstants {
     static readonly MANUAL_TITLE = "Manual additions";
     static readonly MANUAL_BACK = "Back";
     static readonly MANUAL_HINT = "Add channels with \"Block this channel with Feedscrubber\" in the three-dot menu of a video, Short or song. They are blocked in every mode. Crossed out ones are on the blocklist now.";
+    static readonly MANUAL_LIST_LEGEND = "Your blocked channels";
     static readonly MANUAL_SEARCH_LABEL = "Search";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Channel name or ID";
     static readonly MANUAL_HIDE_LISTED = "Only show channels that are not on the blocklist";
