@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.1
+- Enabled support for running Feedscrubber in incognito
+- Increased the maximum manual additions send in a single share request from 16 to 1024
+
 ## 1.2.0
 - Added "Manual additions" functionality
     - "Block this channel with Feedscrubber" can be used in the three-dot menu of videos and shorts and in the YouTube Music's song menus (three dots and right-click)
