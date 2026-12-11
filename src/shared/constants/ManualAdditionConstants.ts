@@ -23,6 +23,6 @@ export class ManualAdditionConstants {
     static readonly MIN_SHARE_GAP_MINUTES = 1320;
     static readonly ACCEPTED_SHARE_RESULT = "accepted";
     static readonly MILLISEC_PER_MINUTE = 60000;
-    static readonly MAX_SHARED_PER_REQUEST = 16;
+    static readonly MAX_SHARED_PER_REQUEST = 1024;
     static readonly DATA_COLLECTION_TYPE = "websiteActivity";
 }
