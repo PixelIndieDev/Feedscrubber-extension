@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T12:16:24Z",
+  "generatedAt": "2026-12-12T12:41:45Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -102700,6 +102700,9 @@
     {"id":"UCzofu67t0DqFFUa2MVLDPgQ","usrn":"@大人も学べる世界の歴史","conf":96},
     {"id":"UCm9LrGpYBzLTXeyJqBcwSrg","usrn":"@Alexs_IA","conf":95},
     {"id":"UCa5QQFEclbfyM46pwOwd_9w","usrn":"@JackAI99","conf":100},
-    {"id":"UCf51OiEkmTneOZawILAu47g","usrn":"@pimsugeecharikhotr9763","conf":88}
+    {"id":"UCf51OiEkmTneOZawILAu47g","usrn":"@pimsugeecharikhotr9763","conf":88},
+    {"id":"UCQDmVNltrk7d2kP2O99r54g","usrn":"@CozySnowAmbience777","conf":75},
+    {"id":"UCGrhw8f8nI15NDS4kbyTybw","usrn":"@nyue888","conf":75},
+    {"id":"UC0OfiVHlK9bAw-IpEcAJa8w","usrn":"@NaraChillMusic","conf":85}
   ]
 }
