@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T11:14:23Z",
+  "generatedAt": "2026-12-12T11:45:23Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -102682,6 +102682,18 @@
     {"id":"UCE4wC0g3drAhA_8rUXefwLw","usrn":"@PAWSMEOWMEOW","conf":75},
     {"id":"UCCwzoZC3BOWYGTnGm76FuCA","usrn":"@동네바보-w2z","conf":75},
     {"id":"UCRGwg-MmXmm1L_jRayTufGw","usrn":"@tkgaming07-y2c","conf":75},
-    {"id":"UCuY92cVTrHkQC0WCL2WF2bw","usrn":"@kks-i8o","conf":83}
+    {"id":"UCuY92cVTrHkQC0WCL2WF2bw","usrn":"@kks-i8o","conf":83},
+    {"id":"UCS-RslEqb5gd9OxRNf9jhPA","usrn":"@ちゃお-o0x0o","conf":85},
+    {"id":"UCHXCHZCDdkgRFff8xX4gehQ","usrn":"@nocturnebloom_mv","conf":85},
+    {"id":"UCy0QIZWWeTFXaFACamidtqg","usrn":"@SereneLivingJazz","conf":67},
+    {"id":"UCa-FwuQeft3UGH8VPJ0zkIQ","usrn":"@lonelycoasterjp","conf":99},
+    {"id":"UC7r3-8KGSIlFKx2qDgkRRzw","usrn":"@yoshiweb","conf":95},
+    {"id":"UCzDR7baopGl0p6cxB5sDijA","usrn":"@cozinessoffical","conf":95},
+    {"id":"UCMnuhya_ObEhSK_faZ-josw","usrn":"@Almost_Tomorrow","conf":75},
+    {"id":"UC4U1PDl8WiDLyFxk3vMLcLQ","usrn":"@WarmCoffeeBossa-h9v","conf":100},
+    {"id":"UCJ_8c88jY438__QRpEvfceg","usrn":"@QuietChapterSounds","conf":100},
+    {"id":"UCcgyx4Vs9kaTokOZNvH9wHA","usrn":"@HoneyfernCottage","conf":100},
+    {"id":"UC4YaOt1yT-ZeyB0OmxHgolA","usrn":"@AIChannel","conf":92},
+    {"id":"UC7qKJ5ZremBzuFl1RnaUzOw","usrn":"@もちのろ","conf":75}
   ]
 }
