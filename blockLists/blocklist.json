@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-12T10:43:24Z",
+  "generatedAt": "2026-12-12T11:14:23Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -102679,6 +102679,9 @@
     {"id":"UCFCiqUekvZq199FCuX3r__A","usrn":"@smoothoperator-Official","conf":100},
     {"id":"UCh5BekRBMPJCoaAOGVzK4yA","usrn":"@akko_AI","conf":83},
     {"id":"UCGABqJpp73494rz8nncYu7w","usrn":"@OLEDFrameTVArt","conf":73},
-    {"id":"UCE4wC0g3drAhA_8rUXefwLw","usrn":"@PAWSMEOWMEOW","conf":75}
+    {"id":"UCE4wC0g3drAhA_8rUXefwLw","usrn":"@PAWSMEOWMEOW","conf":75},
+    {"id":"UCCwzoZC3BOWYGTnGm76FuCA","usrn":"@동네바보-w2z","conf":75},
+    {"id":"UCRGwg-MmXmm1L_jRayTufGw","usrn":"@tkgaming07-y2c","conf":75},
+    {"id":"UCuY92cVTrHkQC0WCL2WF2bw","usrn":"@kks-i8o","conf":83}
   ]
 }
