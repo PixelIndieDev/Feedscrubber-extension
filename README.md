@@ -4,9 +4,16 @@
 ![GitHub Repo stars](https://img.shields.io/github/stars/PixelIndieDev/Feedscrubber-extension?style=for-the-badge&color=FFD700)
 ![In Support](https://img.shields.io/badge/Status-In%20Support-brightgreen?style=for-the-badge)
 
-![Feedscrubber icon](/icons/icon-128.png) 
-
-Feedscrubber is a browser extension that hides AI-generated videos and AI music from known AI channels on its curated blocklist and automatically sends "Not interested" and "Don't recommend channel" requests to Youtube.
+<table>
+  <tr>
+    <td>
+      <strong>Feedscrubber</strong> is a browser extension that hides AI-generated videos and music from known AI channels using a curated blocklist, automatically sending <em>"Not interested"</em> and <em>"Don't recommend channel"</em> signals to YouTube.
+    </td>
+    <td width="140" align="center">
+      <img src="/icons/icon-128.png" alt="Feedscrubber icon" width="128" />
+    </td>
+  </tr>
+</table>
 
 ## How Blocking Works
 Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically, unless you block them yourself with "Block this channel with Feedscrubber" in the three-dot menu of a video, Short or song. If you come across an AI channel that is not yet blocked, you can submit the AI channel by enabling the enabling the 'Share my manual additions with Feedscrubber' setting or by opening a new issue on the 'PixelIndieDev/Feedscrubber-extension' GitHub repository.
