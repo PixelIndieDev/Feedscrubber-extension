@@ -1,5 +1,9 @@
 # Feedscrubber | Block AI Content on YouTube & Auto-Send "Not Interested" Feedback
 
+![Version](https://img.shields.io/github/manifest-json/v/PixelIndieDev/Feedscrubber-extension?style=for-the-badge&filename=manifest.json&label=version)
+![GitHub Repo stars](https://img.shields.io/github/stars/PixelIndieDev/Feedscrubber-extension?style=for-the-badge&color=FFD700)
+![In Support](https://img.shields.io/badge/Status-In%20Support-brightgreen?style=for-the-badge)
+
 ![Feedscrubber icon](/icons/icon-128.png) 
 
 Feedscrubber is a browser extension that hides AI-generated videos and AI music from known AI channels on its curated blocklist and automatically sends "Not interested" and "Don't recommend channel" requests to Youtube.
