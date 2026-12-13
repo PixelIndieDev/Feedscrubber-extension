@@ -34,7 +34,7 @@ export class MenuTargetReader {
         this.clickedElement = null;
         if (clickedElement === null) return null;
 
-        const itemRoot = clickedElement.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR);
+        const itemRoot = clickedElement.closest(SurfaceSelectors.MENU_OPENER_ROOT_SELECTOR);
         const onShortsPlayer = itemRoot === null && location.pathname.startsWith(ManualAdditionConstants.SHORTS_PATH_PREFIX) && clickedElement.closest(SurfaceSelectors.SHORTS_NOT_PLAYER_SELECTOR) === null;
         const shortsChannelBars = onShortsPlayer ? document.querySelectorAll(SurfaceSelectors.SHORTS_CHANNEL_BAR_SELECTOR) : null;
         const resolveRoot = itemRoot ?? (shortsChannelBars?.length === 1 ? shortsChannelBars[0] ?? null : null);
@@ -61,6 +61,24 @@ export class MenuTargetReader {
             username = "";
         }
         const target: MenuChannelTarget = { channelId, name: (this.itemRegistry.channelNameFor(channelId) ?? username).replace(/\s+/gu, " ").trim().slice(0, ManualAdditionConstants.MAX_NAME_LENGTH) };
+        return target;
+    }
+
+    readMenuTarget(menuList: Element): MenuChannelTarget | null {
+        let channelId: string | undefined;
+        for (const channelLink of menuList.querySelectorAll(SurfaceSelectors.MENU_CHANNEL_LINK_SELECTOR)) {
+            channelId = ManualAdditionConstants.MENU_CHANNEL_HREF_PATTERN.exec(channelLink.getAttribute("href") ?? "")?.[1];
+            if (channelId !== undefined) break;
+        }
+        if (channelId === undefined) {
+            for (const videoLink of menuList.querySelectorAll(SurfaceSelectors.MENU_VIDEO_LINK_SELECTOR)) {
+                const videoId = new URL(videoLink.getAttribute("href") ?? "", location.href).searchParams.get("v");
+                channelId = videoId === null ? undefined : this.itemRegistry.channelIdsForVideo(videoId)?.[0];
+                if (channelId !== undefined) break;
+            }
+        }
+        if (channelId === undefined) return null;
+        const target: MenuChannelTarget = { channelId, name: this.itemRegistry.channelNameFor(channelId) ?? "" };
         return target;
     }
 }

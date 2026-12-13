@@ -6,8 +6,6 @@ import { AsyncFailureHelper } from "../../shared/helpers/AsyncFailureHelper";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
 
 export class PageMenuItemAdder {
-    private watchFramesLeft = 0;
-
     constructor(private readonly menuTargetReader: MenuTargetReader, private readonly requestBlock: (target: MenuChannelTarget) => Promise<unknown>, private readonly onBlockedMenuClosed: () => void) {
         
     }
@@ -16,56 +14,22 @@ export class PageMenuItemAdder {
         const itemStyle = document.createElement("style");
         itemStyle.textContent = `[${ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE}]{cursor:pointer}`;
         document.documentElement.append(itemStyle);
-        for (const eventName of ManualAdditionConstants.MENU_OPENER_EVENTS) {
-            document.addEventListener(eventName, (event) => {
-                if (!(event.target instanceof Element) || event.target.closest(SurfaceSelectors.PAGE_MENU_CONTAINER_SELECTOR) !== null) {
-                    return;
-                }
-                const watching = this.watchFramesLeft > 0;
-                this.watchFramesLeft = ManualAdditionConstants.PAGE_MENU_WATCH_FRAMES;
-                if (!watching) requestAnimationFrame(() => this.watchForMenu());
-            }, { capture: true, passive: true });
-        }
     }
 
-    private static findOpenMenu(listSelector: string, itemSelector: string): Element | null {
-        for (const menuList of document.querySelectorAll(listSelector)) {
-            if (menuList.getClientRects().length > 0 && menuList.querySelector(itemSelector) !== null) {
-                return menuList;
-            }
+    createItem(menuList: Element, openerTarget: MenuChannelTarget | null): HTMLElement | null {
+        if (openerTarget === null && this.menuTargetReader.readMenuTarget(menuList) === null) return null;
+
+        if (menuList.matches(SurfaceSelectors.MUSIC_MENU_LIST_SELECTOR)) {
+            return this.createPopupItem(menuList, menuList.querySelector(SurfaceSelectors.MUSIC_MENU_ITEM_SELECTOR), SurfaceSelectors.MUSIC_MENU_ICON_SELECTOR, SurfaceSelectors.MUSIC_MENU_TEXT_SELECTOR, ManualAdditionConstants.MUSIC_ICON_SIZE_PX, "div", openerTarget);
         }
-        return null;
+
+        if (menuList.matches(SurfaceSelectors.DESKTOP_POPUP_LIST_SELECTOR)) {
+            return this.createPopupItem(menuList, menuList.querySelector(SurfaceSelectors.DESKTOP_POPUP_ITEM_SELECTOR), SurfaceSelectors.DESKTOP_POPUP_ICON_SELECTOR, SurfaceSelectors.DESKTOP_POPUP_TEXT_SELECTOR, ManualAdditionConstants.POPUP_ICON_SIZE_PX, "tp-yt-paper-item", openerTarget);
+        }
+        return menuList.matches(SurfaceSelectors.SHEET_LIST_MENU_SELECTOR) && menuList.querySelector(SurfaceSelectors.SHEET_LIST_ITEM_SELECTOR) !== null ? this.createSheetItem(menuList, openerTarget) : this.createButtonItem(menuList, openerTarget);
     }
 
-    private watchForMenu(): void {
-        const musicList = PageMenuItemAdder.findOpenMenu(SurfaceSelectors.MUSIC_MENU_LIST_SELECTOR, SurfaceSelectors.MUSIC_MENU_ITEM_SELECTOR);
-        const popupList = musicList === null ? PageMenuItemAdder.findOpenMenu(SurfaceSelectors.DESKTOP_POPUP_LIST_SELECTOR, SurfaceSelectors.DESKTOP_POPUP_ITEM_SELECTOR) : null;
-        const sheetList = musicList === null && popupList === null ? PageMenuItemAdder.findOpenMenu(SurfaceSelectors.SHEET_LIST_MENU_SELECTOR, SurfaceSelectors.SHEET_LIST_ITEM_SELECTOR) : null;
-        const buttonList = musicList === null && popupList === null && sheetList === null ? PageMenuItemAdder.findOpenMenu(SurfaceSelectors.MOBILE_BUTTON_MENU_SELECTOR, SurfaceSelectors.MOBILE_MENU_BUTTON_SELECTOR) : null;
-        const openList = musicList ?? popupList ?? sheetList ?? buttonList;
-        if (openList === null) {
-            this.watchFramesLeft--;
-            if (this.watchFramesLeft > 0) requestAnimationFrame(() => this.watchForMenu());
-            return;
-        }
-
-        this.watchFramesLeft = 0;
-        for (const oldItem of openList.querySelectorAll(`[${ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE}]`)) oldItem.remove();
-        const openerTarget = this.menuTargetReader.readTarget();
-        if (openerTarget === null && PageMenuItemAdder.readMenuChannel(openList) === null) return;
-
-        if (musicList !== null) {
-            this.addPopupItem(musicList, musicList.querySelector(SurfaceSelectors.MUSIC_MENU_ITEM_SELECTOR), SurfaceSelectors.MUSIC_MENU_ICON_SELECTOR, SurfaceSelectors.MUSIC_MENU_TEXT_SELECTOR, ManualAdditionConstants.MUSIC_ICON_SIZE_PX, "div", openerTarget, false);
-        } else if (popupList !== null) {
-            this.addPopupItem(popupList, popupList.querySelector(SurfaceSelectors.DESKTOP_POPUP_ITEM_SELECTOR), SurfaceSelectors.DESKTOP_POPUP_ICON_SELECTOR, SurfaceSelectors.DESKTOP_POPUP_TEXT_SELECTOR, ManualAdditionConstants.POPUP_ICON_SIZE_PX, "tp-yt-paper-item", openerTarget, true);
-        } else if (sheetList !== null) {
-            this.addSheetItem(sheetList, openerTarget);
-        } else {
-            this.addButtonItem(openList, openerTarget);
-        }
-    }
-
-    private addPopupItem(menuList: Element, sampleItem: Element | null, iconSelector: string, textSelector: string, iconSize: number, itemTagName: string, openerTarget: MenuChannelTarget | null, atStart: boolean): void {
+    private createPopupItem(menuList: Element, sampleItem: Element | null, iconSelector: string, textSelector: string, iconSize: number, itemTagName: string, openerTarget: MenuChannelTarget | null): HTMLElement {
         const menuItem = PageMenuItemAdder.createElement(itemTagName, sampleItem?.getAttribute("class") ?? "", []);
         menuItem.classList.remove(ManualAdditionConstants.POPUP_SELECTED_CLASS);
         menuItem.setAttribute("role", "menuitem");
@@ -80,10 +44,11 @@ export class PageMenuItemAdder {
         label.style.flex = "1 1 auto";
         label.style.minWidth = "0";
         menuItem.append(icon, label);
-        this.placeItem(menuList, menuItem, label, atStart, openerTarget);
+        this.prepareItem(menuList, menuItem, label, openerTarget);
+        return menuItem;
     }
 
-    private addSheetItem(sheetList: Element, openerTarget: MenuChannelTarget | null): void {
+    private createSheetItem(sheetList: Element, openerTarget: MenuChannelTarget | null): HTMLElement {
         const sampleItem = sheetList.querySelector(SurfaceSelectors.SHEET_LIST_ITEM_SELECTOR);
         const sampleClass = (partSelector: string, defaultClass: string): string => sampleItem?.querySelector(partSelector)?.getAttribute("class") ?? defaultClass;
         const label = PageMenuItemAdder.createElement("span", sampleClass(".ytListItemViewModelTitle", "ytAttributedStringHost ytListItemViewModelTitle ytAttributedStringWhiteSpacePreWrap"), []);
@@ -96,14 +61,17 @@ export class PageMenuItemAdder {
         const menuItem = PageMenuItemAdder.createElement("div", sampleItem?.getAttribute("class") ?? "ytListItemViewModelHost", [layoutWrapper]);
         menuItem.addEventListener("pointerenter", () => layoutWrapper.classList.add(ManualAdditionConstants.SHEET_HOVERED_CLASS));
         menuItem.addEventListener("pointerleave", () => layoutWrapper.classList.remove(ManualAdditionConstants.SHEET_HOVERED_CLASS));
-        this.placeItem(sheetList, menuItem, label, true, openerTarget);
+        this.prepareItem(sheetList, menuItem, label, openerTarget);
+        return menuItem;
     }
 
-    private addButtonItem(buttonList: Element, openerTarget: MenuChannelTarget | null): void {
+    private createButtonItem(buttonList: Element, openerTarget: MenuChannelTarget | null): HTMLElement {
         const label = PageMenuItemAdder.createElement("span", "ytAttributedStringHost", []);
         label.setAttribute("role", "text");
         const menuButton = PageMenuItemAdder.createElement("button", "menu-item-button", [PageMenuItemAdder.createElement("c3-icon", "", [PageMenuItemAdder.createIcon("yt-icon-shape ytSpecIconShapeHost", ManualAdditionConstants.SHEET_ICON_SIZE_PX)]), label]);
-        this.placeItem(buttonList, PageMenuItemAdder.createElement("ytm-menu-item", "", [menuButton]), label, true, openerTarget);
+        const menuItem = PageMenuItemAdder.createElement("ytm-menu-item", "", [menuButton]);
+        this.prepareItem(buttonList, menuItem, label, openerTarget);
+        return menuItem;
     }
 
     private static closeMenu(menuList: Element): void {
@@ -129,12 +97,12 @@ export class PageMenuItemAdder {
         setTimeout(onGone, ManualAdditionConstants.AFTER_MENU_CLOSE_DELAY_MILLISEC);
     }
 
-    private placeItem(menuList: Element, menuItem: HTMLElement, label: HTMLElement, atStart: boolean, openerTarget: MenuChannelTarget | null): void {
+    private prepareItem(menuList: Element, menuItem: HTMLElement, label: HTMLElement, openerTarget: MenuChannelTarget | null): void {
         menuItem.setAttribute(ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE, "");
         label.textContent = PageTextConstants.PAGE_MENU_BLOCK_CHANNEL;
         let blockSent = false;
         const sendBlock = (): void => {
-            const target = openerTarget ?? PageMenuItemAdder.readMenuChannel(menuList);
+            const target = openerTarget ?? this.menuTargetReader.readMenuTarget(menuList);
             if (target === null || blockSent) {
                 return;
             }
@@ -162,22 +130,6 @@ export class PageMenuItemAdder {
             sendBlock();
         });
 
-        if (atStart) {
-            menuList.prepend(menuItem);
-        } else {
-            menuList.append(menuItem);
-        }
-        window.dispatchEvent(new Event("resize"));
-    }
-
-    private static readMenuChannel(menuList: Element): MenuChannelTarget | null {
-        for (const channelLink of menuList.querySelectorAll(SurfaceSelectors.MENU_CHANNEL_LINK_SELECTOR)) {
-            const channelId = ManualAdditionConstants.MENU_CHANNEL_HREF_PATTERN.exec(channelLink.getAttribute("href") ?? "")?.[1];
-            if (channelId === undefined) continue;
-            const target: MenuChannelTarget = { channelId, name: "" };
-            return target;
-        }
-        return null;
     }
 
     private static copyStyles(sampleElement: Element | null, targetElement: HTMLElement, styleNames: readonly string[]): void {

@@ -15,6 +15,9 @@ export class ManualAdditionConstants {
     static readonly MUSIC_ICON_SIZE_PX = 18;
     static readonly SHEET_ICON_SIZE_PX = 24;
     static readonly SHEET_LAYOUT_DEFAULT_CLASS = "ytListItemViewModelLayoutWrapper ytListItemViewModelContainer ytListItemViewModelTappable ytListItemViewModelInPopup ytListItemViewModelNoTrailingText";
+    static readonly MENU_ROW_LABEL_EVENT = "feedscr-label-menu-rows";
+    static readonly MENU_ROW_ICON_ATTRIBUTE = "data-feedscr-menu-icon";
+    static readonly MENU_ROW_ICON_PATTERN = /^[A-Z_]{1,64}$/;
     static readonly SHEET_HOVERED_CLASS = "ytListItemViewModelHovered";
     static readonly POPUP_SELECTED_CLASS = "iron-selected";
     static readonly MENU_HOST_STYLES = ["box-sizing", "height", "min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "gap", "color"];

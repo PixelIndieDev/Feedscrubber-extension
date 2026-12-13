@@ -7,6 +7,7 @@ import { IsolatedPageConnector } from "./IsolatedPageConnector";
 import { IsolatedSubsBridge } from "./IsolatedSubsBridge";
 import { ItemRegistry } from "./ItemRegistry";
 import { MenuTargetReader } from "./MenuTargetReader";
+import { OpenMenuSyncer } from "./OpenMenuSyncer";
 import { PageMenuItemAdder } from "./PageMenuItemAdder";
 import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
 import { SubsSaving } from "./SubsSaving";
@@ -74,12 +75,14 @@ async function executeFeedback(action: FeedbackAction): Promise<FeedbackResult> 
 domBlocker.start();
 feedbackBridge.listen();
 menuTargetReader.listen();
-new PageMenuItemAdder(menuTargetReader, (target) => {
+const pageMenuItemAdder = new PageMenuItemAdder(menuTargetReader, (target) => {
     const addRequest: ExtensionRequest = { type: "manualAddition.add", target };
     return runtime.sendToServiceWorker(addRequest);
 }, () => {
     if (location.pathname.startsWith(ManualAdditionConstants.SHORTS_PATH_PREFIX)) pageConnector.sendSkipShort();
-}).listen();
+});
+pageMenuItemAdder.listen();
+new OpenMenuSyncer(menuTargetReader, pageMenuItemAdder).listen();
 runtime.addMessageListener((message) => {
     const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};
     if (requestFields.type === "feedback.execute" && FeedbackMessageChecker.isValidFeedbackAction(requestFields.action)) {
