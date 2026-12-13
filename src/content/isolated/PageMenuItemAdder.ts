@@ -14,14 +14,11 @@ export class PageMenuItemAdder {
 
     listen(): void {
         const itemStyle = document.createElement("style");
-        itemStyle.textContent = `[${ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE}]{cursor:pointer}[${ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE}]:hover{background-color:rgba(127,127,127,0.2)}`;
+        itemStyle.textContent = `[${ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE}]{cursor:pointer}`;
         document.documentElement.append(itemStyle);
         for (const eventName of ManualAdditionConstants.MENU_OPENER_EVENTS) {
             document.addEventListener(eventName, (event) => {
                 if (!(event.target instanceof Element) || event.target.closest(SurfaceSelectors.PAGE_MENU_CONTAINER_SELECTOR) !== null) {
-                    return;
-                }
-                if (event.type === "click" && event.target.closest(SurfaceSelectors.LINK_SELECTOR) !== null) {
                     return;
                 }
                 const watching = this.watchFramesLeft > 0;
@@ -58,9 +55,9 @@ export class PageMenuItemAdder {
         if (openerTarget === null && PageMenuItemAdder.readMenuChannel(openList) === null) return;
 
         if (musicList !== null) {
-            this.addPopupItem(musicList, musicList.querySelector(SurfaceSelectors.MUSIC_MENU_ITEM_SELECTOR), SurfaceSelectors.MUSIC_MENU_ICON_SELECTOR, SurfaceSelectors.MUSIC_MENU_TEXT_SELECTOR, ManualAdditionConstants.MUSIC_ICON_SIZE_PX, openerTarget, false);
+            this.addPopupItem(musicList, musicList.querySelector(SurfaceSelectors.MUSIC_MENU_ITEM_SELECTOR), SurfaceSelectors.MUSIC_MENU_ICON_SELECTOR, SurfaceSelectors.MUSIC_MENU_TEXT_SELECTOR, ManualAdditionConstants.MUSIC_ICON_SIZE_PX, "div", openerTarget, false);
         } else if (popupList !== null) {
-            this.addPopupItem(popupList, popupList.querySelector(SurfaceSelectors.DESKTOP_POPUP_ITEM_SELECTOR), SurfaceSelectors.DESKTOP_POPUP_ICON_SELECTOR, SurfaceSelectors.DESKTOP_POPUP_TEXT_SELECTOR, ManualAdditionConstants.POPUP_ICON_SIZE_PX, openerTarget, true);
+            this.addPopupItem(popupList, popupList.querySelector(SurfaceSelectors.DESKTOP_POPUP_ITEM_SELECTOR), SurfaceSelectors.DESKTOP_POPUP_ICON_SELECTOR, SurfaceSelectors.DESKTOP_POPUP_TEXT_SELECTOR, ManualAdditionConstants.POPUP_ICON_SIZE_PX, "tp-yt-paper-item", openerTarget, true);
         } else if (sheetList !== null) {
             this.addSheetItem(sheetList, openerTarget);
         } else {
@@ -68,8 +65,9 @@ export class PageMenuItemAdder {
         }
     }
 
-    private addPopupItem(menuList: Element, sampleItem: Element | null, iconSelector: string, textSelector: string, iconSize: number, openerTarget: MenuChannelTarget | null, atStart: boolean): void {
-        const menuItem = PageMenuItemAdder.createElement("div", "", []);
+    private addPopupItem(menuList: Element, sampleItem: Element | null, iconSelector: string, textSelector: string, iconSize: number, itemTagName: string, openerTarget: MenuChannelTarget | null, atStart: boolean): void {
+        const menuItem = PageMenuItemAdder.createElement(itemTagName, sampleItem?.getAttribute("class") ?? "", []);
+        menuItem.classList.remove(ManualAdditionConstants.POPUP_SELECTED_CLASS);
         menuItem.setAttribute("role", "menuitem");
         menuItem.tabIndex = -1;
         const icon = PageMenuItemAdder.createIcon("", iconSize);
@@ -93,17 +91,19 @@ export class PageMenuItemAdder {
         textButton.setAttribute("role", "menuitem");
         const iconContainer = PageMenuItemAdder.createElement("div", sampleClass(".ytListItemViewModelImageContainer", "ytListItemViewModelImageContainer ytListItemViewModelLeading"), [PageMenuItemAdder.createIcon(sampleClass(".ytListItemViewModelImage", "ytListItemViewModelAccessory ytListItemViewModelImage"), ManualAdditionConstants.SHEET_ICON_SIZE_PX)]);
         const mainContainer = PageMenuItemAdder.createElement("div", sampleClass(".ytListItemViewModelMainContainer", "ytListItemViewModelMainContainer"), [iconContainer, textButton]);
-        const menuItem = PageMenuItemAdder.createElement("div", sampleItem?.getAttribute("class") ?? "ytListItemViewModelHost", [PageMenuItemAdder.createElement("div", sampleClass(".ytListItemViewModelLayoutWrapper", ManualAdditionConstants.SHEET_LAYOUT_DEFAULT_CLASS), [mainContainer])]);
+        const layoutWrapper = PageMenuItemAdder.createElement("div", sampleClass(".ytListItemViewModelLayoutWrapper", ManualAdditionConstants.SHEET_LAYOUT_DEFAULT_CLASS), [mainContainer]);
+        layoutWrapper.classList.remove(ManualAdditionConstants.SHEET_HOVERED_CLASS);
+        const menuItem = PageMenuItemAdder.createElement("div", sampleItem?.getAttribute("class") ?? "ytListItemViewModelHost", [layoutWrapper]);
+        menuItem.addEventListener("pointerenter", () => layoutWrapper.classList.add(ManualAdditionConstants.SHEET_HOVERED_CLASS));
+        menuItem.addEventListener("pointerleave", () => layoutWrapper.classList.remove(ManualAdditionConstants.SHEET_HOVERED_CLASS));
         this.placeItem(sheetList, menuItem, label, true, openerTarget);
     }
 
     private addButtonItem(buttonList: Element, openerTarget: MenuChannelTarget | null): void {
-        const sampleButton = buttonList.querySelector(SurfaceSelectors.MOBILE_MENU_BUTTON_SELECTOR);
-        const icon = PageMenuItemAdder.createIcon("yt-icon-shape ytSpecIconShapeHost", ManualAdditionConstants.SHEET_ICON_SIZE_PX);
         const label = PageMenuItemAdder.createElement("span", "ytAttributedStringHost", []);
-        PageMenuItemAdder.copyStyles(sampleButton?.querySelector(SurfaceSelectors.MOBILE_MENU_ICON_SELECTOR) ?? null, icon, ManualAdditionConstants.MENU_ICON_STYLES);
-        PageMenuItemAdder.copyStyles(sampleButton?.querySelector(SurfaceSelectors.MOBILE_MENU_TEXT_SELECTOR) ?? null, label, ManualAdditionConstants.MENU_TEXT_STYLES);
-        this.placeItem(buttonList, PageMenuItemAdder.createElement("div", "", [PageMenuItemAdder.createElement("button", "menu-item-button", [icon, label])]), label, true, openerTarget);
+        label.setAttribute("role", "text");
+        const menuButton = PageMenuItemAdder.createElement("button", "menu-item-button", [PageMenuItemAdder.createElement("c3-icon", "", [PageMenuItemAdder.createIcon("yt-icon-shape ytSpecIconShapeHost", ManualAdditionConstants.SHEET_ICON_SIZE_PX)]), label]);
+        this.placeItem(buttonList, PageMenuItemAdder.createElement("ytm-menu-item", "", [menuButton]), label, true, openerTarget);
     }
 
     private static closeMenu(menuList: Element): void {
@@ -167,6 +167,7 @@ export class PageMenuItemAdder {
         } else {
             menuList.append(menuItem);
         }
+        window.dispatchEvent(new Event("resize"));
     }
 
     private static readMenuChannel(menuList: Element): MenuChannelTarget | null {

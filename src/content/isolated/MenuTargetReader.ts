@@ -1,6 +1,7 @@
 import type { DomItemIdResolver } from "./DomItemIdResolver";
 import type { ItemRegistry } from "./ItemRegistry";
 import { SurfaceSelectors } from "./SurfaceSelectors";
+import { ListFormatConstants } from "../../shared/constants/ListFormatConstants";
 import { ManualAdditionConstants } from "../../shared/constants/ManualAdditionConstants";
 import { PageConnectorConstants } from "../../shared/constants/PageConnectorConstants";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
@@ -38,7 +39,15 @@ export class MenuTargetReader {
         const shortsChannelBars = onShortsPlayer ? document.querySelectorAll(SurfaceSelectors.SHORTS_CHANNEL_BAR_SELECTOR) : null;
         const resolveRoot = itemRoot ?? (shortsChannelBars?.length === 1 ? shortsChannelBars[0] ?? null : null);
         const pageVideoId = onShortsPlayer ? MenuTargetReader.readPageVideoId() : null;
-        const channelId = (pageVideoId === null ? undefined : this.itemRegistry.channelIdsForVideo(pageVideoId)?.[0]) ?? (resolveRoot === null ? undefined : this.domItemIdResolver.resolveItemIds(resolveRoot).channelIds[0]);
+        let channelId = (pageVideoId === null ? undefined : this.itemRegistry.channelIdsForVideo(pageVideoId)?.[0]) ?? (resolveRoot === null ? undefined : this.domItemIdResolver.resolveItemIds(resolveRoot).channelIds[0]);
+        if (channelId === undefined && !onShortsPlayer) {
+            const pagePathParts = location.pathname.split("/");
+            const pageChannelId = pagePathParts[1] === "channel" ? pagePathParts[2] : pagePathParts[1]?.startsWith("@") === true ? this.itemRegistry.channelIdForUsername(pagePathParts[1]) : undefined;
+            if (pageChannelId !== undefined && ListFormatConstants.CHANNEL_ID_PATTERN.test(pageChannelId)) {
+                channelId = pageChannelId;
+            }
+        }
+
         if (channelId === undefined) {
             if (__FEEDSCR_DEV__ && onShortsPlayer) {
                 console.debug(`[feedscr] no channel known for the Short ${pageVideoId ?? "(no ID in the address)"}, the menu gets no block item`);

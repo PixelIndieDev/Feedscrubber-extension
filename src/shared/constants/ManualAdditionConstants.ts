@@ -15,7 +15,9 @@ export class ManualAdditionConstants {
     static readonly MUSIC_ICON_SIZE_PX = 18;
     static readonly SHEET_ICON_SIZE_PX = 24;
     static readonly SHEET_LAYOUT_DEFAULT_CLASS = "ytListItemViewModelLayoutWrapper ytListItemViewModelContainer ytListItemViewModelTappable ytListItemViewModelInPopup ytListItemViewModelNoTrailingText";
-    static readonly MENU_HOST_STYLES = ["box-sizing", "min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "gap", "color"];
+    static readonly SHEET_HOVERED_CLASS = "ytListItemViewModelHovered";
+    static readonly POPUP_SELECTED_CLASS = "iron-selected";
+    static readonly MENU_HOST_STYLES = ["box-sizing", "height", "min-height", "padding-top", "padding-right", "padding-bottom", "padding-left", "gap", "color"];
     static readonly MENU_ICON_STYLES = ["margin-top", "margin-right", "margin-bottom", "margin-left", "width", "height", "flex-shrink", "color"];
     static readonly MENU_TEXT_STYLES = ["font-family", "font-size", "font-weight", "line-height", "letter-spacing", "color", "margin-top", "margin-right", "margin-bottom", "margin-left"];
     static readonly SHARE_ALARM_NAME = "manual-additions-share";
