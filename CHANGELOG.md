@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.2.2
+- Improved the "Block this channel with Feedscrubber" menu item handling
+- Fixed some issues where the "Block this channel with Feedscrubber" option would not appear in some three-dot menus
+
 ## 1.2.1
 - Enabled support for running Feedscrubber in incognito
 - Increased the maximum manual additions send in a single share request from 16 to 1024
