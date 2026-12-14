@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-14T16:53:21Z",
+  "generatedAt": "2026-12-14T17:24:21Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -105520,6 +105520,24 @@
     {"id":"UCzRPs13DqmIKRVZOopxypsg","usrn":"@qaradapter","conf":96},
     {"id":"UCGZI2e2bscC9IDDedhUCPMA","usrn":"@WePlaytestGames","conf":85},
     {"id":"UCso4po5R0lWu1mvp4-MfVOg","usrn":"@QYZIQIX","conf":100},
-    {"id":"UCSfwk34_T2_Dy4kFzAEkPBg","usrn":"@whatif-top","conf":96}
+    {"id":"UCSfwk34_T2_Dy4kFzAEkPBg","usrn":"@whatif-top","conf":96},
+    {"id":"UCue7TFlrt9FxXarpsl872Dg","usrn":"@UnrealSensei","conf":99},
+    {"id":"UCkc6xSIRbL0VOcWweAkkCWg","usrn":"@KrimiBalkanYT","conf":65},
+    {"id":"UC8ovwh2bMn5Fg_Xp7QUUpTA","usrn":"@MisterGuard","conf":96},
+    {"id":"UCiprSi6TlKGQNaRO9SvXWEQ","usrn":"@Hladn1razum","conf":88},
+    {"id":"UCgXHmrdkdKTJLbkcep_tenA","usrn":"@PsychologySerb","conf":88},
+    {"id":"UCF5pN7WylQ3GtltVgHpwyIg","usrn":"@DieKunstdesDenkens","conf":88},
+    {"id":"UC78hGk-IykVogniUtNikDQg","usrn":"@МарияАлымова-ш8м","conf":96},
+    {"id":"UCHmZKTpMIwG-Wn5wzWizX1A","usrn":"@NičeovaSenka","conf":96},
+    {"id":"UCnPhTTQJoglemd7U5zGbe2A","usrn":"@ŠopenhauerovaMudrost","conf":96},
+    {"id":"UCJ9AOy5dDSUEw1v8jsWShXw","usrn":"@PhilosophiesforLifeClips","conf":100},
+    {"id":"UCqryMcsjzTci46gHnvxx0Rg","usrn":"@TragomVjere","conf":96},
+    {"id":"UCp1mRTkVlqDnxz_9S0YD9YQ","usrn":"@PhilosophiesforLife","conf":99},
+    {"id":"UCqGBvC0gdo-pLvOFRfxm4ow","usrn":"@SageSoul9","conf":100},
+    {"id":"UCSSITHlzK78YhDzlqHHXB9Q","usrn":"@MémoiresduFarWest8","conf":91},
+    {"id":"UCX4S3wVqwMGUVhqQeBSzRag","usrn":"@thynqora_07","conf":99},
+    {"id":"UCqyxM9udoeV-DUvzowzTK2A","usrn":"@SoundVibeCentral","conf":75},
+    {"id":"UCYsNcRYz6uEXiaQz1voNf9w","usrn":"@PutStoicizma","conf":95},
+    {"id":"UCuX5ei2TPeoq-PAwoWPcoMA","usrn":"@Stickmind314","conf":96}
   ]
 }
