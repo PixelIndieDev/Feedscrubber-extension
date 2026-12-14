@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-13T19:40:43Z",
+  "generatedAt": "2026-12-14T13:56:20Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -105173,6 +105173,32 @@
     {"id":"UCVQvuqz69j02udFUQzoqlUA","usrn":"@Velvetemberambience1","conf":85},
     {"id":"UCghLX4p_e8JY7hlcQUIzeFA","usrn":"@cozywhiskercottage","conf":75},
     {"id":"UC_2ZsXpJm3l3MDe_JOQzxFA","usrn":"@rojjbaş","conf":100},
-    {"id":"UC6VwS6GRajw5Hn31Fd0d0Uw","usrn":"@VELORAJAZZMUSIC","conf":75}
+    {"id":"UC6VwS6GRajw5Hn31Fd0d0Uw","usrn":"@VELORAJAZZMUSIC","conf":75},
+    {"id":"UC80NIww2S3K0-yT0oNkb6Uw","usrn":"@ColtAndMonty","conf":95},
+    {"id":"UCrDfhCc1RnBkw3gLg8XJdGg","usrn":"@unusualarchives-t5j","conf":95},
+    {"id":"UCSrYQyINDxAYXIVSPPBmUGQ","usrn":"@RUNEIRON","conf":95},
+    {"id":"UCv7UbDGYRcDU7MQrC04YpGQ","usrn":"@nomadsoulstudio","conf":95},
+    {"id":"UCDetm18TqkzTY5DsNWeM3QA","usrn":"@LeviComix","conf":95},
+    {"id":"UCXvQ-Vpu-mmsHPcF8Kn6yHg","usrn":"@Mr.KnowALittleYT","conf":95},
+    {"id":"UCmEbP_k-8zDvKdKMOQJq1qA","usrn":"@Vornhalla","conf":95},
+    {"id":"UC-gq8ID5isL5qPRRj2ez9Uw","usrn":"@SereneDIY-c4l","conf":95},
+    {"id":"UCwHZtnxUNdYzbxw2JzzJT2Q","usrn":"@DortMotions","conf":95},
+    {"id":"UCTX83heUAU9u8zribX5IDxg","usrn":"@TheUnshakenMan-y6o","conf":95},
+    {"id":"UCOqPVVJfy7AlEMUq8v28A0g","usrn":"@YumanWorld","conf":95},
+    {"id":"UCFfDO4V8tIpjVE3-0Mng0Ng","usrn":"@Fuoridaltempo","conf":95},
+    {"id":"UCa8MXkrVbrw_4X7YRZQXcjg","usrn":"@VisuallyCompared","conf":95},
+    {"id":"UCLEIWwVgnNYD6Kxa9EC8UtQ","usrn":"@Toekomstradar","conf":95},
+    {"id":"UC2c7nTP84SGKbDB3pYPkIrA","usrn":"@PropertyTruthStories","conf":95},
+    {"id":"UCTRQglijAt8XPoYtt6wW9QQ","usrn":"@PoppyDrama-x8b","conf":95},
+    {"id":"UC2wEhBIL5qThrHzXbcnnuOA","usrn":"@moneyinstructor","conf":95},
+    {"id":"UCEx_wpmfOVXLEKD17DVroYg","usrn":"@BillyCoderYT","conf":95},
+    {"id":"UCvEjC4FeWXKEOFuJ6nZdDtw","usrn":"@lucidfilmsyt","conf":95},
+    {"id":"UC3TpXb_GnyS9_XUJlBX_5-A","usrn":"@derpherpp","conf":95},
+    {"id":"UCbbSsPY-NrZFWw-El8giSsA","usrn":"@Childhood-Snack","conf":95},
+    {"id":"UCJ817TQp1TlGkdbvPokUynA","usrn":"@RoseWhisperTales","conf":95},
+    {"id":"UC1_ZZoyH7rYrhCaFZkR8MiA","usrn":"@WhimAnimeTheater","conf":95},
+    {"id":"UCAYoi8d--T7e1ne2ZpB_xpw","usrn":"@LetSalExplain","conf":95},
+    {"id":"UCO1Gqspqbrm-AgNfuG7sOcg","usrn":"@krunchyhistory","conf":95},
+    {"id":"UCwRH9TfMIiC5TuPODDn1qbw","usrn":"@MollyDeep","conf":95}
   ]
 }
