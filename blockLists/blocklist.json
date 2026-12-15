@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-15T19:24:02Z",
+  "generatedAt": "2026-12-15T19:29:10Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -105859,6 +105859,10 @@
     {"id":"UCAwrOAaNiG07l25V4iDXSAA","usrn":"@djrudava","conf":100},
     {"id":"UCIOStMrTfHtrzv91UYKWKbg","usrn":"@FolkReactorMusic","conf":96},
     {"id":"UCA61iGw9EOyTSXgNhVxtExg","usrn":"@Vilna_Sich","conf":100},
-    {"id":"UC2M9apAM29mwYoBT2MW3eUA","usrn":"@htocevyrishyv","conf":96}
+    {"id":"UC2M9apAM29mwYoBT2MW3eUA","usrn":"@htocevyrishyv","conf":96},
+    {"id":"UCr9il94hh1aUwYX9HzcOumQ","usrn":"@NextPhoneLab1","conf":95},
+    {"id":"UCSrDT8p6tR3LhLu5o0yQLjA","usrn":"@JitendraYadav-wp6ty","conf":95},
+    {"id":"UCSpP8L0rFh6TS-xjyHoEHUg","usrn":"@LycanHistorias","conf":95},
+    {"id":"UCICklaDx_5BOB5FhWMwkxQQ","usrn":"@CinemaBreakdown-y4f","conf":95}
   ]
 }
