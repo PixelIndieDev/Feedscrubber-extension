@@ -3,6 +3,9 @@ export class InnerTubeFormatConstants {
     static readonly WATCHED_ENDPOINTS: ReadonlySet<string> = new Set(["browse", "next", "search", "get_watch", "reel/reel_watch_sequence", "reel/reel_item_watch", "subscription/subscribe", "subscription/unsubscribe", "player", "music/get_queue", "browse/edit_playlist"]);
     static readonly MUSIC_QUEUE_ENDPOINTS: ReadonlySet<string> = new Set(["next", "music/get_queue", "browse/edit_playlist"]);
     static readonly MUSIC_HOST = "music.youtube.com";
+    static readonly MUSIC_ORIGIN = "https://music.youtube.com";
+    static readonly PAGE_CANONICAL_URL_PATH: readonly string[] = ["microformat", "microformatDataRenderer", "urlCanonical"];
+    static readonly MUSIC_PAGE_BROWSE_ID_PATH: readonly string[] = ["contents", "singleColumnBrowseResultsRenderer", "tabs", "0", "tabRenderer", "endpoint", "browseEndpoint", "browseId"];
     static readonly QUEUE_PLAYLIST_ID_PATH: readonly string[] = ["contents", "singleColumnMusicWatchNextResultsRenderer", "tabbedRenderer", "watchNextTabbedResultsRenderer", "tabs", "0", "tabRenderer", "content", "musicQueueRenderer", "content", "playlistPanelRenderer", "playlistId"];
     static readonly SKIP_WAIT_SEC = 10;
     static readonly SHORTS_TILE_PARAMS_PATH: readonly string[] = ["onTap", "innertubeCommand", "reelWatchEndpoint", "params"];

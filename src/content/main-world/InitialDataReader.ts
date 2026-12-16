@@ -23,6 +23,11 @@ export class InitialDataReader {
         if (!Array.isArray(musicInitialData)) return;
         for (const entry of musicInitialData as unknown[]) {
             const entryData = typeof entry === "object" && entry !== null ? (entry as Record<string, unknown>).data : undefined;
+            if (typeof entryData === "object" && entryData !== null) {
+                this.onInitialData(entryData);
+                continue;
+            }
+
             if (typeof entryData !== "string") continue;
 
             try {

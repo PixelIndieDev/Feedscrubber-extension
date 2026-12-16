@@ -15,6 +15,10 @@ export class VisualsWalker {
     extractItems(responseData: unknown): VisualsWalkResult {
         const walkState: WalkState = { items: [], itemContainers: [], usernameChannels: new Map(), arrayStack: [], elementStack: [] };
         this.walkForItems(responseData, 0, walkState);
+        const canonicalUrl = JsonPathHelper.readPath(responseData, InnerTubeFormatConstants.PAGE_CANONICAL_URL_PATH);
+        if (typeof canonicalUrl === "string" && canonicalUrl.startsWith(InnerTubeFormatConstants.MUSIC_ORIGIN)) {
+            this.rememberUsername({ browseId: JsonPathHelper.readPath(responseData, InnerTubeFormatConstants.MUSIC_PAGE_BROWSE_ID_PATH), canonicalBaseUrl: canonicalUrl.slice(InnerTubeFormatConstants.MUSIC_ORIGIN.length) }, walkState.usernameChannels);
+        }
         const usernameChannelPairs: UsernameChannelPair[] = [];
         for (const [username, channelId] of walkState.usernameChannels) {
             const usernameChannelPair: UsernameChannelPair = { username, channelId };
