@@ -16,7 +16,7 @@
 </table>
 
 ## How Blocking Works
-Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically, unless you block them yourself with "Block this channel with Feedscrubber" in the three-dot menu of a video, Short or song. If you come across an AI channel that is not yet blocked, you can submit the AI channel by enabling the enabling the 'Share my manual additions with Feedscrubber' setting or by opening a new issue on the 'PixelIndieDev/Feedscrubber-extension' GitHub repository.
+Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically, unless you block them yourself with "Block this channel with Feedscrubber" in the three-dot menu of a video, Short or song. If you come across an AI channel that is not yet blocked, you can submit the AI channel by blocking it yourself with the 'Share my manual additions with Feedscrubber' setting enabled.
 
 ## Key Features
 * **Hide AI Videos and Shorts on YouTube:** Visually filters out videos and Shorts from blocklisted AI-generated channels.
