@@ -32,7 +32,7 @@ export class PageTextKoreanConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `직접 추가한 채널(${additionCount})`;
     static readonly MANUAL_TITLE = "직접 추가한 채널";
     static readonly MANUAL_BACK = "뒤로";
-    static readonly MANUAL_HINT = "동영상, Shorts 또는 노래의 점 3개 메뉴에서 'Feedscrubber로 이 채널 차단'을 선택해 채널을 추가하세요. 추가한 채널은 모든 모드에서 차단됩니다. 취소선이 그어진 채널은 현재 차단 목록에 있습니다.";
+    static readonly MANUAL_HINT = "동영상, Shorts 또는 노래의 점 3개 메뉴에서 'Feedscrubber로 이 채널 차단'을 선택해 채널을 추가하세요. 추가한 채널은 모든 모드에서 차단됩니다. 취소선이 그어진 채널은 현재 차단 목록에 있습니다. 이 메뉴 옵션은 시크릿 창에는 표시되지 않습니다.";
     static readonly MANUAL_LIST_LEGEND = "차단한 채널";
     static readonly MANUAL_SEARCH_LABEL = "검색";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "채널 이름 또는 ID";

@@ -12,6 +12,7 @@ import { PageMenuItemAdder } from "./PageMenuItemAdder";
 import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
 import { SubsSaving } from "./SubsSaving";
 import { FindingsService } from "./FindingsService";
+import { MemoryOverlayStorageAccessor } from "../../platform/MemoryOverlayStorageAccessor";
 import { RuntimeAccessor } from "../../platform/RuntimeAccessor";
 import { StorageAccessor } from "../../platform/StorageAccessor";
 import { FeedbackConstants } from "../../shared/constants/FeedbackConstants";
@@ -31,8 +32,10 @@ const findingsService = new FindingsService(storage);
 const domItemIdResolver = new DomItemIdResolver(itemRegistry);
 const domBlocker = new DomBlocker(findingsService, domItemIdResolver);
 const menuTargetReader = new MenuTargetReader(domItemIdResolver, itemRegistry);
-const subscriptionSaving = new SubsSaving(storage);
 const runtime = new RuntimeAccessor();
+const inPrivateWindow = runtime.isInPrivateWindow();
+const subsStorage = inPrivateWindow ? new MemoryOverlayStorageAccessor(storage) : storage;
+const subscriptionSaving = new SubsSaving(subsStorage);
 const feedbackCollector = new FeedbackCollector(findingsService, itemRegistry, location.hostname, (actions) => {
     const enqueueRequest: ExtensionRequest = { type: "feedback.enqueue", actions };
     AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(enqueueRequest), "sendToServiceWorker");
@@ -48,12 +51,17 @@ async function reloadBlockedChannels(): Promise<void> {
 }
 
 async function reloadFeedbackSetting(): Promise<void> {
-    const feedbackEnabled = (await new SettingsSaving(storage).loadSettings()).feedbackEnabled;
+    const feedbackEnabled = !inPrivateWindow && (await new SettingsSaving(storage).loadSettings()).feedbackEnabled;
     itemRegistry.keepFeedbackTokens(feedbackEnabled);
     feedbackCollector.setEnabled(feedbackEnabled);
 }
 
 async function executeFeedback(action: FeedbackAction): Promise<FeedbackResult> {
+    if (inPrivateWindow) {
+        const privateWindowResult: FeedbackResult = { outcome: FeedbackOutcome.NOT_READY, detail: "this tab is in a private window" };
+        return privateWindowResult;
+    }
+
     if (accountSubsTracker.identityKey !== action.identityKey) {
         const otherIdentityResult: FeedbackResult = { outcome: accountSubsTracker.identityKey === null ? FeedbackOutcome.SIGNED_OUT : FeedbackOutcome.WRONG_IDENTITY, detail: "" };
         return otherIdentityResult;
@@ -74,15 +82,17 @@ async function executeFeedback(action: FeedbackAction): Promise<FeedbackResult> 
 
 domBlocker.start();
 feedbackBridge.listen();
-menuTargetReader.listen();
-const pageMenuItemAdder = new PageMenuItemAdder(menuTargetReader, (target) => {
-    const addRequest: ExtensionRequest = { type: "manualAddition.add", target };
-    return runtime.sendToServiceWorker(addRequest);
-}, () => {
-    if (location.pathname.startsWith(ManualAdditionConstants.SHORTS_PATH_PREFIX)) pageConnector.sendSkipShort();
-});
-pageMenuItemAdder.listen();
-new OpenMenuSyncer(menuTargetReader, pageMenuItemAdder).listen();
+if (!inPrivateWindow) {
+    menuTargetReader.listen();
+    const pageMenuItemAdder = new PageMenuItemAdder(menuTargetReader, (target) => {
+        const addRequest: ExtensionRequest = { type: "manualAddition.add", target };
+        return runtime.sendToServiceWorker(addRequest);
+    }, () => {
+        if (location.pathname.startsWith(ManualAdditionConstants.SHORTS_PATH_PREFIX)) pageConnector.sendSkipShort();
+    });
+    pageMenuItemAdder.listen();
+    new OpenMenuSyncer(menuTargetReader, pageMenuItemAdder).listen();
+}
 runtime.addMessageListener((message) => {
     const requestFields = typeof message === "object" && message !== null ? message as Record<string, unknown> : {};
     if (requestFields.type === "feedback.execute" && FeedbackMessageChecker.isValidFeedbackAction(requestFields.action)) {
@@ -119,9 +129,10 @@ pageConnector.listen();
 const accountSubsTracker = new AccountSubsTracker(subscriptionSaving, findingsService, feedbackCollector, runtime, () => {
     domBlocker.scheduleFullPass();
     pageConnector.sendFindingsChanged();
-}, (scope) => subscriptionBridge.requestSubscriptions(scope));
+}, (scope) => subscriptionBridge.requestSubscriptions(scope), inPrivateWindow);
 const subscriptionBridge = new IsolatedSubsBridge((message) => AsyncFailureHelper.runSafely(accountSubsTracker.handlePageContext(message), "handlePageContext"), (message) => accountSubsTracker.applySubsChange(message, itemRegistry.channelNameFor(message.channelId) ?? ""), (message) => accountSubsTracker.storeSubsResult(message));
 subscriptionBridge.listen();
+if (inPrivateWindow) subsStorage.addChangeListener((changedKeys) => accountSubsTracker.handleStorageChange(changedKeys));
 storage.addChangeListener((changedKeys) => {
     if (changedKeys.includes(StorageKeyConstants.ACTIVE_CHANNELS)) AsyncFailureHelper.runSafely(reloadBlockedChannels(), "reloadBlockedChannels");
     if (changedKeys.includes(StorageKeyConstants.SETTINGS)) AsyncFailureHelper.runSafely(reloadFeedbackSetting(), "reloadFeedbackSetting");

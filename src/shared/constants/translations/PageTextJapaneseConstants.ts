@@ -32,7 +32,7 @@ export class PageTextJapaneseConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `手動で追加したチャンネル（${additionCount}）`;
     static readonly MANUAL_TITLE = "手動で追加したチャンネル";
     static readonly MANUAL_BACK = "戻る";
-    static readonly MANUAL_HINT = "動画、ショート、曲のその他メニュー（︙）にある「Feedscrubber でこのチャンネルをブロック」でチャンネルを追加できます。追加したチャンネルはすべてのモードでブロックされます。取り消し線の付いたチャンネルは、現在ブロックリストに含まれています。";
+    static readonly MANUAL_HINT = "動画、ショート、曲のその他メニュー（︙）にある「Feedscrubber でこのチャンネルをブロック」でチャンネルを追加できます。追加したチャンネルはすべてのモードでブロックされます。取り消し線の付いたチャンネルは、現在ブロックリストに含まれています。このメニュー項目はシークレット ウィンドウには表示されません。";
     static readonly MANUAL_LIST_LEGEND = "ブロックしたチャンネル";
     static readonly MANUAL_SEARCH_LABEL = "検索";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "チャンネル名または ID";

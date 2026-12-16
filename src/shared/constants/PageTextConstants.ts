@@ -35,7 +35,7 @@ export class PageTextConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Manual additions (${additionCount})`;
     static readonly MANUAL_TITLE: string = "Manual additions";
     static readonly MANUAL_BACK: string = "Back";
-    static readonly MANUAL_HINT: string = "Add channels with \"Block this channel with Feedscrubber\" in the three-dot menu of a video, Short or song. They are blocked in every mode. Crossed out ones are on the blocklist now.";
+    static readonly MANUAL_HINT: string = "Add channels with \"Block this channel with Feedscrubber\" in the three-dot menu of a video, Short or song. They are blocked in every mode. Crossed out ones are on the blocklist now. The menu option is not shown in private windows.";
     static readonly MANUAL_LIST_LEGEND: string = "Your blocked channels";
     static readonly MANUAL_SEARCH_LABEL: string = "Search";
     static readonly MANUAL_SEARCH_PLACEHOLDER: string = "Channel name or ID";

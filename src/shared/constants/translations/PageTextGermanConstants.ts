@@ -32,7 +32,7 @@ export class PageTextGermanConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Manuelle Ergänzungen (${additionCount})`;
     static readonly MANUAL_TITLE = "Manuelle Ergänzungen";
     static readonly MANUAL_BACK = "Zurück";
-    static readonly MANUAL_HINT = "Füge Kanäle mit \"Diesen Kanal mit Feedscrubber blockieren\" im Drei-Punkte-Menü eines Videos, Shorts oder Songs hinzu. Sie werden in jedem Modus blockiert. Durchgestrichene Kanäle stehen jetzt auf der Sperrliste.";
+    static readonly MANUAL_HINT = "Füge Kanäle mit \"Diesen Kanal mit Feedscrubber blockieren\" im Drei-Punkte-Menü eines Videos, Shorts oder Songs hinzu. Sie werden in jedem Modus blockiert. Durchgestrichene Kanäle stehen jetzt auf der Sperrliste. In privaten Fenstern wird die Menüoption nicht angezeigt.";
     static readonly MANUAL_LIST_LEGEND = "Deine blockierten Kanäle";
     static readonly MANUAL_SEARCH_LABEL = "Suchen";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Kanalname oder ID";

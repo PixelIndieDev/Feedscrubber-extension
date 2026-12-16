@@ -13,6 +13,10 @@ export class RuntimeAccessor {
         chrome.runtime.onStartup.addListener(listener);
     }
 
+    isInPrivateWindow(): boolean {
+        return chrome.extension.inIncognitoContext;
+    }
+
     async sendToServiceWorker(request: ExtensionRequest): Promise<unknown> {
         return chrome.runtime.sendMessage(request);
     }

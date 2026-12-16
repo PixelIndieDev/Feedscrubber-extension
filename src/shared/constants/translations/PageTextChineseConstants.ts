@@ -32,7 +32,7 @@ export class PageTextChineseConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `手动添加的频道（${additionCount}）`;
     static readonly MANUAL_TITLE = "手动添加的频道";
     static readonly MANUAL_BACK = "返回";
-    static readonly MANUAL_HINT = "在视频、Shorts 或歌曲的三点菜单中选择“使用 Feedscrubber 屏蔽此频道”即可添加频道。添加的频道在所有模式下都会被屏蔽。带删除线的频道现在已在屏蔽列表中。";
+    static readonly MANUAL_HINT = "在视频、Shorts 或歌曲的三点菜单中选择“使用 Feedscrubber 屏蔽此频道”即可添加频道。添加的频道在所有模式下都会被屏蔽。带删除线的频道现在已在屏蔽列表中。该菜单选项不会在无痕窗口中显示。";
     static readonly MANUAL_LIST_LEGEND = "你屏蔽的频道";
     static readonly MANUAL_SEARCH_LABEL = "搜索";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "频道名称或 ID";

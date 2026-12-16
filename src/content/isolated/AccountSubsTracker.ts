@@ -19,7 +19,7 @@ export class AccountSubsTracker {
     private readonly onMusic = location.hostname === "music.youtube.com";
     private readonly readsYTSubsInBackground = location.hostname !== "www.youtube.com";
 
-    constructor(private readonly subsSaving: SubsSaving, private readonly findingsService: FindingsService, private readonly feedbackCollector: FeedbackCollector, private readonly runtime: RuntimeAccessor, private readonly onSubsReloaded: () => void, private readonly requestSubs: (scope: SubsScope) => void) {
+    constructor(private readonly subsSaving: SubsSaving, private readonly findingsService: FindingsService, private readonly feedbackCollector: FeedbackCollector, private readonly runtime: RuntimeAccessor, private readonly onSubsReloaded: () => void, private readonly requestSubs: (scope: SubsScope) => void, private readonly inPrivateWindow: boolean) {
         
     }
 
@@ -43,7 +43,7 @@ export class AccountSubsTracker {
         if (this.currentIdentityKey !== null && (scope === SubsScope.MUSIC || !this.readsYTSubsInBackground) && await this.subsSaving.claimSyncIfDue(this.currentIdentityKey, scope)) {
             this.requestSubs(scope);
         }
-        if (this.readsYTSubsInBackground && this.currentIdentityKey !== null && await this.subsSaving.claimPageReadIfDue(this.currentIdentityKey)) {
+        if (this.readsYTSubsInBackground && !this.inPrivateWindow && this.currentIdentityKey !== null && await this.subsSaving.claimPageReadIfDue(this.currentIdentityKey)) {
             AsyncFailureHelper.runSafely(this.readYTSubsInBackground(this.currentIdentityKey), "readYTSubsInBackground");
         }
     }
@@ -119,7 +119,7 @@ export class AccountSubsTracker {
             this.requestSubs(SubsScope.YOUTUBE);
         }
 
-        if (loadedSubs.ytStale && this.readsYTSubsInBackground && await this.subsSaving.claimPageReadIfDue(identityKey)) {
+        if (loadedSubs.ytStale && this.readsYTSubsInBackground && !this.inPrivateWindow && await this.subsSaving.claimPageReadIfDue(identityKey)) {
             AsyncFailureHelper.runSafely(this.readYTSubsInBackground(identityKey), "readYTSubsInBackground");
         }
 

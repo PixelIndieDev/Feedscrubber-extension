@@ -50,6 +50,7 @@ This extension has the following settings:
     - Lists the channels you blocked yourself with the "Block this channel with Feedscrubber" option in the three-dot menu of a video, Short or song (on YouTube Music also by right-clicking a song).
     - Search the list by channel name or ID, and remove a channel with its 'remove' button.
     - Channels that are on the blocklist by now are crossed out. The "Only show channels that are not on the blocklist" checkbox hides them.
+    - The "Block this channel with Feedscrubber" option is not shown in private windows, and nothing from private windows is stored.
 - Share my manual additions checkbox (off by default).
     - When enabled, the channel IDs of your manual additions that are not on the blocklist yet are sent to Feedscrubber's server about once a day, to be checked by the automated detection. Only the channel IDs are sent. See the [privacy policy](PRIVACY.md) (translations in [privacy/](privacy/)).
 

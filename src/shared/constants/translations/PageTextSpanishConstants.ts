@@ -32,7 +32,7 @@ export class PageTextSpanishConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Añadidos manualmente (${additionCount})`;
     static readonly MANUAL_TITLE = "Añadidos manualmente";
     static readonly MANUAL_BACK = "Atrás";
-    static readonly MANUAL_HINT = "Añade canales con «Bloquear este canal con Feedscrubber» en el menú de tres puntos de un video, Short o canción. Se bloquean en todos los modos. Los tachados ya están en la lista de bloqueo.";
+    static readonly MANUAL_HINT = "Añade canales con «Bloquear este canal con Feedscrubber» en el menú de tres puntos de un video, Short o canción. Se bloquean en todos los modos. Los tachados ya están en la lista de bloqueo. La opción del menú no aparece en las ventanas privadas.";
     static readonly MANUAL_LIST_LEGEND = "Tus canales bloqueados";
     static readonly MANUAL_SEARCH_LABEL = "Buscar";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Nombre o ID del canal";

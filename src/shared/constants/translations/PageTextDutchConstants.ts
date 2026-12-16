@@ -32,7 +32,7 @@ export class PageTextDutchConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Handmatige toevoegingen (${additionCount})`;
     static readonly MANUAL_TITLE = "Handmatige toevoegingen";
     static readonly MANUAL_BACK = "Terug";
-    static readonly MANUAL_HINT = "Voeg kanalen toe met \"Dit kanaal blokkeren met Feedscrubber\" in het menu met de drie puntjes van een video, Short of nummer. Ze worden in elke modus geblokkeerd. Doorgestreepte kanalen staan nu op de blokkeerlijst.";
+    static readonly MANUAL_HINT = "Voeg kanalen toe met \"Dit kanaal blokkeren met Feedscrubber\" in het menu met de drie puntjes van een video, Short of nummer. Ze worden in elke modus geblokkeerd. Doorgestreepte kanalen staan nu op de blokkeerlijst. In privévensters wordt die menuoptie niet getoond.";
     static readonly MANUAL_LIST_LEGEND = "Jouw geblokkeerde kanalen";
     static readonly MANUAL_SEARCH_LABEL = "Zoeken";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Kanaalnaam of ID";

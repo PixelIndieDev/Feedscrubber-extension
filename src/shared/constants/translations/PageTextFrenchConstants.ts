@@ -32,7 +32,7 @@ export class PageTextFrenchConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Ajouts manuels (${additionCount})`;
     static readonly MANUAL_TITLE = "Ajouts manuels";
     static readonly MANUAL_BACK = "Retour";
-    static readonly MANUAL_HINT = "Ajoutez des chaînes avec « Bloquer cette chaîne avec Feedscrubber » dans le menu à trois points d'une vidéo, d'un Short ou d'un titre. Elles sont bloquées dans tous les modes. Les chaînes barrées sont désormais dans la liste de blocage.";
+    static readonly MANUAL_HINT = "Ajoutez des chaînes avec « Bloquer cette chaîne avec Feedscrubber » dans le menu à trois points d'une vidéo, d'un Short ou d'un titre. Elles sont bloquées dans tous les modes. Les chaînes barrées sont désormais dans la liste de blocage. L'option de menu n'apparaît pas dans les fenêtres de navigation privée.";
     static readonly MANUAL_LIST_LEGEND = "Vos chaînes bloquées";
     static readonly MANUAL_SEARCH_LABEL = "Rechercher";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Nom ou ID de la chaîne";

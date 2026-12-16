@@ -8,7 +8,7 @@ Feedscrubber hides videos and songs from AI channels on YouTube and YouTube Musi
 
 It only reads data on www.youtube.com, m.youtube.com and music.youtube.com. On those sites, it reads the data YouTube sends for the page (video IDs, channel IDs, channel names and the feedback options of each item) to decide what items to hide. It also reads the subscriptions of your YouTube account. That way channels you subscribed to are not blocked.
 
-It only runs in private (incognito) windows if you allow that in your browser's extension settings. In a private window it reads and stores the same data as in a normal window, in the same extension storage, so for example a channel you block there stays in your manual additions after the private window is closed.
+It only runs in private (incognito) windows if you allow that in your browser's extension settings. In a private window it hides and skips the same videos and songs, but nothing from that window is stored: no feedback is queued or sent from it, the subscriptions it reads there are only kept in memory until the tab is closed, and the "Block this channel with Feedscrubber" option is not shown. It only reads the data that is already stored (mode, blocklist, manual additions and subscriptions).
 
 ## What it stores, and where
 
@@ -49,4 +49,4 @@ Apart from the optional sharing of manual additions, nothing is sent to the deve
 ## Changes
 2026-11-29 - initial
 2026-12-10 - manual additions and their optional sharing
-2026-12-16 - private windows, translations of this policy
+2026-12-16 - private windows (nothing from them is stored), translations of this policy
