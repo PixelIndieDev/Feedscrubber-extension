@@ -1,6 +1,6 @@
 # Feedscrubber privacy policy
 
-Effective 2026-12-10.
+Effective 2026-12-16.
 
 Feedscrubber hides videos and songs from AI channels on YouTube and YouTube Music using a public blocklist located in the GitHub repository. The extension only uses that blocklist for its functioning. It does not send any searches, videos, songs, subscriptions, etc to the developer or any third-party. The only exception is the optional sharing of your manual additions (off by default, see below). The information stays on your device and is removed from memory when no longer necessary.
 
@@ -8,7 +8,7 @@ Feedscrubber hides videos and songs from AI channels on YouTube and YouTube Musi
 
 It only reads data on www.youtube.com, m.youtube.com and music.youtube.com. On those sites, it reads the data YouTube sends for the page (video IDs, channel IDs, channel names and the feedback options of each item) to decide what items to hide. It also reads the subscriptions of your YouTube account. That way channels you subscribed to are not blocked.
 
-It does not run in private windows, so nothing from a private browsing session is read or stored.
+It only runs in private (incognito) windows if you allow that in your browser's extension settings. In a private window it reads and stores the same data as in a normal window, in the same extension storage, so for example a channel you block there stays in your manual additions after the private window is closed.
 
 ## What it stores, and where
 
@@ -49,3 +49,4 @@ Apart from the optional sharing of manual additions, nothing is sent to the deve
 ## Changes
 2026-11-29 - initial
 2026-12-10 - manual additions and their optional sharing
+2026-12-16 - private windows, translations of this policy

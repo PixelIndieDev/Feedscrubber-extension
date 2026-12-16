@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Feedscrubber",
+    "description": "Extension name, the same in every language"
+  },
+  "extDescription": {
+    "message": "Verbergt AI-gegenereerde video's en kanalen op YouTube en YouTube Music met een blokkeerlijst, met optionele automatische feedback.",
+    "description": "Short extension description for the browser and the store, at most 132 characters"
+  }
+}

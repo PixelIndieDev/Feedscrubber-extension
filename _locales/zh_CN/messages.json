@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Feedscrubber",
+    "description": "Extension name, the same in every language"
+  },
+  "extDescription": {
+    "message": "使用屏蔽列表在 YouTube 和 YouTube Music 上隐藏 AI 生成的视频和频道，并可选择自动发送反馈。",
+    "description": "Short extension description for the browser and the store, at most 132 characters"
+  }
+}

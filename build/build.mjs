@@ -120,4 +120,9 @@ if (remoteListUrl === null) {
     await copyFile(resolve(listSource), join(outdir, "blocklist.json"));
 }
 await copyFile(join(extensionRoot, "THIRD_PARTY_LICENSES.txt"), join(outdir, "THIRD_PARTY_LICENSES.txt"));
+for (const localeEntry of await readdir(join(extensionRoot, "_locales"), { withFileTypes: true })) {
+    if (!localeEntry.isDirectory()) continue;
+    await mkdir(join(outdir, "_locales", localeEntry.name), { recursive: true });
+    await copyFile(join(extensionRoot, "_locales", localeEntry.name, "messages.json"), join(outdir, "_locales", localeEntry.name, "messages.json"));
+}
 console.log(`built ${devBuild ? "dev" : "production"} extension (feedback ${liveFeedback ? "LIVE, requests are sent to YouTube" : `dry run, nothing is sent${devBuild ? ", requests are logged" : ""}`}) in ${outdir} with list source ${remoteListUrl === null ? `packaged file ${resolve(listSource)}` : remoteListUrl.href}, manual addition sharing ${additionsUrl === "" ? "off (empty --additions-url)" : `to ${additionsUrl}`}`);

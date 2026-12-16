@@ -51,7 +51,7 @@ This extension has the following settings:
     - Search the list by channel name or ID, and remove a channel with its 'remove' button.
     - Channels that are on the blocklist by now are crossed out. The "Only show channels that are not on the blocklist" checkbox hides them.
 - Share my manual additions checkbox (off by default).
-    - When enabled, the channel IDs of your manual additions that are not on the blocklist yet are sent to Feedscrubber's server about once a day, to be checked by the automated detection. Only the channel IDs are sent. See the [privacy policy](PRIVACY.md).
+    - When enabled, the channel IDs of your manual additions that are not on the blocklist yet are sent to Feedscrubber's server about once a day, to be checked by the automated detection. Only the channel IDs are sent. See the [privacy policy](PRIVACY.md) (translations in [privacy/](privacy/)).
 
 ![Feedscrubber Chrome extension settings popup showing strictness modes and automatic feedback toggle](/readme_assets/feedscrubber_image_store.png)
 

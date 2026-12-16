@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Feedscrubber",
+    "description": "Extension name, the same in every language"
+  },
+  "extDescription": {
+    "message": "Oculta videos y canales de IA en YouTube y YouTube Music con una lista de bloqueo, con envío automático de comentarios opcional.",
+    "description": "Short extension description for the browser and the store, at most 132 characters"
+  }
+}

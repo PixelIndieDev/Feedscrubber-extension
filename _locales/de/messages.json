@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Feedscrubber",
+    "description": "Extension name, the same in every language"
+  },
+  "extDescription": {
+    "message": "Blendet KI-generierte Videos und Kanäle auf YouTube und YouTube Music per Sperrliste aus, mit optionalem automatischem Feedback.",
+    "description": "Short extension description for the browser and the store, at most 132 characters"
+  }
+}

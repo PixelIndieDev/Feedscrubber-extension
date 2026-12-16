@@ -1,0 +1,10 @@
+{
+  "extName": {
+    "message": "Feedscrubber",
+    "description": "Extension name, the same in every language"
+  },
+  "extDescription": {
+    "message": "Hides AI-generated videos and channels on YouTube and YouTube Music using a blocklist, with optional automatic feedback requests.",
+    "description": "Short extension description for the browser and the store, at most 132 characters"
+  }
+}

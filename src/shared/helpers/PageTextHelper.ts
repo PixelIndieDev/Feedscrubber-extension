@@ -1,13 +1,20 @@
 import { PageTextConstants } from "../constants/PageTextConstants";
+import { PageTextChineseConstants } from "../constants/translations/PageTextChineseConstants";
 import { PageTextDutchConstants } from "../constants/translations/PageTextDutchConstants";
+import { PageTextFrenchConstants } from "../constants/translations/PageTextFrenchConstants";
 import { PageTextGermanConstants } from "../constants/translations/PageTextGermanConstants";
+import { PageTextJapaneseConstants } from "../constants/translations/PageTextJapaneseConstants";
+import { PageTextKoreanConstants } from "../constants/translations/PageTextKoreanConstants";
+import { PageTextSpanishConstants } from "../constants/translations/PageTextSpanishConstants";
 
 export class PageTextHelper {
-    private static readonly TEXTS_BY_LANGUAGE: ReadonlyMap<string, typeof PageTextConstants> = new Map<string, typeof PageTextConstants>([[PageTextConstants.LANGUAGE, PageTextConstants], [PageTextDutchConstants.LANGUAGE, PageTextDutchConstants], [PageTextGermanConstants.LANGUAGE, PageTextGermanConstants]]);
+    private static readonly TEXTS_BY_LANGUAGE: ReadonlyMap<string, typeof PageTextConstants> = new Map<string, typeof PageTextConstants>([[PageTextConstants.LANGUAGE, PageTextConstants], [PageTextDutchConstants.LANGUAGE, PageTextDutchConstants], [PageTextGermanConstants.LANGUAGE, PageTextGermanConstants], [PageTextFrenchConstants.LANGUAGE, PageTextFrenchConstants], [PageTextSpanishConstants.LANGUAGE, PageTextSpanishConstants], [PageTextJapaneseConstants.LANGUAGE, PageTextJapaneseConstants], [PageTextKoreanConstants.LANGUAGE, PageTextKoreanConstants], [PageTextChineseConstants.LANGUAGE, PageTextChineseConstants]]);
 
     static pickTexts(languageTags: readonly string[]): typeof PageTextConstants {
         for (const languageTag of languageTags) {
-            const pageTexts = PageTextHelper.TEXTS_BY_LANGUAGE.get(languageTag.split("-")[0]?.toLowerCase() ?? "");
+            const tagParts = languageTag.toLowerCase().split("-");
+            if (tagParts[0] === "zh" && (tagParts.includes("hant") || tagParts.includes("tw") || tagParts.includes("hk") || tagParts.includes("mo"))) continue;
+            const pageTexts = PageTextHelper.TEXTS_BY_LANGUAGE.get(tagParts[0] ?? "");
             if (pageTexts !== undefined) return pageTexts;
         }
         return PageTextConstants;

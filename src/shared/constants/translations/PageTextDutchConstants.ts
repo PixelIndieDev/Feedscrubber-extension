@@ -51,5 +51,6 @@ export class PageTextDutchConstants {
     static readonly PLAYER_QUESTION_WORKING = "Deze extensie blijft werken zolang ze geïnstalleerd/ingeschakeld is. Als je de extensie uitschakelt/verwijdert, stopt ze met werken.";
     static readonly PLAYER_QUESTION_FEEDBACK = "Het sturen van de feedback \"Niet geïnteresseerd\" en \"Kanaal niet aanbevelen\" naar YouTube staat uit totdat je het hieronder of in het menu van de extensie aanzet.";
     static readonly PRIVACY_POLICY_LINK = "Privacybeleid";
+    static readonly PRIVACY_POLICY_FILE = "privacy/PRIVACY.nl.md";
     static readonly PLAYER_QUESTION_CLOSE = "Begrepen";
 }

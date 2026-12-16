@@ -51,5 +51,6 @@ export class PageTextGermanConstants {
     static readonly PLAYER_QUESTION_WORKING = "Diese Erweiterung funktioniert, solange sie installiert/aktiviert ist. Wenn du die Erweiterung deaktivierst/deinstallierst, funktioniert sie nicht mehr.";
     static readonly PLAYER_QUESTION_FEEDBACK = "Das Senden von \"Kein Interesse\" und \"Kanal nicht empfehlen\" an YouTube ist aus, bis du es unten oder im Menü der Erweiterung einschaltest.";
     static readonly PRIVACY_POLICY_LINK = "Datenschutzerklärung";
+    static readonly PRIVACY_POLICY_FILE = "privacy/PRIVACY.de.md";
     static readonly PLAYER_QUESTION_CLOSE = "Verstanden";
 }

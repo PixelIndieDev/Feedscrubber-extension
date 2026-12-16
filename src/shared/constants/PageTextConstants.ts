@@ -55,5 +55,6 @@ export class PageTextConstants {
     static readonly PLAYER_QUESTION_WORKING: string = "This extension will keep working for as long as it is installed/enabled. Disabling/uninstalling the extension stops it from working.";
     static readonly PLAYER_QUESTION_FEEDBACK: string = "Sending \"Not interested\" and \"Don't recommend channel\" feedback to YouTube is off until you turn it on below or in the extension's menu.";
     static readonly PRIVACY_POLICY_LINK: string = "Privacy policy";
+    static readonly PRIVACY_POLICY_FILE: string = "PRIVACY.md";
     static readonly PLAYER_QUESTION_CLOSE: string = "Got it";
 }
