@@ -16,6 +16,8 @@ export class ManualAdditionConstants {
     static readonly SHEET_ICON_SIZE_PX = 24;
     static readonly SHEET_LAYOUT_DEFAULT_CLASS = "ytListItemViewModelLayoutWrapper ytListItemViewModelContainer ytListItemViewModelTappable ytListItemViewModelInPopup ytListItemViewModelNoTrailingText";
     static readonly MENU_ROW_LABEL_EVENT = "feedscr-label-menu-rows";
+    static readonly MENU_REFIT_EVENT = "feedscr-refit-menu";
+    static readonly MENU_DROPDOWN_SELECTOR = "tp-yt-iron-dropdown";
     static readonly MENU_ROW_ICON_ATTRIBUTE = "data-feedscr-menu-icon";
     static readonly MENU_ROW_ICON_PATTERN = /^[A-Z_]{1,64}$/;
     static readonly SHEET_HOVERED_CLASS = "ytListItemViewModelHovered";

@@ -7,6 +7,7 @@ import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetSt
 
 export class OpenMenuSyncer {
     private readonly listStates = new Map<Element, MenuListState>();
+    private readonly observedContainers = new WeakSet<Element>();
     private watchFramesLeft = 0;
     private clickNumber = 0;
     private openerTargetClickNumber = -1;
@@ -31,12 +32,19 @@ export class OpenMenuSyncer {
     }
 
     private watchOpenMenus(): void {
-        for (const [menuList, listState] of this.listStates) {
-            if (menuList.isConnected) continue;
-            listState.rowObserver.disconnect();
-            this.listStates.delete(menuList);
+        for (const menuList of this.listStates.keys()) {
+            if (!menuList.isConnected) this.listStates.delete(menuList);
         }
 
+        for (const menuContainer of document.querySelectorAll(SurfaceSelectors.PAGE_MENU_CONTAINER_SELECTOR)) {
+            if (this.observedContainers.has(menuContainer)) continue;
+            this.observedContainers.add(menuContainer);
+            new MutationObserver(() => {
+                for (const menuList of menuContainer.querySelectorAll(SurfaceSelectors.OPEN_MENU_LIST_SELECTOR)) {
+                    this.syncMenuList(menuList);
+                }
+            }).observe(menuContainer, { childList: true, subtree: true, attributes: true });
+        }
         for (const menuList of document.querySelectorAll(SurfaceSelectors.OPEN_MENU_LIST_SELECTOR)) this.syncMenuList(menuList);
         this.watchFramesLeft--;
         if (this.watchFramesLeft > 0) {
@@ -54,6 +62,8 @@ export class OpenMenuSyncer {
 
     private syncMenuList(menuList: Element): void {
         let listState = this.listStates.get(menuList);
+        if (listState === undefined && this.watchFramesLeft === 0) return;
+
         if (menuList.getClientRects().length === 0 || menuList.querySelector(SurfaceSelectors.OPEN_MENU_ROW_SELECTOR) === null) {
             if (listState !== undefined && listState.menuItem !== null) {
                 listState.menuItem.remove();
@@ -63,9 +73,7 @@ export class OpenMenuSyncer {
         }
 
         if (listState === undefined) {
-            const rowObserver = new MutationObserver(() => this.syncMenuList(menuList));
-            rowObserver.observe(menuList, { childList: true });
-            listState = { menuItem: null, clickNumber: -1, rowObserver };
+            listState = { menuItem: null, clickNumber: -1 };
             this.listStates.set(menuList, listState);
         }
         const listClickNumber = this.watchFramesLeft > 0 ? this.clickNumber : listState.clickNumber;
@@ -99,6 +107,7 @@ export class OpenMenuSyncer {
         } else {
             anchorRow.after(listState.menuItem);
         }
+        menuList.dispatchEvent(new Event(ManualAdditionConstants.MENU_REFIT_EVENT));
         window.dispatchEvent(new Event("resize"));
     }
 }

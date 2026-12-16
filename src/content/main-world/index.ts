@@ -6,6 +6,7 @@ import { InitialDataReader } from "./InitialDataReader";
 import { MainWorldFeedbackBridge } from "./MainWorldFeedbackBridge";
 import { MainWorldPageConnector } from "./MainWorldPageConnector";
 import { MainWorldSubsBridge } from "./MainWorldSubsBridge";
+import { MenuDropdownRefitter } from "./MenuDropdownRefitter";
 import { MenuRowIconLabeler } from "./MenuRowIconLabeler";
 import { MusicQueueController } from "./MusicQueueController";
 import { MusicFindingsChecker } from "./MusicFindingsChecker";
@@ -113,6 +114,7 @@ const musicQueueController = new MusicQueueController(responseInterceptor, pageC
 const musicFindingsChecker = new MusicFindingsChecker(pageConnector, musicQueueController, new PlayerController());
 pageConnector.listen();
 new MenuRowIconLabeler().listen();
+new MenuDropdownRefitter().listen();
 
 if (!onMusic) {
     shortsController.start();
