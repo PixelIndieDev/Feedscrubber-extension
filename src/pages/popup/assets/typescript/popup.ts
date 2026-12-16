@@ -4,7 +4,6 @@ import { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
 import { StorageAccessor } from "../../../../platform/StorageAccessor";
 import { FeedbackConstants } from "../../../../shared/constants/FeedbackConstants";
 import { ListFormatConstants } from "../../../../shared/constants/ListFormatConstants";
-import { PageTextConstants } from "../../../../shared/constants/PageTextConstants";
 import { StorageKeyConstants } from "../../../../shared/constants/StorageKeyConstants";
 import { ListSyncOutcome } from "../../../../shared/enums/ListSyncOutcomeEnum";
 import { StrictnessMode } from "../../../../shared/enums/StrictnessModeEnum";
@@ -18,6 +17,7 @@ import { PageTextHelper } from "../../../../shared/helpers/PageTextHelper";
 
 const storage = new StorageAccessor();
 const userLocales = [...navigator.languages];
+const pageTexts = PageTextHelper.pickTexts(userLocales);
 const runtime = new RuntimeAccessor();
 const listStatus = document.getElementById("list-status") as HTMLElement;
 const listError = document.getElementById("list-error") as HTMLElement;
@@ -37,7 +37,7 @@ async function renderModeOptions(): Promise<void> {
             AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(setModeRequest), "sendToServiceWorker");
         });
         const label = document.createElement("label");
-        label.append(radio, ` ${PageTextConstants.MODE_OPTION(PageTextConstants.MODE_NAMES[mode], ListFormatConstants.MIN_CONFIDENCE_BY_MODE[mode], PageTextConstants.MODE_EFFECTS[mode])}`);
+        label.append(radio, ` ${pageTexts.MODE_OPTION(pageTexts.MODE_NAMES[mode], ListFormatConstants.MIN_CONFIDENCE_BY_MODE[mode], pageTexts.MODE_EFFECTS[mode])}`);
         modeOptions.append(label);
     }
 }
@@ -55,7 +55,7 @@ async function renderFeedbackOption(): Promise<void> {
 }
 
 function renderFlavorText(feedbackEnabled: boolean): void {
-    (document.getElementById("flavor-text") as HTMLElement).textContent = feedbackEnabled ? PageTextConstants.FLAVOR_FEEDBACK_ON : PageTextConstants.FLAVOR_FEEDBACK_OFF;
+    (document.getElementById("flavor-text") as HTMLElement).textContent = feedbackEnabled ? pageTexts.FLAVOR_FEEDBACK_ON : pageTexts.FLAVOR_FEEDBACK_OFF;
 }
 
 async function renderListStatus(): Promise<void> {
@@ -63,12 +63,12 @@ async function renderListStatus(): Promise<void> {
     const listMeta = storedValues[StorageKeyConstants.LIST_META] as ListMeta | undefined;
 
     if (listMeta?.syncedAt === null || listMeta?.syncedAt === undefined) {
-        listStatus.textContent = PageTextConstants.LIST_NOT_SYNCED;
+        listStatus.textContent = pageTexts.LIST_NOT_SYNCED;
     } else {
-        listStatus.textContent = PageTextConstants.LIST_STATUS((storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined)?.channelCount ?? 0, listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(userLocales), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString(userLocales));
+        listStatus.textContent = pageTexts.LIST_STATUS((storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined)?.channelCount ?? 0, listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(userLocales), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString(userLocales));
     }
     listError.hidden = listMeta?.lastError === null || listMeta?.lastError === undefined;
-    listError.textContent = listError.hidden ? "" : PageTextConstants.LIST_SYNC_FAILED(String(listMeta?.lastError));
+    listError.textContent = listError.hidden ? "" : pageTexts.LIST_SYNC_FAILED(String(listMeta?.lastError));
 }
 
 async function renderFeedbackStatus(): Promise<void> {
@@ -79,31 +79,31 @@ async function renderFeedbackStatus(): Promise<void> {
     const feedbackStatus = document.getElementById("feedback-status") as HTMLElement;
 
     if (!(await new SettingsSaving(storage).loadSettings()).feedbackEnabled) {
-        feedbackStatus.textContent = PageTextConstants.FEEDBACK_OFF;
+        feedbackStatus.textContent = pageTexts.FEEDBACK_OFF;
         feedbackStatus.className = "";
     } else if (pauserState !== undefined && pauserState.pausedUntil > Date.now()) {
-        feedbackStatus.textContent = PageTextConstants.FEEDBACK_PAUSED(new Date(pauserState.pausedUntil).toLocaleString(userLocales), pauserState.reason);
+        feedbackStatus.textContent = pageTexts.FEEDBACK_PAUSED(new Date(pauserState.pausedUntil).toLocaleString(userLocales), pauserState.reason);
         feedbackStatus.className = "error";
     } else {
-        feedbackStatus.textContent = __FEEDSCR_LIVE_FEEDBACK__ ? PageTextConstants.FEEDBACK_ON(waitingCount) : PageTextConstants.FEEDBACK_DRY_RUN(waitingCount);
+        feedbackStatus.textContent = __FEEDSCR_LIVE_FEEDBACK__ ? pageTexts.FEEDBACK_ON(waitingCount) : pageTexts.FEEDBACK_DRY_RUN(waitingCount);
         feedbackStatus.className = "";
     }
 }
 
 syncListButton.addEventListener("click", async () => {
     syncListButton.disabled = true;
-    syncResult.textContent = PageTextConstants.SYNC_RUNNING;
+    syncResult.textContent = pageTexts.SYNC_RUNNING;
     const syncRequest: ExtensionRequest = { type: "list.sync" };
     const outcome = await runtime.sendToServiceWorker(syncRequest).catch(() => ListSyncOutcome.FAILED);
     if (outcome === ListSyncOutcome.UPDATED) {
-        syncResult.textContent = PageTextConstants.SYNC_UPDATED;
+        syncResult.textContent = pageTexts.SYNC_UPDATED;
     } else if (outcome === ListSyncOutcome.UNCHANGED) {
-        syncResult.textContent = PageTextConstants.SYNC_UNCHANGED;
+        syncResult.textContent = pageTexts.SYNC_UNCHANGED;
     } else if (outcome === ListSyncOutcome.TOO_SOON) {
         const attemptedAt = ((await storage.getValues([StorageKeyConstants.LIST_META]))[StorageKeyConstants.LIST_META] as ListMeta | undefined)?.attemptedAt ?? Date.now();
-        syncResult.textContent = PageTextConstants.SYNC_TOO_SOON(Math.max(1, Math.ceil((attemptedAt + ListFormatConstants.USER_SYNC_COOLDOWN_SEC * 1000 - Date.now()) / 1000)));
+        syncResult.textContent = pageTexts.SYNC_TOO_SOON(Math.max(1, Math.ceil((attemptedAt + ListFormatConstants.USER_SYNC_COOLDOWN_SEC * 1000 - Date.now()) / 1000)));
     } else {
-        syncResult.textContent = PageTextConstants.SYNC_FAILED;
+        syncResult.textContent = pageTexts.SYNC_FAILED;
     }
     syncListButton.disabled = false;
 });
@@ -117,7 +117,7 @@ storage.addChangeListener((changedKeys) => {
     }
 });
 
-PageTextHelper.fillPageTexts();
+PageTextHelper.fillPageTexts(pageTexts);
 AsyncFailureHelper.runSafely(renderModeOptions(), "renderModeOptions");
 AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
 AsyncFailureHelper.runSafely(renderListStatus(), "renderListStatus");

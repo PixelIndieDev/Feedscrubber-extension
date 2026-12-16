@@ -1,8 +1,8 @@
 import type { MenuTargetReader } from "./MenuTargetReader";
 import { SurfaceSelectors } from "./SurfaceSelectors";
 import { ManualAdditionConstants } from "../../shared/constants/ManualAdditionConstants";
-import { PageTextConstants } from "../../shared/constants/PageTextConstants";
 import { AsyncFailureHelper } from "../../shared/helpers/AsyncFailureHelper";
+import { PageTextHelper } from "../../shared/helpers/PageTextHelper";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
 
 export class PageMenuItemAdder {
@@ -99,7 +99,8 @@ export class PageMenuItemAdder {
 
     private prepareItem(menuList: Element, menuItem: HTMLElement, label: HTMLElement, openerTarget: MenuChannelTarget | null): void {
         menuItem.setAttribute(ManualAdditionConstants.PAGE_MENU_ITEM_ATTRIBUTE, "");
-        label.textContent = PageTextConstants.PAGE_MENU_BLOCK_CHANNEL;
+        const pageTexts = PageTextHelper.pickTexts([document.documentElement.lang]);
+        label.textContent = pageTexts.PAGE_MENU_BLOCK_CHANNEL;
         let blockSent = false;
         const sendBlock = (): void => {
             const target = openerTarget ?? this.menuTargetReader.readMenuTarget(menuList);
@@ -109,7 +110,7 @@ export class PageMenuItemAdder {
             blockSent = true;
             AsyncFailureHelper.runSafely(this.requestBlock(target).then((added) => {
                 if (__FEEDSCR_DEV__) console.debug(`[feedscr] menu block of ${target.channelId}: ${String(added)}`);
-                label.textContent = added === true ? PageTextConstants.PAGE_MENU_BLOCKED : PageTextConstants.PAGE_MENU_NOT_ADDED;
+                label.textContent = added === true ? pageTexts.PAGE_MENU_BLOCKED : pageTexts.PAGE_MENU_NOT_ADDED;
                 if (added === true) {
                     PageMenuItemAdder.closeMenu(menuList);
                     PageMenuItemAdder.whenMenuGone(menuList, this.onBlockedMenuClosed, ManualAdditionConstants.MENU_CLOSE_WATCH_FRAMES);

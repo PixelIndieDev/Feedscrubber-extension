@@ -17,7 +17,7 @@ async function renderFeedbackOption(): Promise<void> {
     });
 }
 
-PageTextHelper.fillPageTexts();
+PageTextHelper.fillPageTexts(PageTextHelper.pickTexts(navigator.languages));
 AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
 AsyncFailureHelper.runSafely(new ManualSharingSwitch(new StorageAccessor(), new RuntimeAccessor(), new PermissionsAccessor(), document.getElementById("share-enabled") as HTMLInputElement, document.getElementById("share-options") as HTMLElement).start(), "startSharingSwitch");
 document.getElementById("player-question-close")?.addEventListener("click", () => AsyncFailureHelper.runSafely(new TabsAccessor().closeCurrentTab(), "closeCurrentTab"));

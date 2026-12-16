@@ -2,9 +2,9 @@ import { ManualAdditionSaving } from "../../../../background/manual/ManualAdditi
 import type { PermissionsAccessor } from "../../../../platform/PermissionsAccessor";
 import type { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
 import type { StorageAccessor } from "../../../../platform/StorageAccessor";
-import { PageTextConstants } from "../../../../shared/constants/PageTextConstants";
 import { StorageKeyConstants } from "../../../../shared/constants/StorageKeyConstants";
 import { AsyncFailureHelper } from "../../../../shared/helpers/AsyncFailureHelper";
+import { PageTextHelper } from "../../../../shared/helpers/PageTextHelper";
 import { ManualSharingSwitch } from "../../../../shared/settings/ManualSharingSwitch";
 import type { ExtensionRequest } from "../../../../shared/structs/ExtensionRequestStruct";
 import type { ManualChannelAddition } from "../../../../shared/structs/ManualChannelAdditionStruct";
@@ -16,6 +16,7 @@ export class ManualAdditionsPanel {
     private readonly hideListedCheckbox = document.getElementById("manual-hide-listed") as HTMLInputElement;
     private readonly emptyText = document.getElementById("manual-empty") as HTMLElement;
     private readonly additionList = document.getElementById("manual-list") as HTMLUListElement;
+    private readonly pageTexts = PageTextHelper.pickTexts(navigator.languages);
     private manualAdditions: Readonly<Record<string, ManualChannelAddition>> = {};
 
     constructor(private readonly storage: StorageAccessor, private readonly runtime: RuntimeAccessor, private readonly permissions: PermissionsAccessor) {
@@ -23,7 +24,7 @@ export class ManualAdditionsPanel {
     }
 
     start(): void {
-        this.searchInput.placeholder = PageTextConstants.MANUAL_SEARCH_PLACEHOLDER;
+        this.searchInput.placeholder = this.pageTexts.MANUAL_SEARCH_PLACEHOLDER;
         this.toggleButton.addEventListener("click", () => this.showPanel(true));
         (document.getElementById("manual-back") as HTMLButtonElement).addEventListener("click", () => this.showPanel(false));
         this.searchInput.addEventListener("input", () => this.renderList());
@@ -50,7 +51,7 @@ export class ManualAdditionsPanel {
 
     private async reloadAdditions(): Promise<void> {
         this.manualAdditions = await ManualAdditionSaving.readManualAdditions(this.storage);
-        this.toggleButton.textContent = PageTextConstants.MANUAL_TOGGLE(Object.keys(this.manualAdditions).length);
+        this.toggleButton.textContent = this.pageTexts.MANUAL_TOGGLE(Object.keys(this.manualAdditions).length);
         this.renderList();
     }
 
@@ -71,7 +72,7 @@ export class ManualAdditionsPanel {
         for (const channelId of shownIds) {
             const manualAddition = this.manualAdditions[channelId];
             if (manualAddition === undefined) continue;
-            const channelName = manualAddition.name === "" ? PageTextConstants.MANUAL_UNNAMED : manualAddition.name;
+            const channelName = manualAddition.name === "" ? this.pageTexts.MANUAL_UNNAMED : manualAddition.name;
             const nameText = document.createElement("span");
             nameText.className = "manual-name";
             nameText.textContent = channelName;
@@ -83,8 +84,8 @@ export class ManualAdditionsPanel {
             channelText.append(nameText, idText);
             const removeButton = document.createElement("button");
             removeButton.type = "button";
-            removeButton.textContent = PageTextConstants.MANUAL_REMOVE;
-            removeButton.setAttribute("aria-label", PageTextConstants.MANUAL_REMOVE_LABEL(channelName));
+            removeButton.textContent = this.pageTexts.MANUAL_REMOVE;
+            removeButton.setAttribute("aria-label", this.pageTexts.MANUAL_REMOVE_LABEL(channelName));
             removeButton.addEventListener("click", () => {
                 removeButton.disabled = true;
                 const removeRequest: ExtensionRequest = { type: "manualAddition.remove", channelId };
@@ -94,13 +95,13 @@ export class ManualAdditionsPanel {
 
             if (manualAddition.listed) {
                 listItem.className = "listed";
-                listItem.title = PageTextConstants.MANUAL_LISTED;
+                listItem.title = this.pageTexts.MANUAL_LISTED;
             }
             listItem.append(channelText, removeButton);
             listItems.push(listItem);
         }
         this.additionList.replaceChildren(...listItems);
         this.emptyText.hidden = listItems.length > 0;
-        this.emptyText.textContent = Object.keys(this.manualAdditions).length === 0 ? PageTextConstants.MANUAL_EMPTY : PageTextConstants.MANUAL_NO_MATCH;
+        this.emptyText.textContent = Object.keys(this.manualAdditions).length === 0 ? this.pageTexts.MANUAL_EMPTY : this.pageTexts.MANUAL_NO_MATCH;
     }
 }
