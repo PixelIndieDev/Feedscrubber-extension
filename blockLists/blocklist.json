@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T12:03:02Z",
+  "generatedAt": "2026-12-17T12:22:19Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -107870,6 +107870,31 @@
     {"id":"UCB7s_q_pah5RXJxD6QSTBRg","usrn":"@HüttenklangamGipfel","conf":75},
     {"id":"UChs0lOrx7UiXM-xYuBsqUwQ","usrn":"@AlmenklangimMorgentau","conf":85},
     {"id":"UC22k657wxZiB1sNX79msI-A","usrn":"@GOLDENESTUBENMELODIEN","conf":85},
-    {"id":"UCqGNRnG6cpK1dDAPwD3pe5w","usrn":"@AlpenbalgMelodien","conf":75}
+    {"id":"UCqGNRnG6cpK1dDAPwD3pe5w","usrn":"@AlpenbalgMelodien","conf":75},
+    {"id":"UChQlXzud5p7pFcvtU3nZo8w","usrn":"@OldiesDreamRoom","conf":75},
+    {"id":"UCWbf1E85xaIsIEnV1pY7drw","usrn":"@MarginsAndMelody","conf":96},
+    {"id":"UCAN0zJk_y-Ffo_M0NYMhNHA","usrn":"@TimelessVinylMelodies","conf":75},
+    {"id":"UC-PaZZpjgJ61wkK9yKfpe8w","usrn":"@AprilynneAlter","conf":73},
+    {"id":"UCdwWn3aI-qrTHF254i3Rrnw","usrn":"@goldenchristmasclassics-b8i","conf":75},
+    {"id":"UCxZrR92wXFqSu7ocRKtgsUQ","usrn":"@Oldies_Street","conf":75},
+    {"id":"UCRSPl0a7_6B0D2UZINitMhw","usrn":"@cozzeeoldies","conf":75},
+    {"id":"UCwvXnrOCRlhokHlJwohf2OA","usrn":"@TheAIAutomators","conf":85},
+    {"id":"UC1eu9R1RtdMXpNcK8V3Q28w","usrn":"@DesklightBeats","conf":86},
+    {"id":"UCwqk0Ob3unAT-vc2pUmsQAQ","usrn":"@SerenityMusic-FX","conf":85},
+    {"id":"UC9PwlrIWE90twvOEzahXEVA","usrn":"@drkxblu","conf":67},
+    {"id":"UCcgEHeK_tLohK2qzGI37UvQ","usrn":"@animetheemo","conf":85},
+    {"id":"UCUfYeUpfnVtfou03Gl-s3JA","usrn":"@Linabia","conf":73},
+    {"id":"UCrf26MdblPT6CzcyiZJwDgg","usrn":"@VintageOldiesStation","conf":85},
+    {"id":"UCYRrLzq0VfE-qoxvnAD0wuw","usrn":"@oldiestales_10","conf":75},
+    {"id":"UCpRaRc0h9cgA1jNngFzdFdw","usrn":"@LanternLaneOldies","conf":85},
+    {"id":"UCLW2RpXNUHQ_TjoTnWKvCSg","usrn":"@TheNostalgiaRadios","conf":75},
+    {"id":"UCmUOSytw26HQ7p4emqtoP5g","usrn":"@EverglowAmbience1","conf":75},
+    {"id":"UCM1oPTosvdxOC07w4-k5imw","usrn":"@AnStudySession","conf":85},
+    {"id":"UC50wPxHh_j_CfECQtW_Z3Kg","usrn":"@TimelessMelodyHaven","conf":75},
+    {"id":"UCik3eryKo8Wfj5CN4F3Zp-g","usrn":"@NostalgiaVinyl01","conf":75},
+    {"id":"UCcMIfsypnXnoSyy1bY5Y52Q","usrn":"@after-hoursfocus","conf":85},
+    {"id":"UC86rUCR2jYlgzRboleDf6VA","usrn":"@HonestHoursSessions","conf":100},
+    {"id":"UC1JL12GvsW5OqE6i_7SOlQA","usrn":"@FocusOrbit-o6c","conf":85},
+    {"id":"UC3_nqHGsqVjRr0CkbBEKNKw","usrn":"@CozyMindSessions","conf":75}
   ]
 }
