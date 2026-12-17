@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-17T19:46:25Z",
+  "generatedAt": "2026-12-17T19:50:45Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110423,6 +110423,9 @@
     {"id":"UC3CB3oO00NB4DYLfug_h6Hw","usrn":"@FengSpinMasters","conf":99},
     {"id":"UC_l0YoZ0GWAHivIul_Kwwbg","usrn":"@SmartPickleballOver60","conf":99},
     {"id":"UCEUI4FtELrbx49vKfFsDuXg","usrn":"@PickleballPlaybookKR","conf":77},
-    {"id":"UCJvTT9NXTTqSEJRwmpdFOQg","usrn":"@PinoyzoneUK","conf":75}
+    {"id":"UCJvTT9NXTTqSEJRwmpdFOQg","usrn":"@PinoyzoneUK","conf":75},
+    {"id":"UClsihjXRZFPn_iOc3G6Mflw","usrn":"@ThePickleballDude1","conf":98},
+    {"id":"UCOL3PWgLyXBC8_YTFpGFOFw","usrn":"@백성철-i4w","conf":73},
+    {"id":"UCUTStxguGHxzRMoRE86Vxlw","usrn":"@SeniorPoolwithYuan","conf":85}
   ]
 }
