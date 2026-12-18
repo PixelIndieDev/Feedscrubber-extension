@@ -28,6 +28,10 @@ export class PageConnectorMessageChecker {
             if (!PageConnectorMessageChecker.isValidExtractedItem(item)) return false;
         }
 
+        if (message.aiLabelChannelIds !== undefined && !PageConnectorMessageChecker.areValidAiLabelChannels(message.aiLabelChannelIds)) {
+            return false;
+        }
+
         for (const pair of message.usernameChannels as unknown[]) {
             const pairFields = typeof pair === "object" && pair !== null ? pair as Record<string, unknown> : {};
             if (typeof pairFields.username !== "string" || !pairFields.username.startsWith("@") || pairFields.username.length > PageConnectorConstants.MAX_USERNAME_LENGTH || typeof pairFields.channelId !== "string" || !ListFormatConstants.CHANNEL_ID_PATTERN.test(pairFields.channelId)) {
@@ -87,6 +91,19 @@ export class PageConnectorMessageChecker {
         return true;
     }
 
+    private static areValidAiLabelChannels(aiLabelChannelIds: unknown): boolean {
+        if (!Array.isArray(aiLabelChannelIds) || aiLabelChannelIds.length > PageConnectorConstants.MAX_AI_LABEL_CHANNELS) {
+            return false;
+        }
+
+        for (const channelId of aiLabelChannelIds as unknown[]) {
+            if (typeof channelId !== "string" || !ListFormatConstants.CHANNEL_ID_PATTERN.test(channelId)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     private static isValidExtractedItem(item: unknown): boolean {
         if (typeof item !== "object" || item === null) {
             return false;
@@ -94,6 +111,10 @@ export class PageConnectorMessageChecker {
 
         const itemFields = item as Record<string, unknown>;
         if (typeof itemFields.itemType !== "string" || itemFields.itemType.length > PageConnectorConstants.MAX_ITEM_TYPE_LENGTH) {
+            return false;
+        }
+
+        if (itemFields.title !== undefined && (typeof itemFields.title !== "string" || itemFields.title.length > PageConnectorConstants.MAX_TITLE_LENGTH)) {
             return false;
         }
 

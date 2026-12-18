@@ -10,27 +10,48 @@
     <img src="assets/images/feedscrubber_icon.png" alt="">
     <h1 data-text="EXTENSION_NAME"></h1>
   </div>
-  <fieldset id="mode-options">
-    <legend data-text="MODE_LEGEND"></legend>
-  </fieldset>
-  <fieldset id="feedback-options">
-    <legend data-text="FEEDBACK_LEGEND"></legend>
-    <label><input type="checkbox" id="feedback-enabled"> <span data-text="FEEDBACK_SWITCH_LABEL"></span></label>
-    <p class="hint" data-text="FEEDBACK_SWITCH_HINT"></p>
-  </fieldset>
-  <section>
-    <p id="list-status" data-text="LIST_NOT_SYNCED"></p>
-    <p id="list-error" class="error" hidden></p>
-    <p id="feedback-status"></p>
-    <div class="sync-row">
-      <button id="sync-list" data-text="SYNC_BUTTON"></button>
-      <span id="sync-result" role="status"></span>
+  <div class="setting-columns">
+    <div class="setting-column">
+      <fieldset id="mode-options">
+        <legend data-text="MODE_LEGEND"></legend>
+      </fieldset>
+      <fieldset id="feedback-options">
+        <legend data-text="FEEDBACK_LEGEND"></legend>
+        <label><input type="checkbox" id="feedback-enabled"> <span data-text="FEEDBACK_SWITCH_LABEL"></span></label>
+        <p class="hint" data-text="FEEDBACK_SWITCH_HINT"></p>
+      </fieldset>
     </div>
-  </section>
-  <button id="manual-toggle" class="manual-toggle" type="button" aria-expanded="false" aria-controls="manual-panel"></button>
+    <div class="setting-column">
+      <fieldset id="ai-detection-options">
+        <legend data-text="AI_DETECTION_LEGEND"></legend>
+        <label><input type="checkbox" id="ai-detection-enabled"> <span data-text="AI_DETECTION_SWITCH_LABEL"></span></label>
+        <p class="hint" data-text="AI_DETECTION_SWITCH_HINT"></p>
+        <label><input type="checkbox" id="auto-block-enabled"> <span data-text="AUTO_BLOCK_SWITCH_LABEL"></span></label>
+        <p class="hint" data-text="AUTO_BLOCK_SWITCH_HINT"></p>
+      </fieldset>
+      <section>
+        <p id="list-status" data-text="LIST_NOT_SYNCED"></p>
+        <p id="list-error" class="error" hidden></p>
+        <p id="feedback-status"></p>
+      </section>
+    </div>
+  </div>
+  <div class="button-row">
+    <button id="manual-toggle" type="button" aria-expanded="false" aria-controls="manual-panel"></button>
+    <button id="sync-list" data-text="SYNC_BUTTON"></button>
+    <span id="sync-result" role="status"></span>
+  </div>
   <section id="manual-panel" class="manual-panel" hidden>
-    <h2 data-text="MANUAL_TITLE"></h2>
-    <p class="hint" data-text="MANUAL_HINT"></p>
+    <div class="manual-side">
+      <h2 data-text="MANUAL_TITLE"></h2>
+      <p class="hint" data-text="MANUAL_HINT"></p>
+      <fieldset id="share-options" hidden>
+        <legend data-text="SHARE_LEGEND"></legend>
+        <label><input type="checkbox" id="share-enabled"> <span data-text="SHARE_SWITCH_LABEL"></span></label>
+        <p class="hint" data-text="SHARE_SWITCH_HINT"></p>
+      </fieldset>
+      <button id="manual-back" class="manual-back" type="button" data-text="MANUAL_BACK"></button>
+    </div>
     <fieldset class="manual-channels">
       <legend data-text="MANUAL_LIST_LEGEND"></legend>
       <label class="manual-search">
@@ -41,12 +62,6 @@
       <p id="manual-empty" class="hint" hidden></p>
       <ul id="manual-list" class="manual-list"></ul>
     </fieldset>
-    <fieldset id="share-options" hidden>
-      <legend data-text="SHARE_LEGEND"></legend>
-      <label><input type="checkbox" id="share-enabled"> <span data-text="SHARE_SWITCH_LABEL"></span></label>
-      <p class="hint" data-text="SHARE_SWITCH_HINT"></p>
-    </fieldset>
-    <button id="manual-back" class="manual-back" type="button" data-text="MANUAL_BACK"></button>
   </section>
   <p class="flavor" id="flavor-text"></p>
   <script src="assets/typescript/popup.js"></script>

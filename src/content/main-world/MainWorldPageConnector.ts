@@ -37,7 +37,7 @@ export class MainWorldPageConnector {
     sendExtraction(extraction: ExtractionResult, feedbackAllowed: boolean): void {
         const chunkSize = PageConnectorConstants.MAX_ENTRIES_PER_MESSAGE;
         for (let start = 0; start < Math.max(extraction.items.length, extraction.usernameChannels.length); start += chunkSize) {
-            const message: ExtractedItemsMessage = { source: PageConnectorConstants.MESSAGE_SOURCE, type: "extracted-items", findingsRequestId: null, feedbackAllowed, items: extraction.items.slice(start, start + chunkSize), usernameChannels: extraction.usernameChannels.slice(start, start + chunkSize) };
+            const message: ExtractedItemsMessage = { source: PageConnectorConstants.MESSAGE_SOURCE, type: "extracted-items", findingsRequestId: null, feedbackAllowed, items: extraction.items.slice(start, start + chunkSize), usernameChannels: extraction.usernameChannels.slice(start, start + chunkSize), aiLabelChannelIds: start === 0 ? extraction.aiLabelChannelIds : [] };
             window.postMessage(message, window.location.origin);
         }
     }
@@ -57,7 +57,7 @@ export class MainWorldPageConnector {
                 clearTimeout(timeoutId);
                 resolve(blockedItemIndexes);
             });
-            const message: ExtractedItemsMessage = { source: PageConnectorConstants.MESSAGE_SOURCE, type: "extracted-items", findingsRequestId, feedbackAllowed: true, items: extraction.items, usernameChannels: extraction.usernameChannels };
+            const message: ExtractedItemsMessage = { source: PageConnectorConstants.MESSAGE_SOURCE, type: "extracted-items", findingsRequestId, feedbackAllowed: true, items: extraction.items, usernameChannels: extraction.usernameChannels, aiLabelChannelIds: extraction.aiLabelChannelIds };
             window.postMessage(message, window.location.origin);
         });
     }

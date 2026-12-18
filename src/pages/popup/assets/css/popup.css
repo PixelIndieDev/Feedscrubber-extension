@@ -11,9 +11,12 @@
 }
 
 body {
-    width: 25rem;
+    width: 48rem;
+    box-sizing: border-box;
     margin: 0;
     padding: 1rem;
+    display: flex;
+    flex-direction: column;
     background-color: var(--background);
     color: var(--text);
 }
@@ -54,6 +57,22 @@ fieldset label {
     padding: 0.15rem 0;
 }
 
+fieldset + section {
+    margin-top: 0.8rem;
+}
+
+.setting-columns {
+    margin-bottom: 0.8rem;
+    display: flex;
+    gap: 0.8rem;
+    align-items: flex-start;
+}
+
+.setting-column {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
 fieldset+fieldset {
     margin-top: 0.8rem;
 }
@@ -76,11 +95,11 @@ p {
     color: #e81200;
 }
 
-.sync-row {
+.button-row {
     display: flex;
     align-items: center;
     gap: 0.5rem;
-    margin-top: 0.5rem;
+    margin-top: auto;
 }
 
 button {
@@ -103,6 +122,7 @@ button:disabled {
 }
 
 .flavor {
+    margin: 0.8rem 0 auto;
     font-style: italic;
     opacity: 0.75;
 }
@@ -127,33 +147,34 @@ button:disabled {
     gap: 0.4rem;
 }
 
-.manual-toggle {
-    margin-top: 0.8rem;
-}
-
 body.manual-open > :not(.title, #manual-panel) {
     display: none;
-}
-
-body.manual-open {
-    display: flex;
-    flex-direction: column;
 }
 
 body.manual-open .manual-panel {
     flex: 1 1 auto;
     min-height: 0;
     display: flex;
-    flex-direction: column;
+    gap: 0.8rem;
 }
 
-body.manual-open .manual-panel > *,
+body.manual-open .manual-side {
+    flex: 0 0 40%;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+}
+
 body.manual-open .manual-channels > * {
     flex-shrink: 0;
 }
 
 body.manual-open .manual-channels {
-    flex: 1 1 auto;
+    flex: 1 1 0;
+    min-width: 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
@@ -167,7 +188,7 @@ body.manual-open .manual-list {
 }
 
 .manual-back {
-    margin-top: 0.6rem;
+    margin-top: auto;
     align-self: flex-start;
 }
 
@@ -175,7 +196,11 @@ body.manual-open .manual-list {
     margin-bottom: 0.2rem;
 }
 
-.manual-panel > .hint {
+.manual-side > fieldset {
+    margin-bottom: 0.6rem;
+}
+
+.manual-side > .hint {
     margin-bottom: 0.8rem;
 }
 
@@ -238,6 +263,12 @@ input[type="search"] {
 .manual-id {
     font-family: monospace;
     font-size: 0.75rem;
+    opacity: 0.75;
+}
+
+.manual-automatic {
+    font-size: 0.75rem;
+    font-style: italic;
     opacity: 0.75;
 }
 

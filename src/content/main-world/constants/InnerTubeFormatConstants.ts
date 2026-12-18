@@ -38,4 +38,10 @@ export class InnerTubeFormatConstants {
     static readonly NOT_INTERESTED_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "HIDE", videoWithContextRenderer: "HIDE", shortsLockupViewModel: "HIDE", reelPlayerOverlayRenderer: "HIDE", musicResponsiveListItemRenderer: "NOT_INTERESTED", musicTwoRowItemRenderer: "NOT_INTERESTED" };
     static readonly DONT_RECOMMEND_CHANNEL_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "REMOVE", videoWithContextRenderer: "REMOVE", reelPlayerOverlayRenderer: "X_CIRCLE", musicResponsiveListItemRenderer: "REMOVE_CIRCLE", musicTwoRowItemRenderer: "REMOVE_CIRCLE" };
     static readonly MAX_WALK_DEPTH = 128;
+    static readonly ITEM_TITLE_PATHS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([["lockupViewModel", ["metadata", "lockupMetadataViewModel", "title", "content"]], ["shortsLockupViewModel", ["overlayMetadata", "primaryText", "content"]], ["videoRenderer", ["title", "runs", "0", "text"]], ["videoWithContextRenderer", ["headline", "runs", "0", "text"]], ["endScreenVideoRenderer", ["title", "simpleText"]], ["musicResponsiveListItemRenderer", ["flexColumns", "0", "musicResponsiveListItemFlexColumnRenderer", "text", "runs", "0", "text"]], ["musicTwoRowItemRenderer", ["title", "runs", "0", "text"]], ["playlistPanelVideoRenderer", ["title", "runs", "0", "text"]]]);
+    static readonly DESCRIPTION_ITEMS_PATH: readonly string[] = ["engagementPanelSectionListRenderer", "content", "structuredDescriptionContentRenderer", "items"];
+    static readonly DESCRIPTION_CHANNEL_PATH: readonly string[] = ["videoDescriptionHeaderRenderer", "channelNavigationEndpoint", "browseEndpoint", "browseId"];
+    static readonly AI_LABEL_RUNS_PATH: readonly string[] = ["howThisWasMadeSectionViewModel", "bodyText", "commandRuns"];
+    static readonly AI_LABEL_URL_PATH: readonly string[] = ["onTap", "innertubeCommand", "urlEndpoint", "url"];
+    static readonly AI_LABEL_HELP_URL_PATTERN = /\/answer\/15447836(?:[?#]|$)/u;
 }

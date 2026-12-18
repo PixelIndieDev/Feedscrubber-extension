@@ -14,8 +14,8 @@ export class ManualAdditionSaving {
         
     }
 
-    static async readManualAdditions(storage: StorageAccessor): Promise<Record<string, ManualChannelAddition>> {
-        return ((await storage.getValues([StorageKeyConstants.MANUAL_ADDITIONS]))[StorageKeyConstants.MANUAL_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {};
+    static async readAdditions(storage: StorageAccessor, additionsKey: string): Promise<Record<string, ManualChannelAddition>> {
+        return ((await storage.getValues([additionsKey]))[additionsKey] as Record<string, ManualChannelAddition> | undefined) ?? {};
     }
 
     static isValidTarget(candidate: unknown): candidate is MenuChannelTarget {
@@ -36,7 +36,7 @@ export class ManualAdditionSaving {
 
     async addChannel(target: MenuChannelTarget): Promise<boolean> {
         const listIndex = await ManualAdditionSaving.loadListIndex(this.storage);
-        const added = await this.changeAdditions((manualAdditions) => {
+        const added = await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.MANUAL_ADDITIONS, (manualAdditions) => {
             if (manualAdditions[target.channelId] !== undefined || Object.keys(manualAdditions).length >= ManualAdditionConstants.MAX_MANUAL_ADDITIONS) {
                 return false;
             }
@@ -44,47 +44,84 @@ export class ManualAdditionSaving {
             manualAdditions[target.channelId] = manualAddition;
             return true;
         });
-        if (added) await this.activeListBuilder.buildActiveList((await this.settingsSaving.loadSettings()).mode);
+        if (added) {
+            await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.AUTO_ADDITIONS, (autoAdditions) => target.channelId in autoAdditions && delete autoAdditions[target.channelId]);
+            await this.changeStoredRecord<number>(StorageKeyConstants.AUTO_DISMISSED, (dismissedChannels) => target.channelId in dismissedChannels && delete dismissedChannels[target.channelId]);
+            await this.activeListBuilder.buildActiveList((await this.settingsSaving.loadSettings()).mode);
+        }
+        return added;
+    }
+
+    async addAutomaticChannel(target: MenuChannelTarget): Promise<boolean> {
+        const storedValues = await this.storage.getValues([StorageKeyConstants.MANUAL_ADDITIONS, StorageKeyConstants.AUTO_DISMISSED]);
+        const settings = await this.settingsSaving.loadSettings();
+        if (!settings.aiDetectionEnabled || !settings.autoBlockDetected || (storedValues[StorageKeyConstants.MANUAL_ADDITIONS] as Record<string, unknown> | undefined)?.[target.channelId] !== undefined || (storedValues[StorageKeyConstants.AUTO_DISMISSED] as Record<string, unknown> | undefined)?.[target.channelId] !== undefined) {
+            return false;
+        }
+        const listIndex = await ManualAdditionSaving.loadListIndex(this.storage);
+        const added = await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.AUTO_ADDITIONS, (autoAdditions) => {
+            if (autoAdditions[target.channelId] !== undefined) {
+                return false;
+            }
+            const autoAddition: ManualChannelAddition = { name: target.name, addedAt: Date.now(), listed: listIndex.has(target.channelId), sharedAt: null };
+            autoAdditions[target.channelId] = autoAddition;
+            return true;
+        });
+        if (added) {
+            await this.activeListBuilder.buildActiveList(settings.mode);
+        }
         return added;
     }
 
     async removeChannel(channelId: string): Promise<void> {
-        if (await this.changeAdditions((manualAdditions) => channelId in manualAdditions && delete manualAdditions[channelId])) {
-            await this.activeListBuilder.buildActiveList((await this.settingsSaving.loadSettings()).mode);
+        const removedManual = await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.MANUAL_ADDITIONS, (manualAdditions) => channelId in manualAdditions && delete manualAdditions[channelId]);
+        const removedAutomatic = await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.AUTO_ADDITIONS, (autoAdditions) => channelId in autoAdditions && delete autoAdditions[channelId]);
+        if (!removedManual && !removedAutomatic) {
+            return;
         }
+
+        await this.changeStoredRecord<number>(StorageKeyConstants.AUTO_DISMISSED, (dismissedChannels) => {
+            dismissedChannels[channelId] = Date.now();
+            return true;
+        });
+        await this.activeListBuilder.buildActiveList((await this.settingsSaving.loadSettings()).mode);
     }
 
     async markListedAdditions(listIndex: ChannelIdHashIndex): Promise<void> {
-        await this.changeAdditions((manualAdditions) => {
-            let changed = false;
-            for (const [channelId, manualAddition] of Object.entries(manualAdditions)) {
-                const listed = listIndex.has(channelId);
-                if (listed === manualAddition.listed) continue;
-                manualAdditions[channelId] = { ...manualAddition, listed };
-                changed = true;
-            }
-            return changed;
-        });
+        for (const additionsKey of [StorageKeyConstants.MANUAL_ADDITIONS, StorageKeyConstants.AUTO_ADDITIONS]) {
+            await this.changeStoredRecord<ManualChannelAddition>(additionsKey, (additions) => {
+                let changed = false;
+                for (const [channelId, addition] of Object.entries(additions)) {
+                    const listed = listIndex.has(channelId);
+                    if (listed === addition.listed) continue;
+                    additions[channelId] = { ...addition, listed };
+                    changed = true;
+                }
+                return changed;
+            });
+        }
     }
 
     async markShared(channelIds: readonly string[], sharedAt: number): Promise<void> {
-        await this.changeAdditions((manualAdditions) => {
-            let changed = false;
-            for (const channelId of channelIds) {
-                const manualAddition = manualAdditions[channelId];
-                if (manualAddition === undefined) continue;
-                manualAdditions[channelId] = { ...manualAddition, sharedAt };
-                changed = true;
-            }
-            return changed;
-        });
+        for (const additionsKey of [StorageKeyConstants.MANUAL_ADDITIONS, StorageKeyConstants.AUTO_ADDITIONS]) {
+            await this.changeStoredRecord<ManualChannelAddition>(additionsKey, (additions) => {
+                let changed = false;
+                for (const channelId of channelIds) {
+                    const addition = additions[channelId];
+                    if (addition === undefined) continue;
+                    additions[channelId] = { ...addition, sharedAt };
+                    changed = true;
+                }
+                return changed;
+            });
+        }
     }
 
-    private changeAdditions(editAdditions: (manualAdditions: Record<string, ManualChannelAddition>) => boolean): Promise<boolean> {
+    private changeStoredRecord<StoredValue>(storageKey: string, editRecord: (storedRecord: Record<string, StoredValue>) => boolean): Promise<boolean> {
         const change = this.changeChain.catch(() => undefined).then(async () => {
-            const manualAdditions = await ManualAdditionSaving.readManualAdditions(this.storage);
-            if (!editAdditions(manualAdditions)) return false;
-            await this.storage.setValues({ [StorageKeyConstants.MANUAL_ADDITIONS]: manualAdditions });
+            const storedRecord = ((await this.storage.getValues([storageKey]))[storageKey] as Record<string, StoredValue> | undefined) ?? {};
+            if (!editRecord(storedRecord)) return false;
+            await this.storage.setValues({ [storageKey]: storedRecord });
             return true;
         });
         this.changeChain = change;

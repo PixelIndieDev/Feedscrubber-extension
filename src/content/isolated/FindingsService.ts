@@ -10,6 +10,7 @@ export class FindingsService {
     private blockedChannels = new ChannelIdHashIndex("", "");
     private subscribedChannels = new Set<string>();
     private subscribedNameHashes = new Set<string>();
+    private readonly detectedChannels = new Set<string>();
 
     constructor(private readonly storage: StorageAccessor) {
         
@@ -34,6 +35,28 @@ export class FindingsService {
         this.subscribedNameHashes = subscribedNameHashes;
     }
 
+    isChannelBlocked(channelId: string): boolean {
+        return this.blockedChannels.has(channelId) || this.detectedChannels.has(channelId);
+    }
+
+    addDetectedChannel(channelId: string): void {
+        this.detectedChannels.add(channelId);
+    }
+
+    forgetDetectedChannels(channelIds: Iterable<string>): boolean {
+        let forgotten = false;
+        for (const channelId of channelIds) {
+            if (this.detectedChannels.delete(channelId)) forgotten = true;
+        }
+        return forgotten;
+    }
+
+    clearDetectedChannels(): boolean {
+        const hadDetections = this.detectedChannels.size > 0;
+        this.detectedChannels.clear();
+        return hadDetections;
+    }
+
     isItemBlocked(itemIds: ItemIds): boolean {
         return this.findBlockedChannel(itemIds) !== null;
     }
@@ -41,7 +64,7 @@ export class FindingsService {
     findBlockedChannel(itemIds: ItemIds): string | null {
         let listedChannel: string | null = null;
         for (const channelId of itemIds.channelIds) {
-            if (!this.blockedChannels.has(channelId)) continue;
+            if (!this.isChannelBlocked(channelId)) continue;
             listedChannel = channelId;
             break;
         }

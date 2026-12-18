@@ -31,7 +31,7 @@ export class ActiveListBuilder {
     }
 
     private async writeActiveList(mode: StrictnessMode): Promise<void> {
-        const storedList = await this.storage.getValues([StorageKeyConstants.LIST_CHANNEL_IDS, StorageKeyConstants.LIST_CONFIDENCES, StorageKeyConstants.MANUAL_ADDITIONS]);
+        const storedList = await this.storage.getValues([StorageKeyConstants.LIST_CHANNEL_IDS, StorageKeyConstants.LIST_CONFIDENCES, StorageKeyConstants.MANUAL_ADDITIONS, StorageKeyConstants.AUTO_ADDITIONS]);
         const storedIds = storedList[StorageKeyConstants.LIST_CHANNEL_IDS];
         const storedConfidences = storedList[StorageKeyConstants.LIST_CONFIDENCES];
         const channelIds = typeof storedIds === "string" ? storedIds : "";
@@ -42,6 +42,7 @@ export class ActiveListBuilder {
         for (const manualId of Object.keys((storedList[StorageKeyConstants.MANUAL_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {})) {
             extraConfidences.set(manualId, ListFormatConstants.MAX_CONFIDENCE);
         }
+        for (const autoId of Object.keys((storedList[StorageKeyConstants.AUTO_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {})) extraConfidences.set(autoId, ListFormatConstants.MAX_CONFIDENCE);
         const extraIds = [...extraConfidences.keys()].sort();
         let extraIndex = 0;
         let activeChannels = "";

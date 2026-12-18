@@ -29,12 +29,13 @@ export class ManualAdditionSharer {
         }
         const listIndex = await ManualAdditionSaving.loadListIndex(this.storage);
         const waitingIds: string[] = [];
-        for (const [channelId, manualAddition] of Object.entries(await ManualAdditionSaving.readManualAdditions(this.storage))) {
-            if (manualAddition.sharedAt !== null || listIndex.has(channelId)) {
-                continue;
+        for (const additionsKey of [StorageKeyConstants.MANUAL_ADDITIONS, StorageKeyConstants.AUTO_ADDITIONS]) {
+            for (const [channelId, addition] of Object.entries(await ManualAdditionSaving.readAdditions(this.storage, additionsKey))) {
+                if (addition.sharedAt !== null || listIndex.has(channelId) || waitingIds.length >= ManualAdditionConstants.MAX_SHARED_PER_REQUEST) {
+                    continue;
+                }
+                waitingIds.push(channelId);
             }
-            waitingIds.push(channelId);
-            if (waitingIds.length >= ManualAdditionConstants.MAX_SHARED_PER_REQUEST) break;
         }
 
         if (waitingIds.length === 0) {

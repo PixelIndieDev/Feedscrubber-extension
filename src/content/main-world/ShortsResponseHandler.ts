@@ -22,7 +22,7 @@ export class ShortsResponseHandler {
         }
 
         this.rememberSeenShorts(checkedItems);
-        const reelExtraction: ExtractionResult = { items: checkedItems, usernameChannels: walkResult.extraction.usernameChannels };
+        const reelExtraction: ExtractionResult = { items: checkedItems, usernameChannels: walkResult.extraction.usernameChannels, aiLabelChannelIds: walkResult.extraction.aiLabelChannelIds };
         const blockedVideoIds = await this.checkShorts(reelExtraction);
         if (__FEEDSCR_DEV__ && blockedVideoIds.length > 0) {
             console.debug(`[feedscr] ${endpoint}: ${blockedVideoIds.length} blocked Shorts, skipped when they play`);

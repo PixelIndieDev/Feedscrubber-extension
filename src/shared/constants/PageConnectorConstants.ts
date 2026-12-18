@@ -5,6 +5,8 @@ export class PageConnectorConstants {
     static readonly MAX_ITEM_TYPE_LENGTH = 64;
     static readonly MAX_USERNAME_LENGTH = 64;
     static readonly MAX_CHANNEL_NAME_LENGTH = 128;
+    static readonly MAX_TITLE_LENGTH = 256;
+    static readonly MAX_AI_LABEL_CHANNELS = 8;
     static readonly MAX_FEEDBACK_TOKEN_LENGTH = 8192;
     static readonly VIDEO_ID_PATTERN = /^[0-9A-Za-z_-]{11}$/;
     static readonly MAX_SUBSCRIPTIONS = 8192;

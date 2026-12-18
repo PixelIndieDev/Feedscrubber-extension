@@ -1,4 +1,5 @@
 import { AccountSubsTracker } from "./AccountSubsTracker";
+import { AiChannelDetector } from "./AiChannelDetector";
 import { DomBlocker } from "./DomBlocker";
 import { DomItemIdResolver } from "./DomItemIdResolver";
 import { FeedbackCollector } from "./FeedbackCollector";
@@ -41,6 +42,10 @@ const feedbackCollector = new FeedbackCollector(findingsService, itemRegistry, l
     AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(enqueueRequest), "sendToServiceWorker");
 });
 const feedbackBridge = new IsolatedFeedbackBridge();
+const aiChannelDetector = new AiChannelDetector(findingsService, itemRegistry, inPrivateWindow, (target) => {
+    const autoAdditionRequest: ExtensionRequest = { type: "autoAddition.add", target };
+    AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(autoAdditionRequest), "sendToServiceWorker");
+});
 let withheldFindingsLogged = false;
 
 async function reloadBlockedChannels(): Promise<void> {
@@ -54,6 +59,22 @@ async function reloadFeedbackSetting(): Promise<void> {
     const feedbackEnabled = !inPrivateWindow && (await new SettingsSaving(storage).loadSettings()).feedbackEnabled;
     itemRegistry.keepFeedbackTokens(feedbackEnabled);
     feedbackCollector.setEnabled(feedbackEnabled);
+}
+
+function recheckAfterDetectionChange(): void {
+    domBlocker.scheduleFullPass();
+    pageConnector.sendFindingsChanged();
+    feedbackCollector.recheckSeenItems();
+}
+
+async function reloadAiDetectionSettings(): Promise<void> {
+    const settings = await new SettingsSaving(storage).loadSettings();
+    if (aiChannelDetector.applySettings(settings.aiDetectionEnabled, settings.autoBlockDetected)) recheckAfterDetectionChange();
+}
+
+async function reloadDismissedChannels(): Promise<void> {
+    const dismissedChannels = (await storage.getValues([StorageKeyConstants.AUTO_DISMISSED]))[StorageKeyConstants.AUTO_DISMISSED] as Record<string, number> | undefined;
+    if (aiChannelDetector.setDismissedChannels(new Set(Object.keys(dismissedChannels ?? {})))) recheckAfterDetectionChange();
 }
 
 async function executeFeedback(action: FeedbackAction): Promise<FeedbackResult> {
@@ -103,7 +124,14 @@ runtime.addMessageListener((message) => {
 
 const pageConnector = new IsolatedPageConnector((message) => {
     itemRegistry.addExtraction(message);
+    const detectedNew = aiChannelDetector.detectInMessage(message);
+    aiChannelDetector.sendWaitingAutoBlocks(accountSubsTracker.removalAllowed);
     domBlocker.scheduleFullPass();
+
+    if (detectedNew) {
+        pageConnector.sendFindingsChanged();
+        feedbackCollector.recheckSeenItems();
+    }
     feedbackCollector.acceptExtraction(message);
     const blockedItemIndexes: number[] = [];
     if (__FEEDSCR_DEV__ && message.findingsRequestId !== null && !accountSubsTracker.removalAllowed && !withheldFindingsLogged) {
@@ -127,6 +155,7 @@ const pageConnector = new IsolatedPageConnector((message) => {
 });
 pageConnector.listen();
 const accountSubsTracker = new AccountSubsTracker(subscriptionSaving, findingsService, feedbackCollector, runtime, () => {
+    aiChannelDetector.sendWaitingAutoBlocks(accountSubsTracker.removalAllowed);
     domBlocker.scheduleFullPass();
     pageConnector.sendFindingsChanged();
 }, (scope) => subscriptionBridge.requestSubscriptions(scope), inPrivateWindow);
@@ -136,8 +165,14 @@ if (inPrivateWindow) subsStorage.addChangeListener((changedKeys) => accountSubsT
 storage.addChangeListener((changedKeys) => {
     if (changedKeys.includes(StorageKeyConstants.ACTIVE_CHANNELS)) AsyncFailureHelper.runSafely(reloadBlockedChannels(), "reloadBlockedChannels");
     if (changedKeys.includes(StorageKeyConstants.SETTINGS)) AsyncFailureHelper.runSafely(reloadFeedbackSetting(), "reloadFeedbackSetting");
+
+    if (changedKeys.includes(StorageKeyConstants.SETTINGS)) AsyncFailureHelper.runSafely(reloadAiDetectionSettings(), "reloadAiDetectionSettings");
+
+    if (changedKeys.includes(StorageKeyConstants.AUTO_DISMISSED)) AsyncFailureHelper.runSafely(reloadDismissedChannels(), "reloadDismissedChannels");
     accountSubsTracker.handleStorageChange(changedKeys);
 });
 AsyncFailureHelper.runSafely(reloadBlockedChannels(), "reloadBlockedChannels");
 AsyncFailureHelper.runSafely(reloadFeedbackSetting(), "reloadFeedbackSetting");
+AsyncFailureHelper.runSafely(reloadAiDetectionSettings(), "reloadAiDetectionSettings");
+AsyncFailureHelper.runSafely(reloadDismissedChannels(), "reloadDismissedChannels");
 setInterval(() => feedbackCollector.removeExpiredItems(), FeedbackConstants.SEEN_ITEM_CLEANUP_MINUTES * 60 * 1000);

@@ -18,6 +18,7 @@ export class ManualAdditionsPanel {
     private readonly additionList = document.getElementById("manual-list") as HTMLUListElement;
     private readonly pageTexts = PageTextHelper.pickTexts(navigator.languages);
     private manualAdditions: Readonly<Record<string, ManualChannelAddition>> = {};
+    private autoAdditions: Readonly<Record<string, ManualChannelAddition>> = {};
 
     constructor(private readonly storage: StorageAccessor, private readonly runtime: RuntimeAccessor, private readonly permissions: PermissionsAccessor) {
         
@@ -30,15 +31,30 @@ export class ManualAdditionsPanel {
         this.searchInput.addEventListener("input", () => this.renderList());
         this.hideListedCheckbox.addEventListener("change", () => this.renderList());
         this.storage.addChangeListener((changedKeys) => {
-            if (changedKeys.includes(StorageKeyConstants.MANUAL_ADDITIONS)) AsyncFailureHelper.runSafely(this.reloadAdditions(), "reloadAdditions");
+            if (changedKeys.includes(StorageKeyConstants.MANUAL_ADDITIONS) || changedKeys.includes(StorageKeyConstants.AUTO_ADDITIONS)) {
+                AsyncFailureHelper.runSafely(this.reloadAdditions(), "reloadAdditions");
+            }
         });
         AsyncFailureHelper.runSafely(this.reloadAdditions(), "reloadAdditions");
-        AsyncFailureHelper.runSafely(new ManualSharingSwitch(this.storage, this.runtime, this.permissions, document.getElementById("share-enabled") as HTMLInputElement, document.getElementById("share-options") as HTMLElement).start(), "startSharingSwitch");
+        AsyncFailureHelper.runSafely(new ManualSharingSwitch(this.storage, this.runtime, this.permissions, document.getElementById("share-enabled") as HTMLInputElement, document.getElementById("share-options") as HTMLElement).start().then(() => this.fitPanelHeight()), "startSharingSwitch");
+    }
+
+    private fitPanelHeight(): void {
+        const mainHeight = document.body.getBoundingClientRect().height;
+        document.body.style.height = `${mainHeight}px`;
+        document.body.classList.add("manual-open");
+        this.panel.hidden = false;
+        const panelSide = this.panel.querySelector(".manual-side") as HTMLElement;
+        const missingHeight = panelSide.scrollHeight - panelSide.clientHeight;
+        this.panel.hidden = true;
+        document.body.classList.remove("manual-open");
+        document.body.style.height = "";
+
+        if (missingHeight > 0) document.body.style.minHeight = `${mainHeight + missingHeight}px`;
     }
 
     private showPanel(show: boolean): void {
-        const bodyStyle = getComputedStyle(document.body);
-        document.body.style.height = show ? `${Math.min(Number.parseFloat(bodyStyle.height), window.innerHeight - Number.parseFloat(bodyStyle.paddingTop) - Number.parseFloat(bodyStyle.paddingBottom))}px` : "";
+        document.body.style.height = show ? `${document.body.getBoundingClientRect().height}px` : "";
         this.panel.hidden = !show;
         document.body.classList.toggle("manual-open", show);
         this.toggleButton.setAttribute("aria-expanded", String(show));
@@ -50,15 +66,16 @@ export class ManualAdditionsPanel {
     }
 
     private async reloadAdditions(): Promise<void> {
-        this.manualAdditions = await ManualAdditionSaving.readManualAdditions(this.storage);
-        this.toggleButton.textContent = this.pageTexts.MANUAL_TOGGLE(Object.keys(this.manualAdditions).length);
+        this.manualAdditions = await ManualAdditionSaving.readAdditions(this.storage, StorageKeyConstants.MANUAL_ADDITIONS);
+        this.autoAdditions = await ManualAdditionSaving.readAdditions(this.storage, StorageKeyConstants.AUTO_ADDITIONS);
+        this.toggleButton.textContent = this.pageTexts.MANUAL_TOGGLE(Object.keys(this.manualAdditions).length + Object.keys(this.autoAdditions).length);
         this.renderList();
     }
 
     private renderList(): void {
         const searchText = this.searchInput.value.trim().toLowerCase();
         const shownIds: string[] = [];
-        for (const [channelId, manualAddition] of Object.entries(this.manualAdditions)) {
+        for (const [channelId, manualAddition] of [...Object.entries(this.manualAdditions), ...Object.entries(this.autoAdditions)]) {
             if (this.hideListedCheckbox.checked && manualAddition.listed) {
                 continue;
             }
@@ -67,10 +84,11 @@ export class ManualAdditionsPanel {
             }
         }
         
-        shownIds.sort((leftId, rightId) => (this.manualAdditions[rightId]?.addedAt ?? 0) - (this.manualAdditions[leftId]?.addedAt ?? 0));
+        shownIds.sort((leftId, rightId) => (this.manualAdditions[rightId]?.addedAt ?? this.autoAdditions[rightId]?.addedAt ?? 0) - (this.manualAdditions[leftId]?.addedAt ?? this.autoAdditions[leftId]?.addedAt ?? 0));
         const listItems: HTMLLIElement[] = [];
         for (const channelId of shownIds) {
-            const manualAddition = this.manualAdditions[channelId];
+            const autoAddition = this.manualAdditions[channelId] === undefined ? this.autoAdditions[channelId] : undefined;
+            const manualAddition = this.manualAdditions[channelId] ?? autoAddition;
             if (manualAddition === undefined) continue;
             const channelName = manualAddition.name === "" ? this.pageTexts.MANUAL_UNNAMED : manualAddition.name;
             const nameText = document.createElement("span");
@@ -82,6 +100,13 @@ export class ManualAdditionsPanel {
             const channelText = document.createElement("span");
             channelText.className = "manual-channel";
             channelText.append(nameText, idText);
+
+            if (autoAddition !== undefined) {
+                const automaticText = document.createElement("span");
+                automaticText.className = "manual-automatic";
+                automaticText.textContent = this.pageTexts.MANUAL_AUTOMATIC;
+                channelText.append(automaticText);
+            }
             const removeButton = document.createElement("button");
             removeButton.type = "button";
             removeButton.textContent = this.pageTexts.MANUAL_REMOVE;
@@ -102,6 +127,6 @@ export class ManualAdditionsPanel {
         }
         this.additionList.replaceChildren(...listItems);
         this.emptyText.hidden = listItems.length > 0;
-        this.emptyText.textContent = Object.keys(this.manualAdditions).length === 0 ? this.pageTexts.MANUAL_EMPTY : this.pageTexts.MANUAL_NO_MATCH;
+        this.emptyText.textContent = Object.keys(this.manualAdditions).length + Object.keys(this.autoAdditions).length === 0 ? this.pageTexts.MANUAL_EMPTY : this.pageTexts.MANUAL_NO_MATCH;
     }
 }

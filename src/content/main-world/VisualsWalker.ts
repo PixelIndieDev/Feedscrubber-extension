@@ -13,7 +13,7 @@ import type { UsernameChannelPair } from "../../shared/structs/UsernameChannelPa
 
 export class VisualsWalker {
     extractItems(responseData: unknown): VisualsWalkResult {
-        const walkState: WalkState = { items: [], itemContainers: [], usernameChannels: new Map(), arrayStack: [], elementStack: [] };
+        const walkState: WalkState = { items: [], itemContainers: [], usernameChannels: new Map(), aiLabelChannelIds: [], arrayStack: [], elementStack: [] };
         this.walkForItems(responseData, 0, walkState);
         const canonicalUrl = JsonPathHelper.readPath(responseData, InnerTubeFormatConstants.PAGE_CANONICAL_URL_PATH);
         if (typeof canonicalUrl === "string" && canonicalUrl.startsWith(InnerTubeFormatConstants.MUSIC_ORIGIN)) {
@@ -24,7 +24,7 @@ export class VisualsWalker {
             const usernameChannelPair: UsernameChannelPair = { username, channelId };
             usernameChannelPairs.push(usernameChannelPair);
         }
-        const extraction: ExtractionResult = { items: walkState.items, usernameChannels: usernameChannelPairs };
+        const extraction: ExtractionResult = { items: walkState.items, usernameChannels: usernameChannelPairs, aiLabelChannelIds: walkState.aiLabelChannelIds };
         const walkResult: VisualsWalkResult = { extraction, itemContainers: walkState.itemContainers };
         return walkResult;
     }
@@ -49,6 +49,8 @@ export class VisualsWalker {
         for (const key in fields) {
             const child = fields[key];
             if (key === "browseEndpoint") this.rememberUsername(child, walkState.usernameChannels);
+
+            if (key === "engagementPanels") VisualsWalker.readAiLabelChannels(child, walkState.aiLabelChannelIds);
 
             if (InnerTubeFormatConstants.SKIPPED_KEYS.has(key)) continue;
             if (!InnerTubeFormatConstants.ITEM_VIDEO_ID_PATHS.has(key)) {
@@ -82,7 +84,8 @@ export class VisualsWalker {
         if (videoId === null && scanState.channelIds.length === 0) {
             return null;
         }
-        const item: ExtractedItem = { itemType, videoId, channelIds: scanState.channelIds.slice(0, PageConnectorConstants.MAX_CHANNELS_PER_ITEM), channelNames: scanState.channelNames.slice(0, PageConnectorConstants.MAX_CHANNELS_PER_ITEM), notInterestedFeedbackToken: scanState.notInterestedFeedbackToken, dontRecommendChannelFeedbackToken: scanState.dontRecommendChannelFeedbackToken };
+        const titleText = JsonPathHelper.readPath(itemNode, InnerTubeFormatConstants.ITEM_TITLE_PATHS.get(itemType) ?? []);
+        const item: ExtractedItem = { itemType, title: typeof titleText === "string" ? titleText.slice(0, PageConnectorConstants.MAX_TITLE_LENGTH) : "", videoId, channelIds: scanState.channelIds.slice(0, PageConnectorConstants.MAX_CHANNELS_PER_ITEM), channelNames: scanState.channelNames.slice(0, PageConnectorConstants.MAX_CHANNELS_PER_ITEM), notInterestedFeedbackToken: scanState.notInterestedFeedbackToken, dontRecommendChannelFeedbackToken: scanState.dontRecommendChannelFeedbackToken };
         return item;
     }
 
@@ -167,6 +170,34 @@ export class VisualsWalker {
         }
         const contentId = JsonPathHelper.readPath(feedbackEndpoint, ["contentId"]);
         if (typeof contentId === "string") scanState.feedbackContentId = contentId;
+    }
+
+    private static readAiLabelChannels(engagementPanels: unknown, aiLabelChannelIds: string[]): void {
+        if (!Array.isArray(engagementPanels)) return;
+        for (const engagementPanel of engagementPanels as unknown[]) {
+            const descriptionItems = JsonPathHelper.readPath(engagementPanel, InnerTubeFormatConstants.DESCRIPTION_ITEMS_PATH);
+            if (!Array.isArray(descriptionItems)) continue;
+            
+            let describedChannel: unknown;
+            let hasAiLabel = false;
+            for (const descriptionItem of descriptionItems as unknown[]) {
+                describedChannel ??= JsonPathHelper.readPath(descriptionItem, InnerTubeFormatConstants.DESCRIPTION_CHANNEL_PATH);
+                const labelRuns = JsonPathHelper.readPath(descriptionItem, InnerTubeFormatConstants.AI_LABEL_RUNS_PATH);
+                if (!Array.isArray(labelRuns)) {
+                    continue;
+                }
+                for (const labelRun of labelRuns as unknown[]) {
+                    const helpUrl = JsonPathHelper.readPath(labelRun, InnerTubeFormatConstants.AI_LABEL_URL_PATH);
+                    if (typeof helpUrl === "string" && InnerTubeFormatConstants.AI_LABEL_HELP_URL_PATTERN.test(helpUrl)) {
+                        hasAiLabel = true;
+                    }
+                }
+            }
+
+            if (hasAiLabel && typeof describedChannel === "string" && ListFormatConstants.CHANNEL_ID_PATTERN.test(describedChannel) && !aiLabelChannelIds.includes(describedChannel) && aiLabelChannelIds.length < PageConnectorConstants.MAX_AI_LABEL_CHANNELS) {
+                aiLabelChannelIds.push(describedChannel);
+            }
+        }
     }
 
     private rememberUsername(browseEndpoint: unknown, usernameChannels: Map<string, string>): void {

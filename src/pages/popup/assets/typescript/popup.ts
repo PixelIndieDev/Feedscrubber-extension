@@ -54,6 +54,24 @@ async function renderFeedbackOption(): Promise<void> {
     });
 }
 
+async function renderAiDetectionOptions(): Promise<void> {
+    const settings = await new SettingsSaving(storage).loadSettings();
+    const aiDetectionCheckbox = document.getElementById("ai-detection-enabled") as HTMLInputElement;
+    const autoBlockCheckbox = document.getElementById("auto-block-enabled") as HTMLInputElement;
+    aiDetectionCheckbox.checked = settings.aiDetectionEnabled;
+    autoBlockCheckbox.checked = settings.autoBlockDetected;
+    autoBlockCheckbox.disabled = !settings.aiDetectionEnabled;
+    aiDetectionCheckbox.addEventListener("change", () => {
+        autoBlockCheckbox.disabled = !aiDetectionCheckbox.checked;
+        const setAiDetectionRequest: ExtensionRequest = { type: "settings.setAiDetection", aiDetectionEnabled: aiDetectionCheckbox.checked };
+        AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(setAiDetectionRequest), "sendToServiceWorker");
+    });
+    autoBlockCheckbox.addEventListener("change", () => {
+        const setAutoBlockRequest: ExtensionRequest = { type: "settings.setAutoBlock", autoBlockDetected: autoBlockCheckbox.checked };
+        AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(setAutoBlockRequest), "sendToServiceWorker");
+    });
+}
+
 function renderFlavorText(feedbackEnabled: boolean): void {
     (document.getElementById("flavor-text") as HTMLElement).textContent = feedbackEnabled ? pageTexts.FLAVOR_FEEDBACK_ON : pageTexts.FLAVOR_FEEDBACK_OFF;
 }
@@ -120,6 +138,7 @@ storage.addChangeListener((changedKeys) => {
 PageTextHelper.fillPageTexts(pageTexts);
 AsyncFailureHelper.runSafely(renderModeOptions(), "renderModeOptions");
 AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
+AsyncFailureHelper.runSafely(renderAiDetectionOptions(), "renderAiDetectionOptions");
 AsyncFailureHelper.runSafely(renderListStatus(), "renderListStatus");
 AsyncFailureHelper.runSafely(renderFeedbackStatus(), "renderFeedbackStatus");
 new ManualAdditionsPanel(storage, runtime, new PermissionsAccessor()).start();

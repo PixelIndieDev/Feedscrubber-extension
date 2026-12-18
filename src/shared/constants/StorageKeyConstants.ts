@@ -14,4 +14,6 @@ export class StorageKeyConstants {
     static readonly MUSIC_SUBSCRIPTIONS_META_PREFIX = "subscriptionsMusic.meta.";
     static readonly MANUAL_ADDITIONS = "manual.additions";
     static readonly MANUAL_SHARE_ATTEMPTED_AT = "manual.shareAttemptedAt";
+    static readonly AUTO_ADDITIONS = "auto.additions";
+    static readonly AUTO_DISMISSED = "auto.dismissed";
 }

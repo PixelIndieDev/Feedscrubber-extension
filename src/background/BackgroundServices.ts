@@ -78,6 +78,18 @@ export class BackgroundServices {
                 return this.changeSharing(requestFields.shareManualAdditions);
             }
 
+            if (requestFields.type === "settings.setAiDetection" && typeof requestFields.aiDetectionEnabled === "boolean") {
+                return this.settingsSaving.updateSettings({ aiDetectionEnabled: requestFields.aiDetectionEnabled });
+            }
+
+            if (requestFields.type === "settings.setAutoBlock" && typeof requestFields.autoBlockDetected === "boolean") {
+                return this.settingsSaving.updateSettings({ autoBlockDetected: requestFields.autoBlockDetected });
+            }
+
+            if (requestFields.type === "autoAddition.add" && ManualAdditionSaving.isValidTarget(requestFields.target)) {
+                return this.manualAdditionSaving.addAutomaticChannel(requestFields.target);
+            }
+
             if (requestFields.type === "manualAddition.add" && ManualAdditionSaving.isValidTarget(requestFields.target)) {
                 return this.manualAdditionSaving.addChannel(requestFields.target);
             }
