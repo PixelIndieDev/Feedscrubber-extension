@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T11:08:25Z",
+  "generatedAt": "2026-12-18T11:39:25Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110752,6 +110752,15 @@
     {"id":"UCotOJfyZuctuIo4q9E96jEA","usrn":"@nickabenson","conf":100},
     {"id":"UCb7atrkFB0gLr9pU9gQ1jKQ","usrn":"@comunicaciocircuitsafor","conf":79},
     {"id":"UC0TQRrgUpmkYEkxv9-rYnXQ","usrn":"@PebHmongCycling","conf":85},
-    {"id":"UC347oc9FieIarTHZ_RNRoEQ","usrn":"@FitnessWaala","conf":100}
+    {"id":"UC347oc9FieIarTHZ_RNRoEQ","usrn":"@FitnessWaala","conf":100},
+    {"id":"UColoI8aolWHJpZGlQ0XCyGQ","usrn":"@sophiahill6013","conf":85},
+    {"id":"UCgDm2rvaR2tJZNRC-6vq4OQ","usrn":"@CourtCastApp","conf":85},
+    {"id":"UCdpfLhoGqTBhgIDDt_ISeGw","usrn":"@DOBELMAN","conf":73},
+    {"id":"UCvR-hfR_4-gnmW9tq_AVQwA","usrn":"@Michael_Tierney_Swim","conf":85},
+    {"id":"UCuv60CvQBamjT0VedQT0xLg","usrn":"@AliceisaRunner","conf":85},
+    {"id":"UC6J8pAbR-Z0Yo02YdAdTusw","usrn":"@infinitymirage1","conf":85},
+    {"id":"UC55-9MGcJNCsjqJkd92QaOQ","usrn":"@COROSGlobal","conf":73},
+    {"id":"UCawP_OI61Sl3b_lmXZwElRA","usrn":"@特教女排","conf":85},
+    {"id":"UCNtZn5wY3cb3AJEIxjDnK-w","usrn":"@FitViver","conf":85}
   ]
 }
