@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T14:39:23Z",
+  "generatedAt": "2026-12-18T15:10:22Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110851,6 +110851,29 @@
     {"id":"UCzq4jFerdFHXVhvc4msJ1SA","usrn":"@CreatingOurLifeAbroad","conf":85},
     {"id":"UCq1SFpmJks5A61iV-qXDKlQ","usrn":"@mrjings1015","conf":73},
     {"id":"UCgiB0vVfIsQqxgbhqTLvrAQ","usrn":"@RajabAli-l1m8w","conf":85},
-    {"id":"UCOS-hET_ZUF3qsDK1t6DenA","usrn":"@RubyDooGamer","conf":85}
+    {"id":"UCOS-hET_ZUF3qsDK1t6DenA","usrn":"@RubyDooGamer","conf":85},
+    {"id":"UCaV29jT0qPF-0w1V9hUFSpw","usrn":"@GameChangersyt","conf":62},
+    {"id":"UCjFw-0Vdfy2KW78NClGECXw","usrn":"@SportsYaari","conf":62},
+    {"id":"UCxHzTXeLXxDQUzdOOhKDjTg","usrn":"@rainsouthafrica","conf":73},
+    {"id":"UCi0AZq8B4Mppp6KWFARZAeg","usrn":"@espnnorthwestflorida9537","conf":73},
+    {"id":"UC11J2dzllIw-griIuVU0eoQ","usrn":"@PastorScottShow","conf":73},
+    {"id":"UCBbaWZ5dOl-eKnsTyF1gmlg","usrn":"@iKnowJustice","conf":73},
+    {"id":"UCjBAg-qMsuVtTUOodRu-7Pw","usrn":"@DareechaPK","conf":73},
+    {"id":"UCdpxHfLamfGPjXkJYwwpeWQ","usrn":"@HeritageChroniclesChannel","conf":100},
+    {"id":"UCngboTfAwc3IA9dl2fwIbPg","usrn":"@scotchbonnetjazz","conf":73},
+    {"id":"UCv_pnlYcjv3OeafXey1oalQ","usrn":"@TheMCGArena","conf":85},
+    {"id":"UC0kf2SvC9tVRVXHXVLzvPEQ","usrn":"@HUMComedy","conf":74},
+    {"id":"UCJJ3-Vg_FjYJ3VMLXOxYDvA","usrn":"@WorldOfTurkishSeriesEnglish","conf":85},
+    {"id":"UCmHCyBKDCQk5GwJB3NvTbdw","usrn":"@drmsportstvnetwork","conf":62},
+    {"id":"UCHNSZmhYrS2pcC4bM1iko2g","usrn":"@BannersOfIslam","conf":75},
+    {"id":"UCDtX2nB4LzwaPQGXCL-DZsg","usrn":"@SonyPicturesEntertainmentIndia","conf":74},
+    {"id":"UChdEDIG2WGfla4scYRYwPCQ","usrn":"@heytvdigital","conf":85},
+    {"id":"UCI-_eFOJJDK0PXAKMTzF6kw","usrn":"@PrideFX","conf":85},
+    {"id":"UC3I7PYc0NKreZzm2RXKYZ6w","usrn":"@drmdrama","conf":73},
+    {"id":"UCVswAdjz8Ho0y24eVarY5wg","usrn":"@ARYZindagiofficial","conf":74},
+    {"id":"UCfdeqmJgDgT8-RhKYnIOmtw","usrn":"@MRplatinum23388","conf":73},
+    {"id":"UCXSfrnTHDjpqla1bnsgME9g","usrn":"@Anita_official_257","conf":79},
+    {"id":"UCOTJ2a2xGp2ldZjvjn5xsDw","usrn":"@Papapanzer2","conf":85},
+    {"id":"UCs1NJERAPeKyekD3JHlYp1w","usrn":"@TranquillitywithNikki","conf":85}
   ]
 }
