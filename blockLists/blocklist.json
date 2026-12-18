@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T14:08:22Z",
+  "generatedAt": "2026-12-18T14:39:23Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110842,6 +110842,15 @@
     {"id":"UCcdJmZderbBFgAlXROn0l0w","usrn":"@FoodOrigins-t5c","conf":75},
     {"id":"UCnq2zsF8SaC1UH_aIgbabSw","usrn":"@dailybias-fx","conf":100},
     {"id":"UCPIL25et-VTO9vjUOdn9Mxw","usrn":"@Kingkaly1","conf":73},
-    {"id":"UCrVaEWCHeWzeitXE3A0yCoA","usrn":"@Neeru77-y4p","conf":75}
+    {"id":"UCrVaEWCHeWzeitXE3A0yCoA","usrn":"@Neeru77-y4p","conf":75},
+    {"id":"UCyNQ5kK1nPceGvlDzCR_MzA","usrn":"@AllowYourJoy","conf":73},
+    {"id":"UCss5i4x7JMvMmcxAotmQ6hA","usrn":"@FilipinaTraps","conf":91},
+    {"id":"UCHPozsSHj-mkqiNs_en8Saw","usrn":"@detroithotradio","conf":85},
+    {"id":"UCyq4pD9BPv-MJSb6MlCX2KQ","usrn":"@thelucidphilippines","conf":100},
+    {"id":"UC7f5tb6Vt_gkUxxn_As8J0g","usrn":"@RetirementWithHugh","conf":100},
+    {"id":"UCzq4jFerdFHXVhvc4msJ1SA","usrn":"@CreatingOurLifeAbroad","conf":85},
+    {"id":"UCq1SFpmJks5A61iV-qXDKlQ","usrn":"@mrjings1015","conf":73},
+    {"id":"UCgiB0vVfIsQqxgbhqTLvrAQ","usrn":"@RajabAli-l1m8w","conf":85},
+    {"id":"UCOS-hET_ZUF3qsDK1t6DenA","usrn":"@RubyDooGamer","conf":85}
   ]
 }
