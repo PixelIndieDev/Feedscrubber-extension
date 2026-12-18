@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.0
+- Added automatic AI detection (on by default)
+    - Hides very obvious AI videos, shorts and songs that are not on the blocklist yet, using only what YouTube shows: YouTube's own "Made with AI" label, or clear signs in the title and channel name, like "AI generated" or "#aiart" (videos about AI, like AI news and tutorials, are left alone in most cases)
+    - Runs in your browser on your machine, without extra requests
+    - The channels it finds are blocked with Feedscrubber (on by default) and listed with "Found automatically"
+    - A channel you remove is never found automatically again
+    - Both can be turned off in the extension's popup menu
+    - In private windows, found channels are only hidden, nothing is stored
+- "Manual additions" is now called "Blocked channels", it lists manual additions and automatically found channels
+- "Share my blocked channels with Feedscrubber" also shares the automatically found channels
+
 ## 1.3.0
 - Added language support
     - The extension's menu uses your browser's language
