@@ -4,7 +4,7 @@
     "description": "Extension name, the same in every language"
   },
   "extDescription": {
-    "message": "Hides AI-generated videos and channels on YouTube and YouTube Music using a blocklist, with optional automatic feedback requests.",
+    "message": "Hides AI-generated videos and channels on YouTube and YouTube Music with a blocklist and on-device detection, and optional feedback.",
     "description": "Short extension description for the browser and the store, at most 132 characters"
   }
 }

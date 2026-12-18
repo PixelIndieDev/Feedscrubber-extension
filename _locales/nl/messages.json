@@ -4,7 +4,7 @@
     "description": "Extension name, the same in every language"
   },
   "extDescription": {
-    "message": "Verbergt AI-gegenereerde video's en kanalen op YouTube en YouTube Music met een blokkeerlijst, met optionele automatische feedback.",
+    "message": "Verbergt AI-video's en -kanalen op YouTube en YouTube Music met een blokkeerlijst en lokale herkenning, en optionele feedback.",
     "description": "Short extension description for the browser and the store, at most 132 characters"
   }
 }

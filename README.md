@@ -7,7 +7,7 @@
 <table>
   <tr>
     <td>
-      <strong>Feedscrubber</strong> is a browser extension that hides AI-generated videos and music from known AI channels using a curated blocklist, automatically sending <em>"Not interested"</em> and <em>"Don't recommend channel"</em> signals to YouTube.
+      <strong>Feedscrubber</strong> is a browser extension that hides AI-generated videos and music from known AI channels using a curated blocklist, plus very obvious AI content it detects on its own in your browser, automatically sending <em>"Not interested"</em> and <em>"Don't recommend channel"</em> signals to YouTube.
     </td>
     <td width="140" align="center">
       <img src="/icons/icon-128.png" alt="Feedscrubber icon" width="128" />
@@ -16,7 +16,7 @@
 </table>
 
 ## How Blocking Works
-Feedscrubber can only hide or skip content from AI channels included in its blocklist. Channels that are not on the blocklist will not be hidden or skipped automatically, unless you block them yourself with "Block this channel with Feedscrubber" in the three-dot menu of a video, Short or song. If you come across an AI channel that is not yet blocked, you can submit the AI channel by blocking it yourself with the 'Share my manual additions with Feedscrubber' setting enabled.
+Feedscrubber hides or skips content from AI channels on its blocklist. On top of that, an automatic AI detection (on by default) hides very obvious AI videos, Shorts and songs that are not on the blocklist yet, using only what YouTube shows: YouTube's own "Made with AI" label, or clear signs in the title and channel name (for example "AI generated" or "#aiart" in the title, or "AI" in the channel name together with "#ai" or the name of an AI tool). Videos about AI as a subject, like AI news, tutorials and reviews, are left alone. AI videos whose title and channel name do not make it immediately obvious that they are AI get through the automatic detection, those are only hidden once their channel is on the blocklist. It runs in your browser and only acts on clear evidence, so it does not catch every AI video. Other channels are not hidden unless you block them yourself with "Block this channel with Feedscrubber" in the three-dot menu of a video, Short or song. If you come across an AI channel that is not yet blocked, you can submit it by blocking it with the 'Share my blocked channels with Feedscrubber' setting enabled.
 
 > [!NOTE]
 > Now available with translation support!
@@ -27,6 +27,7 @@ Feedscrubber can only hide or skip content from AI channels included in its bloc
 * **Hide AI Videos and Shorts on YouTube:** Visually filters out videos and Shorts from blocklisted AI-generated channels.
 * **Skip and Dequeue AI Music on YouTube Music:** Automatically skips tracks from blocklisted AI artists if they start playing and removes AI songs from your active play queue.
 * **Persistent Channel ID Blocklist:** Tracks channels by their permanent YouTube Channel ID rather than handle or display name, so channel renames never bypass the filter.
+* **Automatic AI Detection:** Hides very obvious AI content that is not on the blocklist yet, right in your browser, and blocks its channel with Feedscrubber.
 * **Automatic Algorithm "Training" (optional):** Sends YouTube's built-in **"Not interested"** and **"Don't recommend channel"** feedback requests on all items it hides. Over time, this should train your YouTube algorithm to stop recommending AI content altogether.
 
 > [!IMPORTANT]
@@ -51,13 +52,18 @@ This extension has the following settings:
     - The strictness mode controls how certain AI detections should be before they are removed from your feed.
 - Feedback sending checkbox.
     - This checkbox enables the optional automatic feedback sending.
-- Manual additions (the "Manual additions" button).
+- Automatic AI detection checkbox (on by default).
+    - Hides very obvious AI videos, Shorts and songs that are not on the blocklist yet. It runs in your browser and only uses what YouTube shows.
+- Block the channels it finds checkbox (on by default).
+    - Adds the channels the automatic AI detection finds to your blocked channels, so they stay blocked in every tab. In private windows they are only hidden, nothing is stored.
+- Blocked channels (the "Blocked channels" button).
     - Lists the channels you blocked yourself with the "Block this channel with Feedscrubber" option in the three-dot menu of a video, Short or song (on YouTube Music also by right-clicking a song).
     - Search the list by channel name or ID, and remove a channel with its 'remove' button.
     - Channels that are on the blocklist by now are crossed out. The "Only show channels that are not on the blocklist" checkbox hides them.
     - The "Block this channel with Feedscrubber" option is not shown in private windows, and nothing from private windows is stored.
-- Share my manual additions checkbox (off by default).
-    - When enabled, the channel IDs of your manual additions that are not on the blocklist yet are sent to Feedscrubber's server about once a day, to be checked by the automated detection. Only the channel IDs are sent. See the [privacy policy](PRIVACY.md) (translations in [privacy/](privacy/)).
+    - Channels found by the automatic AI detection are listed there too, marked "Found automatically". A channel you remove is never found automatically again.
+- Share my blocked channels checkbox (off by default).
+    - When enabled, the channel IDs of your blocked channels (added by you or found automatically) that are not on the blocklist yet are sent to Feedscrubber's server about once a day, to be checked by the automated detection. Only the channel IDs are sent. See the [privacy policy](PRIVACY.md) (translations in [privacy/](privacy/)).
 
 ![Feedscrubber Chrome extension settings popup showing strictness modes and automatic feedback toggle](/readme_assets/feedscrubber_image_store.png)
 
@@ -75,7 +81,7 @@ Each entry in the blocklist contains the following fields:
 - `usrn` (optional): The username captured at the moment the ID was added.
 - `conf`: The confidence level for the entry. For example, `95%` means there is a 95% chance the channel is AI-generated.
 
-The blocklist is updated through manual additions, but primarily relies on automated detection. Manual additions that users choose to share are checked by the same automated detection, they are never added to the list directly. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. This blocklist is probably one of the most complete AI channel lists.
+The blocklist is updated through manual additions, but primarily relies on automated detection. Manual additions and automatically found channels that users choose to share are checked by the same automated detection, they are never added to the list directly. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. This blocklist is probably one of the most complete AI channel lists.
 
 ### What qualifies as an AI channel?
 - Uses mainly AI voiceovers

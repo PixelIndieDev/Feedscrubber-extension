@@ -4,7 +4,7 @@
     "description": "Extension name, the same in every language"
   },
   "extDescription": {
-    "message": "ブロックリストを使って YouTube と YouTube Music の AI 生成動画とチャンネルを非表示にします。フィードバックの自動送信も選べます。",
+    "message": "ブロックリストと端末内の自動検出で、YouTube と YouTube Music の AI 生成動画とチャンネルを非表示にします。フィードバックの自動送信も選べます。",
     "description": "Short extension description for the browser and the store, at most 132 characters"
   }
 }
