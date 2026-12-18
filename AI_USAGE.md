@@ -1,6 +1,5 @@
 # AI usage
 This extension was not "vibe-coded" or AI-generated. It was AI-assisted.
-There is a big difference between "vibe-coded" and actually understanding what the code does and the AI assisting the creation.
 
 AI can be used as a tool to increase the programming speed. A lot of people misuse the tool to complete full projects by themselfs, with the consequences that come with that. That is one of the main reasons to write this markdown document. I want to make clear how I used AI to assist me.
 
