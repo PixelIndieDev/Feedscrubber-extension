@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T09:45:46Z",
+  "generatedAt": "2026-12-18T10:03:48Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110696,6 +110696,8 @@
     {"id":"UCJ2G4q0g_L1OkqMOqcMEICw","usrn":"@TOPCallofDutyREAL2.6","conf":85},
     {"id":"UCn-8znfAZJ6ljIZlwXecq6w","usrn":"@CarbonatedTVwater","conf":73},
     {"id":"UC9Oj3_6AqJ4ULd7fbrjASbA","usrn":"@jamelwilliams4047","conf":73},
-    {"id":"UCpqXJOEqGS-TCnazcHCo0rA","usrn":"@theRadBrad","conf":73}
+    {"id":"UCpqXJOEqGS-TCnazcHCo0rA","usrn":"@theRadBrad","conf":73},
+    {"id":"UCYSLYRgJWw8tCnhx6Ub54Zw","usrn":"@gweynethdalimeg","conf":85},
+    {"id":"UCeElWIudjfBD5xHHdf2XnhQ","usrn":"@CalebHammerClipx","conf":79}
   ]
 }
