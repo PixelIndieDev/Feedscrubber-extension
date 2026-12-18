@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T16:25:13Z",
+  "generatedAt": "2026-12-18T16:26:50Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -111086,6 +111086,21 @@
     {"id":"UC9RyMYlna6MxqDWIHfyW8gA","usrn":"@AscendVerseAI","conf":100},
     {"id":"UCBcLAM1toumTIKvWd4pc8jw","usrn":"@AufstiegderStarken","conf":100},
     {"id":"UC20h1pK95Wv0u_ztpvYHDWA","usrn":"@OhMyDrama-dramaaaa","conf":100},
-    {"id":"UCk2qExHnkLOntclpNjb7q6w","usrn":"@UPUP1116-2","conf":100}
+    {"id":"UCk2qExHnkLOntclpNjb7q6w","usrn":"@UPUP1116-2","conf":100},
+    {"id":"UC2cCHy2NSjbNZdBOutfacjw","usrn":"@DreamKinoDom","conf":85},
+    {"id":"UC51HmE62lGZzpfYlG8_azqg","usrn":"@MystelleDrama","conf":85},
+    {"id":"UCfWPLx5r5XOqGmEeKS-pOcQ","usrn":"@Twopsychics","conf":79},
+    {"id":"UC99mlwzmO6vaXBsUw9bQi6A","usrn":"@HoneyDropRomance","conf":100},
+    {"id":"UC3QnX7hwgioPlk5ErOmQrpA","usrn":"@SnapShorts_Base","conf":100},
+    {"id":"UCQwdsC1yBxgap3Q_pa3nFmA","usrn":"@MultiDubHeroes","conf":75},
+    {"id":"UC9MoPX18g4ufWm-RGYLdgNA","usrn":"@MJHG028","conf":99},
+    {"id":"UC-wmdHIo5bvEW56xoJlbSCA","usrn":"@VeloraLunaDrama","conf":100},
+    {"id":"UCgDkpDSH1-7OBdjjPmC-R7g","usrn":"@FableDash-l2m","conf":75},
+    {"id":"UC36bsMH9TBGBYnVs1jt8NMQ","usrn":"@Baby-StarDrama","conf":100},
+    {"id":"UCL8WK-XL_vPVGZQkX4r-Hmw","usrn":"@CasualBingeTV","conf":85},
+    {"id":"UCYMa6MsH8B8xUeAGXERNd7g","usrn":"@XGAL-06","conf":100},
+    {"id":"UCSQMpzlXY-455h2BFlKfjpQ","usrn":"@MachtWendeDrama","conf":75},
+    {"id":"UCAbxxxxFa6CBNWHeNrb7Hhg","usrn":"@lunadrama","conf":75},
+    {"id":"UCaQSOzVVJQYjCHb8sAf7k0A","usrn":"@ImperialJadeDrama","conf":85}
   ]
 }
