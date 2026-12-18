@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T11:39:25Z",
+  "generatedAt": "2026-12-18T11:50:04Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110761,6 +110761,18 @@
     {"id":"UC6J8pAbR-Z0Yo02YdAdTusw","usrn":"@infinitymirage1","conf":85},
     {"id":"UC55-9MGcJNCsjqJkd92QaOQ","usrn":"@COROSGlobal","conf":73},
     {"id":"UCawP_OI61Sl3b_lmXZwElRA","usrn":"@特教女排","conf":85},
-    {"id":"UCNtZn5wY3cb3AJEIxjDnK-w","usrn":"@FitViver","conf":85}
+    {"id":"UCNtZn5wY3cb3AJEIxjDnK-w","usrn":"@FitViver","conf":85},
+    {"id":"UCTdr5m-QDA0sqt7ccflRX6Q","usrn":"@rescel2239","conf":73},
+    {"id":"UCjIqJZS74aXQV4IGt4J909A","usrn":"@RaceWeekendExplained","conf":67},
+    {"id":"UCycNz-UHDV3DBZvaAPusIHQ","usrn":"@kylecollymore99","conf":73},
+    {"id":"UCFT4GWnMHBwqKYPtPAsZJug","usrn":"@infinitymirage2","conf":94},
+    {"id":"UC0Wuyzw41qNQeTNgLaNZ64w","usrn":"@MCJordan201","conf":73},
+    {"id":"UC83ELidO-P-_xF7ESEM8TKA","usrn":"@TimelessNatureFilm","conf":85},
+    {"id":"UCf2fYZDP75f2rBtPxhGvUnw","usrn":"@jvenzlafrades","conf":73},
+    {"id":"UC7_NxtaJXGQnvq9mCaHkw7g","usrn":"@cangwu-p8l","conf":73},
+    {"id":"UC-_zolKjt1XHCBvAuZ9MN2Q","usrn":"@CardNexus-TCG","conf":85},
+    {"id":"UC6zwk_qlJXIQa_p7POH8GbA","usrn":"@justtest1010","conf":79},
+    {"id":"UCXHsp1HK4p_RFMA0M2AKwpA","usrn":"@TimelessMadePractical","conf":85},
+    {"id":"UC_zhuACugUYQjtCwWovNRAQ","usrn":"@simyo_nl","conf":73}
   ]
 }
