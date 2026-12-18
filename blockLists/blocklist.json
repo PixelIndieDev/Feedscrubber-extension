@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-18T10:03:48Z",
+  "generatedAt": "2026-12-18T10:37:25Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -110698,6 +110698,26 @@
     {"id":"UC9Oj3_6AqJ4ULd7fbrjASbA","usrn":"@jamelwilliams4047","conf":73},
     {"id":"UCpqXJOEqGS-TCnazcHCo0rA","usrn":"@theRadBrad","conf":73},
     {"id":"UCYSLYRgJWw8tCnhx6Ub54Zw","usrn":"@gweynethdalimeg","conf":85},
-    {"id":"UCeElWIudjfBD5xHHdf2XnhQ","usrn":"@CalebHammerClipx","conf":79}
+    {"id":"UCeElWIudjfBD5xHHdf2XnhQ","usrn":"@CalebHammerClipx","conf":79},
+    {"id":"UC6njmBdrmJlcoWwbrnAvf_w","usrn":"@firmpaw","conf":96},
+    {"id":"UC1JNVA3W0fNHvEAh335AWig","usrn":"@ShoeDIY","conf":73},
+    {"id":"UCqN6sBkVkpMUSrH3wiAAOYg","usrn":"@truly_laifers","conf":75},
+    {"id":"UCqByzcHkMPqePUt3ONtQ-6Q","usrn":"@wearablyweird","conf":73},
+    {"id":"UCZ1oNMIaAo1Qb--Tnmyf2BA","usrn":"@SoleReviveASMR","conf":75},
+    {"id":"UCieadYokMDqEtPJlaAOl4jg","usrn":"@therealfadhlulahiyusoof","conf":85},
+    {"id":"UC9vcW6J8lv_gSJXzNCaZ1Vw","usrn":"@siqueirajeff","conf":85},
+    {"id":"UC5fQNqzQGqrGZWerpOqQZbw","usrn":"@marcofiorini","conf":88},
+    {"id":"UCHVhRPkmK0AOGXupbcJSoFQ","usrn":"@MommaJenny","conf":79},
+    {"id":"UCs-r_-8I8XQVr-NqBq30emw","usrn":"@agusnova-b5e","conf":100},
+    {"id":"UCsQunDAxCJiR6mAx4GaY3XA","usrn":"@pastblage3784","conf":73},
+    {"id":"UCIMnU3i_QkayrfrkhbDQoqg","usrn":"@TinglyNi8","conf":75},
+    {"id":"UCogc1S_UaMOTiYI7qmNIAfw","usrn":"@workwithsasha","conf":85},
+    {"id":"UCJ4Ivjh77BhKsDyjyKxpr2A","usrn":"@TheThinkingRoomMusic","conf":100},
+    {"id":"UCMpHaNG--6SKw7-dkSbVXew","usrn":"@247VIBEMusic","conf":85},
+    {"id":"UCZaxfrb2LDUs_lkyOG-JRBg","usrn":"@Nachtreset","conf":85},
+    {"id":"UCZq5Y_sKA6tPpD7-TjvBniw","usrn":"@Kanchan-m5z4u","conf":73},
+    {"id":"UCMCGxDr4kJg-YyXhF4V5rCQ","usrn":"@StilloraAmbient-1212","conf":75},
+    {"id":"UCJr8vqnWM97Km-9iuZR4iXg","usrn":"@SaeluneASMR","conf":85},
+    {"id":"UCoqu7D4aHnG2ieXH87qNuLw","usrn":"@MaskedAsmrMana","conf":82}
   ]
 }
