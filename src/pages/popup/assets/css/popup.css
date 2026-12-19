@@ -305,7 +305,7 @@ input[type="search"] {
 @media (prefers-reduced-motion: no-preference) {
     body.manual-open .manual-panel,
     body.manual-closed > :not(.title, #manual-panel) {
-        animation: fade-up var(--fadeDuration) ease-out both;
+        animation: fade-up var(--fadeDuration) ease-out backwards;
     }
 
     input[type="checkbox"],
@@ -319,7 +319,7 @@ input[type="search"] {
     }
 
     .manual-channels {
-        animation: fade-up var(--fadeDuration) ease-out var(--fadeDelay) both;
+        animation: fade-up var(--fadeDuration) ease-out var(--fadeDelay) backwards;
     }
 
     button {

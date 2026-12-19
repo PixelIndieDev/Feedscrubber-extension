@@ -146,7 +146,7 @@ input[type="checkbox"] {
 /* animations */
 @media (prefers-reduced-motion: no-preference) {
     .input > * {
-        animation: fade-up var(--fadeDuration) ease-out both;
+        animation: fade-up var(--fadeDuration) ease-out backwards;
     }
 
     .input > :nth-child(2) {
@@ -166,7 +166,7 @@ input[type="checkbox"] {
     }
 
     .icon {
-        animation: fade-in var(--iconFadeDuration) ease-out both;
+        animation: fade-in var(--iconFadeDuration) ease-out backwards;
     }
 
     button {
