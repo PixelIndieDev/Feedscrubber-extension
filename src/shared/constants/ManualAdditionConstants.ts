@@ -5,6 +5,7 @@ export class ManualAdditionConstants {
     static readonly PAGE_MENU_ITEM_ATTRIBUTE = "data-feedscr-menu-item";
     static readonly PAGE_MENU_WATCH_FRAMES = 90;
     static readonly MENU_CLOSE_WATCH_FRAMES = 90;
+    static readonly MENU_ANCHOR_WAIT_MILLISEC = 700;
     static readonly AFTER_MENU_CLOSE_DELAY_MILLISEC = 300;
     static readonly PAGE_MENU_TAP_SLOP_PX = 10;
     static readonly ESCAPE_KEY_CODE = 27;

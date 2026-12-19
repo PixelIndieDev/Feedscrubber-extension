@@ -73,7 +73,7 @@ export class OpenMenuSyncer {
         }
 
         if (listState === undefined) {
-            listState = { menuItem: null, clickNumber: -1 };
+            listState = { menuItem: null, clickNumber: -1, anchorWaitOver: false };
             this.listStates.set(menuList, listState);
         }
         const listClickNumber = this.watchFramesLeft > 0 ? this.clickNumber : listState.clickNumber;
@@ -83,9 +83,21 @@ export class OpenMenuSyncer {
         }
         if (listState.menuItem === null) {
             listState.clickNumber = listClickNumber;
-            listState.menuItem = this.pageMenuItemAdder.createItem(menuList, listClickNumber === this.clickNumber ? this.readOpenerTarget() : null);
-            if (listState.menuItem === null) return;
+            listState.anchorWaitOver = false;
+            const createdItem = this.pageMenuItemAdder.createItem(menuList, listClickNumber === this.clickNumber ? this.readOpenerTarget() : null);
+            listState.menuItem = createdItem;
+            if (createdItem === null) return;
+            
+            const waitingState = listState;
+            setTimeout(() => {
+                if (waitingState.menuItem !== createdItem) return;
+                waitingState.anchorWaitOver = true;
+                this.syncMenuList(menuList);
+            }, ManualAdditionConstants.MENU_ANCHOR_WAIT_MILLISEC);
         }
+
+        const menuItem = listState.menuItem;
+        if (menuItem === null) return;
 
         menuList.dispatchEvent(new Event(ManualAdditionConstants.MENU_ROW_LABEL_EVENT));
         let feedbackRow: Element | null = null;
@@ -98,14 +110,25 @@ export class OpenMenuSyncer {
             }
         }
         const anchorRow = feedbackRow ?? removeFromQueueRow;
-        if (anchorRow === null ? menuList.firstElementChild === listState.menuItem : anchorRow.nextElementSibling === listState.menuItem) {
+        if (anchorRow === null ? menuList.firstElementChild === menuItem : anchorRow.nextElementSibling === menuItem) {
             return;
         }
 
+        if (anchorRow === null && menuItem.parentElement !== menuList && !listState.anchorWaitOver) {
+            let rowIconsDrawn = true;
+            for (const menuRow of menuList.children) {
+                if (!menuRow.hasAttribute(ManualAdditionConstants.MENU_ROW_ICON_ATTRIBUTE) && menuRow.querySelector("svg path") === null) {
+                    rowIconsDrawn = false;
+                    break;
+                }
+            }
+            if (!rowIconsDrawn) return;
+        }
+
         if (anchorRow === null) {
-            menuList.prepend(listState.menuItem);
+            menuList.prepend(menuItem);
         } else {
-            anchorRow.after(listState.menuItem);
+            anchorRow.after(menuItem);
         }
         menuList.dispatchEvent(new Event(ManualAdditionConstants.MENU_REFIT_EVENT));
         window.dispatchEvent(new Event("resize"));
