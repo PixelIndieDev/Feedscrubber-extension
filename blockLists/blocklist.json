@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-19T10:49:27Z",
+  "generatedAt": "2026-12-19T11:29:47Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -112305,6 +112305,10 @@
     {"id":"UCgFpqO9vKw4HvjhnN6moalQ","usrn":"@HVAC-Mike","conf":99},
     {"id":"UCrkRgGdbkcsOMpgpnjRMCkA","usrn":"@Ride_Dutch_with_Anke","conf":94},
     {"id":"UC3dqpxlnxpRmV2MZ3TfBKmQ","usrn":"@akemishome","conf":75},
-    {"id":"UC4uywn0GzWZ0ZDL6vKD8OCg","usrn":"@DecorWithAuntieHana","conf":75}
+    {"id":"UC4uywn0GzWZ0ZDL6vKD8OCg","usrn":"@DecorWithAuntieHana","conf":75},
+    {"id":"UCPMWd7GJLZn8Ox13Xm2BKVg","usrn":"@AITechNews-247","conf":85},
+    {"id":"UCXqHLattUQHf3-RNBIzeutQ","usrn":"@ShadowsCasting2003","conf":73},
+    {"id":"UCwkTfp14Sj7o6q9_8ADJpnA","usrn":"@thebootlegboy2","conf":67},
+    {"id":"UCeCAsoE98kAiXhvlsnopTNw","usrn":"@zonelooper_fm","conf":85}
   ]
 }
