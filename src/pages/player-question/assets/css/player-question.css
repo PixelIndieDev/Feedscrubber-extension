@@ -10,6 +10,13 @@
     --text: #eaf4fb;
     --link: #8fd3f4;
 
+    --fadeDuration: 0.2s;
+    --fadeDelay: 0.02s;
+    --iconFadeDuration: 0.4s;
+    --hoverDuration: 0.15s;
+    --pressDuration: 0.1s;
+    --springDuration: 0.14s;
+
     --wholeWidth: 64rem;
     --iconWidth: 16rem;
 
@@ -137,6 +144,74 @@ input[type="checkbox"] {
 }
 
 /* animations */
+@media (prefers-reduced-motion: no-preference) {
+    .input > * {
+        animation: fade-up var(--fadeDuration) ease-out both;
+    }
+
+    .input > :nth-child(2) {
+        animation-delay: var(--fadeDelay);
+    }
+
+    .input > :nth-child(3) {
+        animation-delay: calc(2 * var(--fadeDelay));
+    }
+
+    .input > :nth-child(4) {
+        animation-delay: calc(3 * var(--fadeDelay));
+    }
+
+    .input > :nth-child(n + 5) {
+        animation-delay: calc(4 * var(--fadeDelay));
+    }
+
+    .icon {
+        animation: fade-in var(--iconFadeDuration) ease-out both;
+    }
+
+    button {
+        transition: background-color var(--hoverDuration) ease, transform var(--pressDuration) ease;
+    }
+
+    input[type="checkbox"] {
+        transition: transform var(--springDuration) cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+
+    input[type="checkbox"]:active {
+        transform: scale(0.82);
+    }
+
+    button:hover:not(:disabled) {
+        transform: translateY(-0.05rem);
+    }
+
+    button:active:not(:disabled) {
+        transform: translateY(0.05rem) scale(0.98);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(0.5rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
 @keyframes movearound {
     0%, 100% {
         transform: translate(0, 0) rotate(0deg);

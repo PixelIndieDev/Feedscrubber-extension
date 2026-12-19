@@ -8,6 +8,12 @@
     --accent: #f6d13a;
     --accentHover: #d9b52a;
     --text: #eaf4fb;
+
+    --fadeDuration: 0.2s;
+    --fadeDelay: 0.025s;
+    --hoverDuration: 0.15s;
+    --pressDuration: 0.1s;
+    --springDuration: 0.14s;
 }
 
 body {
@@ -294,4 +300,61 @@ input[type="search"] {
 .dev-share-now {
     margin-top: 0.6rem;
     align-self: flex-start;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    body.manual-open .manual-panel,
+    body.manual-closed > :not(.title, #manual-panel) {
+        animation: fade-up var(--fadeDuration) ease-out both;
+    }
+
+    input[type="checkbox"],
+    input[type="radio"] {
+        transition: transform var(--springDuration) cubic-bezier(0.3, 1.6, 0.6, 1);
+    }
+
+    input[type="checkbox"]:active,
+    input[type="radio"]:active {
+        transform: scale(0.82);
+    }
+
+    .manual-channels {
+        animation: fade-up var(--fadeDuration) ease-out var(--fadeDelay) both;
+    }
+
+    button {
+        transition: background-color var(--hoverDuration) ease, transform var(--pressDuration) ease, opacity var(--hoverDuration) ease;
+    }
+
+    button:hover:not(:disabled) {
+        transform: translateY(-0.05rem);
+    }
+
+    button:active:not(:disabled) {
+        transform: translateY(0.05rem) scale(0.98);
+    }
+
+    .manual-back:active:not(:disabled) {
+        transform: scale(0.98);
+    }
+
+    .manual-list li {
+        transition: background-color var(--hoverDuration) ease;
+    }
+
+    .manual-list li:hover {
+        background-color: var(--surface);
+    }
+}
+
+@keyframes fade-up {
+    from {
+        opacity: 0;
+        transform: translateY(0.4rem);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
 }

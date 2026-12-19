@@ -57,6 +57,7 @@ export class ManualAdditionsPanel {
         document.body.style.height = show ? `${document.body.getBoundingClientRect().height}px` : "";
         this.panel.hidden = !show;
         document.body.classList.toggle("manual-open", show);
+        document.body.classList.toggle("manual-closed", !show);
         this.toggleButton.setAttribute("aria-expanded", String(show));
         if (show) {
             this.searchInput.focus();
