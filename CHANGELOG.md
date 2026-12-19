@@ -8,8 +8,12 @@
     - A channel you remove is never found automatically again
     - Both can be turned off in the extension's popup menu
     - In private windows, found channels are only hidden, nothing is stored
+    - "Share my blocked channels with Feedscrubber" also shares the automatically found channels
 - "Manual additions" is now called "Blocked channels", it lists manual additions and automatically found channels
-- "Share my blocked channels with Feedscrubber" also shares the automatically found channels
+- Changed the popup menu size
+- Added some slight animations to the extension pages
+- Improved the "Block this channel with Feedscrubber" menu item visual handling
+- Fixed an issue where Firefox users had a scrollbar on the popup menu
 
 ## 1.3.0
 - Added language support
@@ -18,7 +22,7 @@
     - Supported languages: English, Nederlands, Deutsch, Français, Español, 日本語, 한국어 and 简体中文 (other languages are show in English)
 - The store listing and privacy policy are now available in all supported languages
 - In incognito mode, Feedscrubber still hides and skips AI content, but no longer stores anything from private windows (the "Block this channel with Feedscrubber" option is not shown, and no feedback is sent)
-- Improve the "Block this channel with Feedscrubber" menu item visual handling
+- Improved the "Block this channel with Feedscrubber" menu item visual handling
 - Fixed an issue where the "Block this channel with Feedscrubber" item was missing from the three-dot menu on YouTube Music artist pages
 
 ## 1.2.2
