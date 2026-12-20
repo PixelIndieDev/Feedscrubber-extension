@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T10:43:43Z",
+  "generatedAt": "2026-12-20T10:46:10Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -112738,6 +112738,21 @@
     {"id":"UCDJuYT9nUQOZKpdLOCGlZUw","usrn":"@dramahoakaren","conf":95},
     {"id":"UCl3aBuz0WzZmVunRZjCWgAg","usrn":"@Some_ChannelName","conf":95},
     {"id":"UCuz5jNR-RDMOHnwWn4fTxvg","usrn":"@DStoryVaultTV","conf":95},
-    {"id":"UC-tG1nbZgo-ZY65BA2sVnQQ","usrn":"@HumanityUnsealedHFYStories","conf":95}
+    {"id":"UC-tG1nbZgo-ZY65BA2sVnQQ","usrn":"@HumanityUnsealedHFYStories","conf":95},
+    {"id":"UCDPFtNJXoOj1VDPW_9lwbKQ","usrn":"@story_to_tell3","conf":95},
+    {"id":"UCVWKP_NGslJwJbU7PT4IF6A","usrn":"@hfytalesstories","conf":95},
+    {"id":"UC_n1M1OgUYjXK9ELGM7tPJg","usrn":"@DarkMythologist","conf":95},
+    {"id":"UCdCTD4iNrusYFBGkPzsKdBQ","usrn":"@HOA_Justice1","conf":95},
+    {"id":"UC97gBbBdPbQEztdo2aCK5Jw","usrn":"@motivatedpotato","conf":95},
+    {"id":"UChHiPV8A4bvrABJ9vCWrTeA","usrn":"@LaibelAudiobooks","conf":95},
+    {"id":"UCTWLhQgM4PPmqYD8ZMH0J8A","usrn":"@HOADramaPodcast","conf":95},
+    {"id":"UCffk3Tw-xiyFPfavPeoMzSg","usrn":"@StringDiaries","conf":95},
+    {"id":"UC74EQG4dSCyagHziTsIPB9g","usrn":"@LostClassicCars","conf":95},
+    {"id":"UCkbnhouZW7UdQcPF5dTT6kg","usrn":"@navegandonoseumar","conf":95},
+    {"id":"UCzRwV7J3nBRPIFi3Kd8t0IQ","usrn":"@Nekokittygrl","conf":95},
+    {"id":"UCfNvhCJWO5PZ8kjFAgEJaAg","usrn":"@HistorianatMidnightt","conf":95},
+    {"id":"UCOnbRAuuQT5sSD4lnsz9XLQ","usrn":"@hoastorynetworkus","conf":95},
+    {"id":"UC2_D1bMHzYf7gDg9meDemwQ","usrn":"@HOADramaStory","conf":95},
+    {"id":"UC37zb4pA7p2iIrG3BbmZNfg","usrn":"@KarenHOAKarma","conf":95}
   ]
 }
