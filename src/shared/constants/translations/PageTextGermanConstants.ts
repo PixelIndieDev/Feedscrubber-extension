@@ -17,7 +17,7 @@ export class PageTextGermanConstants {
     static readonly FLAVOR_FEEDBACK_ON = "Feedscrubber teilt YouTube gerade still und leise mit, dass du kein Interesse an den KI-Videos hast, die es ausblendet.";
     static readonly FLAVOR_FEEDBACK_OFF = "Feedscrubber blendet gerade KI-Videos aus. Schalte Feedback ein, um YouTube auch mitzuteilen, dass du kein Interesse daran hast.";
     static readonly LIST_NOT_SYNCED = "Noch nicht synchronisiert";
-    static readonly LIST_STATUS = (blockedCount: number, listedCount: number, checkedAt: string, listDate: string | null): string => `${blockedCount} von ${listedCount} gelisteten Kanälen werden blockiert. Geprüft am ${checkedAt}${listDate === null ? "" : `, Liste vom ${listDate}`}.`;
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `${blockedCount} von ${listedCount} gelisteten Kanälen werden blockiert. Geprüft am ${checkedAt}${listDate === null ? "" : `, Liste vom ${listDate}`}.`;
     static readonly LIST_SYNC_FAILED = (error: string): string => `Letzte Synchronisierung fehlgeschlagen: ${error}`;
     static readonly FEEDBACK_OFF = "Feedback: aus";
     static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `Feedback pausiert bis ${pausedUntil}: ${reason}`;

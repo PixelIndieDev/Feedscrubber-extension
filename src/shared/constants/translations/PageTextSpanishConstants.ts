@@ -17,7 +17,7 @@ export class PageTextSpanishConstants {
     static readonly FLAVOR_FEEDBACK_ON = "Feedscrubber le indica discretamente a YouTube que no te interesan los videos de IA que oculta.";
     static readonly FLAVOR_FEEDBACK_OFF = "Feedscrubber oculta ahora los videos de IA. Activa los comentarios para indicarle también a YouTube que no te interesan.";
     static readonly LIST_NOT_SYNCED = "Aún no sincronizada";
-    static readonly LIST_STATUS = (blockedCount: number, listedCount: number, checkedAt: string, listDate: string | null): string => `Bloqueando ${blockedCount} de ${listedCount} canales de la lista. Comprobada el ${checkedAt}${listDate === null ? "" : `, lista del ${listDate}`}.`;
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `Bloqueando ${blockedCount} de ${listedCount} canales de la lista. Comprobada el ${checkedAt}${listDate === null ? "" : `, lista del ${listDate}`}.`;
     static readonly LIST_SYNC_FAILED = (error: string): string => `Error en la última sincronización: ${error}`;
     static readonly FEEDBACK_OFF = "Comentarios: desactivados";
     static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `Comentarios en pausa hasta el ${pausedUntil}: ${reason}`;

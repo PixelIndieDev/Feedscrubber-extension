@@ -17,7 +17,7 @@ export class PageTextJapaneseConstants {
     static readonly FLAVOR_FEEDBACK_ON = "Feedscrubber は、非表示にした AI 動画に興味がないことを YouTube にさりげなく伝えています。";
     static readonly FLAVOR_FEEDBACK_OFF = "Feedscrubber は現在 AI 動画を非表示にしています。フィードバックをオンにすると、興味がないことを YouTube にも伝えます。";
     static readonly LIST_NOT_SYNCED = "まだ同期されていません";
-    static readonly LIST_STATUS = (blockedCount: number, listedCount: number, checkedAt: string, listDate: string | null): string => `リストにある ${listedCount} チャンネルのうち ${blockedCount} チャンネルをブロック中。確認日時: ${checkedAt}${listDate === null ? "" : `、リストの日付: ${listDate}`}。`;
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `リストにある ${listedCount} チャンネルのうち ${blockedCount} チャンネルをブロック中。確認日時: ${checkedAt}${listDate === null ? "" : `、リストの日付: ${listDate}`}。`;
     static readonly LIST_SYNC_FAILED = (error: string): string => `前回の同期に失敗しました: ${error}`;
     static readonly FEEDBACK_OFF = "フィードバック: オフ";
     static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `フィードバックは ${pausedUntil} まで一時停止中: ${reason}`;

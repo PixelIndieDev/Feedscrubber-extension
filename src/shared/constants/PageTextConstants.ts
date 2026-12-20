@@ -20,7 +20,7 @@ export class PageTextConstants {
     static readonly FLAVOR_FEEDBACK_ON: string = "Currently Feedscrubber quietly tells YouTube you're not interested in the AI videos it hides.";
     static readonly FLAVOR_FEEDBACK_OFF: string = "Currently Feedscrubber hides AI videos. Turn on feedback to also tell YouTube you're not interested in them.";
     static readonly LIST_NOT_SYNCED: string = "Not synced yet";
-    static readonly LIST_STATUS = (blockedCount: number, listedCount: number, checkedAt: string, listDate: string | null): string => `Blocking ${blockedCount} of ${listedCount} listed channels. Checked ${checkedAt}${listDate === null ? "" : `, list from ${listDate}`}.`;
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `Blocking ${blockedCount} of ${listedCount} listed channels. Checked ${checkedAt}${listDate === null ? "" : `, list from ${listDate}`}.`;
     static readonly LIST_SYNC_FAILED = (error: string): string => `Last sync failed: ${error}`;
     static readonly FEEDBACK_OFF: string = "Feedback: off";
     static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `Feedback paused until ${pausedUntil}: ${reason}`;

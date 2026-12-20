@@ -70,8 +70,4 @@ button:hover:not(:disabled) {
     from {
         opacity: 0;
     }
-
-    to {
-        opacity: 1;
-    }
 }

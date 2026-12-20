@@ -46,10 +46,14 @@ export class ActiveListBuilder {
         const extraIds = [...extraConfidences.keys()].sort();
         let extraIndex = 0;
         let activeChannels = "";
+        let extraChannelCount = 0;
         for (let index = 0; index < confidences.length; index++) {
             const listId = channelIds.slice(index * ListFormatConstants.CHANNEL_ID_LENGTH, (index + 1) * ListFormatConstants.CHANNEL_ID_LENGTH);
             for (; extraIndex < extraIds.length && (extraIds[extraIndex] ?? "") < listId; extraIndex++) {
-                if ((extraConfidences.get(extraIds[extraIndex] ?? "") ?? 0) >= minConfidence) activeChannels += extraIds[extraIndex];
+                if ((extraConfidences.get(extraIds[extraIndex] ?? "") ?? 0) >= minConfidence) {
+                    activeChannels += extraIds[extraIndex];
+                    extraChannelCount++;
+                }
             }
             const overridingConfidence = extraConfidences.get(listId);
             if (overridingConfidence !== undefined) {
@@ -62,9 +66,12 @@ export class ActiveListBuilder {
         }
 
         for (; extraIndex < extraIds.length; extraIndex++) {
-            if ((extraConfidences.get(extraIds[extraIndex] ?? "") ?? 0) >= minConfidence) activeChannels += extraIds[extraIndex];
+            if ((extraConfidences.get(extraIds[extraIndex] ?? "") ?? 0) >= minConfidence) {
+                activeChannels += extraIds[extraIndex];
+                extraChannelCount++;
+            }
         }
-        const activeMeta: ActiveListMeta = { channelCount: activeChannels.length / ListFormatConstants.CHANNEL_ID_LENGTH };
+        const activeMeta: ActiveListMeta = { channelCount: activeChannels.length / ListFormatConstants.CHANNEL_ID_LENGTH, extraChannelCount };
         await this.storage.setValues({ [StorageKeyConstants.ACTIVE_CHANNELS]: activeChannels, [StorageKeyConstants.ACTIVE_CHANNEL_TABLE]: ChannelIdHashIndex.buildTableText(activeChannels), [StorageKeyConstants.ACTIVE_META]: activeMeta });
     }
 }

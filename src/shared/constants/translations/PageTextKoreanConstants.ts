@@ -17,7 +17,7 @@ export class PageTextKoreanConstants {
     static readonly FLAVOR_FEEDBACK_ON = "Feedscrubber가 숨긴 AI 동영상에 관심이 없다는 사실을 YouTube에 조용히 알리고 있습니다.";
     static readonly FLAVOR_FEEDBACK_OFF = "현재 Feedscrubber가 AI 동영상을 숨기고 있습니다. 피드백을 켜면 관심이 없다는 사실을 YouTube에도 알립니다.";
     static readonly LIST_NOT_SYNCED = "아직 동기화되지 않음";
-    static readonly LIST_STATUS = (blockedCount: number, listedCount: number, checkedAt: string, listDate: string | null): string => `목록에 있는 채널 ${listedCount}개 중 ${blockedCount}개 차단 중. 확인 시간: ${checkedAt}${listDate === null ? "" : `, 목록 날짜: ${listDate}`}.`;
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `목록에 있는 채널 ${listedCount}개 중 ${blockedCount}개 차단 중. 확인 시간: ${checkedAt}${listDate === null ? "." : `, 목록 날짜: ${listDate}`}`;
     static readonly LIST_SYNC_FAILED = (error: string): string => `마지막 동기화 실패: ${error}`;
     static readonly FEEDBACK_OFF = "피드백: 꺼짐";
     static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `피드백이 ${pausedUntil}까지 일시중지됨: ${reason}`;

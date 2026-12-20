@@ -84,7 +84,9 @@ async function renderListStatus(): Promise<void> {
     if (listMeta?.syncedAt === null || listMeta?.syncedAt === undefined) {
         listStatus.textContent = pageTexts.LIST_NOT_SYNCED;
     } else {
-        listStatus.textContent = pageTexts.LIST_STATUS((storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined)?.channelCount ?? 0, listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(userLocales), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString(userLocales));
+        const activeMeta = storedValues[StorageKeyConstants.ACTIVE_META] as ActiveListMeta | undefined;
+        const extraChannelCount = activeMeta?.extraChannelCount ?? 0;
+        listStatus.textContent = pageTexts.LIST_STATUS(extraChannelCount > 0 ? `${(activeMeta?.channelCount ?? 0) - extraChannelCount} + ${extraChannelCount}` : String(activeMeta?.channelCount ?? 0), listMeta.channelCount, new Date(listMeta.syncedAt).toLocaleString(userLocales), listMeta.generatedAt === null ? null : new Date(listMeta.generatedAt).toLocaleDateString(userLocales));
     }
     listError.hidden = listMeta?.lastError === null || listMeta?.lastError === undefined;
     listError.textContent = listError.hidden ? "" : pageTexts.LIST_SYNC_FAILED(String(listMeta?.lastError));

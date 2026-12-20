@@ -17,7 +17,7 @@ export class PageTextChineseConstants {
     static readonly FLAVOR_FEEDBACK_ON = "Feedscrubber 正在悄悄告诉 YouTube，你对它隐藏的 AI 视频不感兴趣。";
     static readonly FLAVOR_FEEDBACK_OFF = "Feedscrubber 目前会隐藏 AI 视频。开启反馈后，它还会告诉 YouTube 你对这些视频不感兴趣。";
     static readonly LIST_NOT_SYNCED = "尚未同步";
-    static readonly LIST_STATUS = (blockedCount: number, listedCount: number, checkedAt: string, listDate: string | null): string => `正在屏蔽列表中 ${listedCount} 个频道里的 ${blockedCount} 个。检查时间：${checkedAt}${listDate === null ? "" : `，列表日期：${listDate}`}。`;
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `正在屏蔽列表中 ${listedCount} 个频道里的 ${blockedCount} 个。检查时间：${checkedAt}${listDate === null ? "" : `，列表日期：${listDate}`}。`;
     static readonly LIST_SYNC_FAILED = (error: string): string => `上次同步失败：${error}`;
     static readonly FEEDBACK_OFF = "反馈：已关闭";
     static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `反馈已暂停至 ${pausedUntil}：${reason}`;
