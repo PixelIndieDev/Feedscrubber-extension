@@ -4,8 +4,8 @@ import type { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
 import type { StorageAccessor } from "../../../../platform/StorageAccessor";
 import { StorageKeyConstants } from "../../../../shared/constants/StorageKeyConstants";
 import { AsyncFailureHelper } from "../../../../shared/helpers/AsyncFailureHelper";
-import { PageTextHelper } from "../../../../shared/helpers/PageTextHelper";
 import { ManualSharingSwitch } from "../../../../shared/settings/ManualSharingSwitch";
+import type { PageTextConstants } from "../../../../shared/constants/PageTextConstants";
 import type { ExtensionRequest } from "../../../../shared/structs/ExtensionRequestStruct";
 import type { ManualChannelAddition } from "../../../../shared/structs/ManualChannelAdditionStruct";
 
@@ -16,11 +16,10 @@ export class ManualAdditionsPanel {
     private readonly hideListedCheckbox = document.getElementById("manual-hide-listed") as HTMLInputElement;
     private readonly emptyText = document.getElementById("manual-empty") as HTMLElement;
     private readonly additionList = document.getElementById("manual-list") as HTMLUListElement;
-    private readonly pageTexts = PageTextHelper.pickTexts(navigator.languages);
     private manualAdditions: Readonly<Record<string, ManualChannelAddition>> = {};
     private autoAdditions: Readonly<Record<string, ManualChannelAddition>> = {};
 
-    constructor(private readonly storage: StorageAccessor, private readonly runtime: RuntimeAccessor, private readonly permissions: PermissionsAccessor) {
+    constructor(private readonly storage: StorageAccessor, private readonly runtime: RuntimeAccessor, private readonly permissions: PermissionsAccessor, private readonly pageTexts: typeof PageTextConstants) {
         
     }
 
@@ -75,22 +74,23 @@ export class ManualAdditionsPanel {
 
     private renderList(): void {
         const searchText = this.searchInput.value.trim().toLowerCase();
-        const shownIds: string[] = [];
+        const shownAdditions: [string, ManualChannelAddition, boolean][] = [];
         for (const [channelId, manualAddition] of [...Object.entries(this.manualAdditions), ...Object.entries(this.autoAdditions)]) {
+            const isAutomatic = this.manualAdditions[channelId] !== manualAddition;
+            if (isAutomatic && this.manualAdditions[channelId] !== undefined) {
+                continue;
+            }
             if (this.hideListedCheckbox.checked && manualAddition.listed) {
                 continue;
             }
             if (searchText === "" || channelId.toLowerCase().includes(searchText) || manualAddition.name.toLowerCase().includes(searchText)) {
-                shownIds.push(channelId);
+                shownAdditions.push([channelId, manualAddition, isAutomatic]);
             }
         }
         
-        shownIds.sort((leftId, rightId) => (this.manualAdditions[rightId]?.addedAt ?? this.autoAdditions[rightId]?.addedAt ?? 0) - (this.manualAdditions[leftId]?.addedAt ?? this.autoAdditions[leftId]?.addedAt ?? 0));
+        shownAdditions.sort((leftAddition, rightAddition) => rightAddition[1].addedAt - leftAddition[1].addedAt);
         const listItems: HTMLLIElement[] = [];
-        for (const channelId of shownIds) {
-            const autoAddition = this.manualAdditions[channelId] === undefined ? this.autoAdditions[channelId] : undefined;
-            const manualAddition = this.manualAdditions[channelId] ?? autoAddition;
-            if (manualAddition === undefined) continue;
+        for (const [channelId, manualAddition, isAutomatic] of shownAdditions) {
             const channelName = manualAddition.name === "" ? this.pageTexts.MANUAL_UNNAMED : manualAddition.name;
             const nameText = document.createElement("span");
             nameText.className = "manual-name";
@@ -102,7 +102,7 @@ export class ManualAdditionsPanel {
             channelText.className = "manual-channel";
             channelText.append(nameText, idText);
 
-            if (autoAddition !== undefined) {
+            if (isAutomatic) {
                 const automaticText = document.createElement("span");
                 automaticText.className = "manual-automatic";
                 automaticText.textContent = this.pageTexts.MANUAL_AUTOMATIC;

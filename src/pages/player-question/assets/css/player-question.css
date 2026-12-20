@@ -1,21 +1,10 @@
 :root {
-    color-scheme: dark;
     font: 1.1rem system-ui, sans-serif;
 
-    --background: #0b3d6e;
-    --surface: rgba(255, 255, 255, 0.06);
-    --border: rgba(143, 211, 244, 0.35);
-    --accent: #f6d13a;
-    --accentHover: #d9b52a;
-    --text: #eaf4fb;
     --link: #8fd3f4;
 
-    --fadeDuration: 0.2s;
     --fadeDelay: 0.02s;
     --iconFadeDuration: 0.4s;
-    --hoverDuration: 0.15s;
-    --pressDuration: 0.1s;
-    --springDuration: 0.14s;
 
     --wholeWidth: 64rem;
     --iconWidth: 16rem;
@@ -23,7 +12,7 @@
     --scrubX: 0.05rem;
     --scrubY: 0.2rem;
     --scrubRot: 7deg;
-
+    
     --scrubSmall: 0.5;
 }
 
@@ -89,19 +78,13 @@ a {
     color: var(--link);
 }
 
-button {
-    cursor: pointer;
-    font: inherit;
-    padding: 0.5rem 1.2rem;
-    margin-top: 0.6rem;
-    border: none;
-    border-radius: 0.4rem;
-    background-color: var(--accent);
-    color: #1b2a3a;
+#privacy-policy-link {
+    display: inline-block;
 }
 
-button:hover {
-    background-color: var(--accentHover);
+button {
+    padding: 0.5rem 1.2rem;
+    margin-top: 0.6rem;
 }
 
 fieldset {
@@ -122,15 +105,6 @@ fieldset label {
     gap: 0.4rem;
 }
 
-input[type="checkbox"] {
-    accent-color: var(--accent);
-    width: 1rem;
-    height: 1rem;
-    margin: 0;
-    flex-shrink: 0;
-    cursor: pointer;
-}
-
 .hint {
     margin: 0.4rem 0 0;
     font-size: 0.9em;
@@ -143,10 +117,9 @@ input[type="checkbox"] {
     }
 }
 
-/* animations */
 @media (prefers-reduced-motion: no-preference) {
     .input > * {
-        animation: fade-up var(--fadeDuration) ease-out backwards;
+        animation: fade-in var(--fadeDuration) ease-out backwards;
     }
 
     .input > :nth-child(2) {
@@ -169,46 +142,12 @@ input[type="checkbox"] {
         animation: fade-in var(--iconFadeDuration) ease-out backwards;
     }
 
-    button {
-        transition: background-color var(--hoverDuration) ease, transform var(--pressDuration) ease;
+    #privacy-policy-link {
+        transition: transform var(--springDuration) var(--springCurve);
     }
 
-    input[type="checkbox"] {
-        transition: transform var(--springDuration) cubic-bezier(0.3, 1.6, 0.6, 1);
-    }
-
-    input[type="checkbox"]:active {
-        transform: scale(0.82);
-    }
-
-    button:hover:not(:disabled) {
-        transform: translateY(-0.05rem);
-    }
-
-    button:active:not(:disabled) {
-        transform: translateY(0.05rem) scale(0.98);
-    }
-}
-
-@keyframes fade-up {
-    from {
-        opacity: 0;
-        transform: translateY(0.5rem);
-    }
-
-    to {
-        opacity: 1;
-        transform: none;
-    }
-}
-
-@keyframes fade-in {
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
+    #privacy-policy-link:active {
+        transform: scale(var(--scaleDownSize));
     }
 }
 

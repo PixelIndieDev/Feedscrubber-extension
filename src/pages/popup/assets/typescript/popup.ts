@@ -19,13 +19,14 @@ const storage = new StorageAccessor();
 const userLocales = [...navigator.languages];
 const pageTexts = PageTextHelper.pickTexts(userLocales);
 const runtime = new RuntimeAccessor();
+const settingsLoading = new SettingsSaving(storage).loadSettings();
 const listStatus = document.getElementById("list-status") as HTMLElement;
 const listError = document.getElementById("list-error") as HTMLElement;
 const syncListButton = document.getElementById("sync-list") as HTMLButtonElement;
 const syncResult = document.getElementById("sync-result") as HTMLElement;
 
 async function renderModeOptions(): Promise<void> {
-    const currentMode = (await new SettingsSaving(storage).loadSettings()).mode;
+    const currentMode = (await settingsLoading).mode;
     const modeOptions = document.getElementById("mode-options") as HTMLElement;
     for (const mode of [StrictnessMode.STRICT, StrictnessMode.BALANCED, StrictnessMode.RELAXED]) {
         const radio = document.createElement("input");
@@ -43,7 +44,7 @@ async function renderModeOptions(): Promise<void> {
 }
 
 async function renderFeedbackOption(): Promise<void> {
-    const feedbackEnabled = (await new SettingsSaving(storage).loadSettings()).feedbackEnabled;
+    const feedbackEnabled = (await settingsLoading).feedbackEnabled;
     const feedbackCheckbox = document.getElementById("feedback-enabled") as HTMLInputElement;
     feedbackCheckbox.checked = feedbackEnabled;
     renderFlavorText(feedbackEnabled);
@@ -55,7 +56,7 @@ async function renderFeedbackOption(): Promise<void> {
 }
 
 async function renderAiDetectionOptions(): Promise<void> {
-    const settings = await new SettingsSaving(storage).loadSettings();
+    const settings = await settingsLoading;
     const aiDetectionCheckbox = document.getElementById("ai-detection-enabled") as HTMLInputElement;
     const autoBlockCheckbox = document.getElementById("auto-block-enabled") as HTMLInputElement;
     aiDetectionCheckbox.checked = settings.aiDetectionEnabled;
@@ -141,4 +142,4 @@ AsyncFailureHelper.runSafely(renderFeedbackOption(), "renderFeedbackOption");
 AsyncFailureHelper.runSafely(renderAiDetectionOptions(), "renderAiDetectionOptions");
 AsyncFailureHelper.runSafely(renderListStatus(), "renderListStatus");
 AsyncFailureHelper.runSafely(renderFeedbackStatus(), "renderFeedbackStatus");
-new ManualAdditionsPanel(storage, runtime, new PermissionsAccessor()).start();
+new ManualAdditionsPanel(storage, runtime, new PermissionsAccessor(), pageTexts).start();

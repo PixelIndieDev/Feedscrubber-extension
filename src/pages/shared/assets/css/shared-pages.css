@@ -1,0 +1,77 @@
+:root {
+    color-scheme: dark;
+
+    --background: #0b3d6e;
+    --surface: rgba(255, 255, 255, 0.06);
+    --border: rgba(143, 211, 244, 0.35);
+    --accent: #f6d13a;
+    --accentHover: #d9b52a;
+    --text: #eaf4fb;
+
+    --fadeDuration: 0.2s;
+    --hoverDuration: 0.15s;
+    --springDuration: 0.14s;
+    --springCurve: cubic-bezier(0.3, 1.25, 0.6, 1);
+
+    --scaleDownSize: 0.95;
+    --scaleDownSizeWide: calc(var(--scaleDownSize) * 1.04);
+    --scaleDownSizeSmall: calc(var(--scaleDownSize) * 0.988);
+}
+
+input[type="radio"],
+input[type="checkbox"] {
+    accent-color: var(--accent);
+    width: 1rem;
+    height: 1rem;
+    margin: 0;
+    flex-shrink: 0;
+    cursor: pointer;
+}
+
+input[type="radio"]:hover,
+input[type="checkbox"]:hover {
+    accent-color: var(--accentHover);
+}
+
+button {
+    cursor: pointer;
+    font: inherit;
+    border: none;
+    border-radius: 0.4rem;
+    background-color: var(--accent);
+    color: #1b2a3a;
+}
+
+button:hover:not(:disabled) {
+    background-color: var(--accentHover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    input[type="checkbox"],
+    input[type="radio"] {
+        transition: transform var(--springDuration) var(--springCurve);
+    }
+
+    input[type="checkbox"]:active,
+    input[type="radio"]:active {
+        transform: scale(var(--scaleDownSizeSmall));
+    }
+
+    button {
+        transition: background-color var(--hoverDuration) ease, transform var(--springDuration) var(--springCurve), opacity var(--hoverDuration) ease;
+    }
+
+    button:active:not(:disabled) {
+        transform: scale(var(--scaleDownSize));
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
