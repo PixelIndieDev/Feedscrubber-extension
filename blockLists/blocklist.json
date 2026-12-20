@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-20T12:51:39Z",
+  "generatedAt": "2026-12-20T15:10:16Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -112825,6 +112825,8 @@
     {"id":"UCkxeX43PTbt7rnXwmHRKs0Q","usrn":"@LuvariBeats","conf":94},
     {"id":"UChIblnnJmgRFznjwQKWDPoA","usrn":"@LaveenBeats","conf":94},
     {"id":"UChorBpyzjyXjSdF-DcOKsqw","usrn":"@miloxbeats","conf":88},
-    {"id":"UCZyQPOjMNyaPqALSsXVQo-Q","usrn":"@bydrewsound","conf":85}
+    {"id":"UCZyQPOjMNyaPqALSsXVQo-Q","usrn":"@bydrewsound","conf":85},
+    {"id":"UCDMDrmWNNtkr_Y7xAycEd4g","usrn":"@souljazzmusic28","conf":67},
+    {"id":"UC3tdLR4Qw7s-ZA7b13Il3jQ","usrn":"@Heavenlysymphony-r3f","conf":75}
   ]
 }
