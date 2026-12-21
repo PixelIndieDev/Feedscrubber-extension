@@ -32,7 +32,7 @@ export class PageTextKoreanConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `차단한 채널(${additionCount})`;
     static readonly MANUAL_TITLE = "차단한 채널";
     static readonly MANUAL_BACK = "뒤로";
-    static readonly MANUAL_HINT = "동영상, Shorts 또는 노래의 점 3개 메뉴에서 'Feedscrubber로 이 채널 차단'을 선택해 채널을 추가하거나, 자동 AI 감지가 추가하도록 하세요. 추가한 채널은 모든 모드에서 차단됩니다. 취소선이 그어진 채널은 현재 차단 목록에 있습니다. 삭제한 채널은 다시 자동으로 감지되지 않습니다. 이 메뉴 옵션은 시크릿 창에는 표시되지 않습니다.";
+    static readonly MANUAL_HINT = "동영상, Shorts 또는 노래의 점 3개 메뉴에서 'Feedscrubber로 이 채널 차단'을 선택해 채널을 추가하거나, 자동 AI 감지가 추가하도록 하세요. 직접 추가한 채널은 모든 모드에서, 감지된 채널은 표시된 모드와 더 엄격한 모드에서 차단됩니다. 취소선이 그어진 채널은 현재 차단 목록에 있습니다. 삭제한 채널은 다시 자동으로 감지되지 않습니다. 이 메뉴 옵션은 시크릿 창에는 표시되지 않습니다.";
     static readonly MANUAL_LIST_LEGEND = "차단한 채널";
     static readonly MANUAL_SEARCH_LABEL = "검색";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "채널 이름 또는 ID";
@@ -46,10 +46,10 @@ export class PageTextKoreanConstants {
     static readonly SHARE_LEGEND = "차단 목록 개선에 참여하기";
     static readonly SHARE_SWITCH_LABEL = "차단한 채널을 Feedscrubber와 공유";
     static readonly SHARE_SWITCH_HINT = "기본적으로 꺼져 있습니다. 하루에 한 번 정도, 새로 차단한 채널(직접 추가했거나 자동으로 감지된 채널) 중 차단 목록에 없는 채널의 ID가 확인을 위해 Feedscrubber 서버로 전송됩니다. 그 밖의 정보는 전송되지 않습니다.";
-    static readonly MANUAL_AUTOMATIC = "자동으로 감지됨";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "자동 감지" : `자동 감지 - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "자동 AI 감지";
     static readonly AI_DETECTION_SWITCH_LABEL = "아직 차단 목록에 없는, AI로 만든 것이 확실한 동영상, Shorts, 노래 숨기기";
-    static readonly AI_DETECTION_SWITCH_HINT = "기본적으로 켜져 있습니다. 브라우저 안에서 작동하며 YouTube에 표시되는 정보만 사용합니다. YouTube 자체 AI 라벨, 또는 제목과 채널 이름에 있는 분명한 단서(예: 'AI 생성' 또는 '#aiart')입니다.";
+    static readonly AI_DETECTION_SWITCH_HINT = "기본적으로 켜져 있습니다. 브라우저 안에서 작동하며 YouTube에 표시되는 정보만 사용합니다. YouTube 자체 AI 라벨, 또는 제목과 채널 이름에 있는 분명한 단서(예: 'AI 생성' 또는 '#aiart')입니다. 모드 설정을 따릅니다. 엄격은 더 많이, 완화는 가장 분명한 경우만 찾습니다.";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "감지한 채널을 Feedscrubber로 차단";
     static readonly AUTO_BLOCK_SWITCH_HINT = "기본적으로 켜져 있습니다. '차단한 채널'에 표시되며 거기서 삭제할 수 있습니다. 시크릿 창에서는 아무것도 저장되지 않습니다.";
 

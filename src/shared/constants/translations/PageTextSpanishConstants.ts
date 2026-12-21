@@ -32,7 +32,7 @@ export class PageTextSpanishConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Canales bloqueados (${additionCount})`;
     static readonly MANUAL_TITLE = "Canales bloqueados";
     static readonly MANUAL_BACK = "Atrás";
-    static readonly MANUAL_HINT = "Añade canales con «Bloquear este canal con Feedscrubber» en el menú de tres puntos de un video, Short o canción, o deja que la detección automática de IA los añada. Se bloquean en todos los modos. Los tachados ya están en la lista de bloqueo. Un canal que quites nunca vuelve a encontrarse automáticamente. La opción del menú no aparece en las ventanas privadas.";
+    static readonly MANUAL_HINT = "Añade canales con «Bloquear este canal con Feedscrubber» en el menú de tres puntos de un video, Short o canción, o deja que la detección automática de IA los añada. Los que añades se bloquean en todos los modos, los encontrados en el modo indicado y los más estrictos. Los tachados ya están en la lista de bloqueo. Un canal que quites nunca vuelve a encontrarse automáticamente. La opción del menú no aparece en las ventanas privadas.";
     static readonly MANUAL_LIST_LEGEND = "Tus canales bloqueados";
     static readonly MANUAL_SEARCH_LABEL = "Buscar";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Nombre o ID del canal";
@@ -46,10 +46,10 @@ export class PageTextSpanishConstants {
     static readonly SHARE_LEGEND = "Ayuda a mejorar la lista de bloqueo";
     static readonly SHARE_SWITCH_LABEL = "Compartir mis canales bloqueados con Feedscrubber";
     static readonly SHARE_SWITCH_HINT = "Desactivado de forma predeterminada. Aproximadamente una vez al día, los ID de los nuevos canales bloqueados (añadidos por ti o encontrados automáticamente) que no están en la lista de bloqueo se envían al servidor de Feedscrubber para comprobarlos. No se envía nada más.";
-    static readonly MANUAL_AUTOMATIC = "Encontrado automáticamente";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Detección automática" : `Detección automática - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "Detección automática de IA";
     static readonly AI_DETECTION_SWITCH_LABEL = "Ocultar videos, Shorts y canciones hechos con IA de forma muy evidente que aún no están en la lista de bloqueo";
-    static readonly AI_DETECTION_SWITCH_HINT = "Activado de forma predeterminada. Funciona en tu navegador y solo usa lo que muestra YouTube: la etiqueta de IA propia de YouTube, o señales claras en el título y el nombre del canal, como «generado por IA» o «#aiart».";
+    static readonly AI_DETECTION_SWITCH_HINT = "Activado de forma predeterminada. Funciona en tu navegador y solo usa lo que muestra YouTube: la etiqueta de IA propia de YouTube, o señales claras en el título y el nombre del canal, como «generado por IA» o «#aiart». Sigue el modo: Estricto encuentra más, Flexible solo los casos más claros.";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "Bloquear con Feedscrubber los canales que encuentre";
     static readonly AUTO_BLOCK_SWITCH_HINT = "Activado de forma predeterminada. Aparecen en Canales bloqueados, donde puedes quitarlos. En las ventanas privadas no se guarda nada.";
 

@@ -32,7 +32,7 @@ export class PageTextGermanConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Blockierte Kanäle (${additionCount})`;
     static readonly MANUAL_TITLE = "Blockierte Kanäle";
     static readonly MANUAL_BACK = "Zurück";
-    static readonly MANUAL_HINT = "Füge Kanäle mit \"Diesen Kanal mit Feedscrubber blockieren\" im Drei-Punkte-Menü eines Videos, Shorts oder Songs hinzu, oder lass die automatische KI-Erkennung sie hinzufügen. Sie werden in jedem Modus blockiert. Durchgestrichene Kanäle stehen jetzt auf der Sperrliste. Ein Kanal, den du entfernst, wird nie wieder automatisch gefunden. In privaten Fenstern wird die Menüoption nicht angezeigt.";
+    static readonly MANUAL_HINT = "Füge Kanäle mit \"Diesen Kanal mit Feedscrubber blockieren\" im Drei-Punkte-Menü eines Videos, Shorts oder Songs hinzu, oder lass die automatische KI-Erkennung sie hinzufügen. Selbst hinzugefügte werden in jedem Modus blockiert, gefundene im angezeigten und strengeren Modus. Durchgestrichene Kanäle stehen jetzt auf der Sperrliste. Ein Kanal, den du entfernst, wird nie wieder automatisch gefunden. In privaten Fenstern wird die Menüoption nicht angezeigt.";
     static readonly MANUAL_LIST_LEGEND = "Deine blockierten Kanäle";
     static readonly MANUAL_SEARCH_LABEL = "Suchen";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Kanalname oder ID";
@@ -46,10 +46,10 @@ export class PageTextGermanConstants {
     static readonly SHARE_LEGEND = "Hilf bei der Sperrliste mit";
     static readonly SHARE_SWITCH_LABEL = "Meine blockierten Kanäle mit Feedscrubber teilen";
     static readonly SHARE_SWITCH_HINT = "Standardmäßig aus. Etwa einmal am Tag werden die IDs neuer blockierter Kanäle (von dir hinzugefügt oder automatisch gefunden), die nicht auf der Sperrliste stehen, zur Prüfung an den Server von Feedscrubber gesendet. Sonst wird nichts gesendet.";
-    static readonly MANUAL_AUTOMATIC = "Automatisch gefunden";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Automatische Erkennung" : `Automatische Erkennung - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "Automatische KI-Erkennung";
     static readonly AI_DETECTION_SWITCH_LABEL = "Sehr offensichtliche KI-Videos, Shorts und Songs ausblenden, die noch nicht auf der Sperrliste stehen";
-    static readonly AI_DETECTION_SWITCH_HINT = "Standardmäßig an. Läuft in deinem Browser und nutzt nur, was YouTube anzeigt: YouTubes eigenes KI-Label oder klare Zeichen in Titel und Kanalname, etwa \"KI generiert\" oder \"#aiart\".";
+    static readonly AI_DETECTION_SWITCH_HINT = "Standardmäßig an. Läuft in deinem Browser und nutzt nur, was YouTube anzeigt: YouTubes eigenes KI-Label oder klare Zeichen in Titel und Kanalname, etwa \"KI generiert\" oder \"#aiart\". Folgt dem Modus: Streng findet mehr, Entspannt nur die eindeutigsten Fälle.";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "Gefundene Kanäle mit Feedscrubber blockieren";
     static readonly AUTO_BLOCK_SWITCH_HINT = "Standardmäßig an. Sie erscheinen unter Blockierte Kanäle, wo du sie entfernen kannst. In privaten Fenstern wird nichts gespeichert.";
 

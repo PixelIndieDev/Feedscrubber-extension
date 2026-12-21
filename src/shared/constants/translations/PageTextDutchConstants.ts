@@ -32,7 +32,7 @@ export class PageTextDutchConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Geblokkeerde kanalen (${additionCount})`;
     static readonly MANUAL_TITLE = "Geblokkeerde kanalen";
     static readonly MANUAL_BACK = "Terug";
-    static readonly MANUAL_HINT = "Voeg kanalen toe met \"Dit kanaal blokkeren met Feedscrubber\" in het menu met de drie puntjes van een video, Short of nummer, of laat de automatische AI-herkenning ze toevoegen. Ze worden in elke modus geblokkeerd. Doorgestreepte kanalen staan nu op de blokkeerlijst. Een kanaal dat je verwijdert, wordt nooit meer automatisch gevonden. In privévensters wordt die menuoptie niet getoond.";
+    static readonly MANUAL_HINT = "Voeg kanalen toe met \"Dit kanaal blokkeren met Feedscrubber\" in het menu met de drie puntjes van een video, Short of nummer, of laat de automatische AI-herkenning ze toevoegen. Zelf toegevoegde kanalen worden in elke modus geblokkeerd, gevonden kanalen in de getoonde modus en strengere modi. Doorgestreepte kanalen staan nu op de blokkeerlijst. Een kanaal dat je verwijdert, wordt nooit meer automatisch gevonden. In privévensters wordt die menuoptie niet getoond.";
     static readonly MANUAL_LIST_LEGEND = "Jouw geblokkeerde kanalen";
     static readonly MANUAL_SEARCH_LABEL = "Zoeken";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Kanaalnaam of ID";
@@ -46,10 +46,10 @@ export class PageTextDutchConstants {
     static readonly SHARE_LEGEND = "Help mee aan de blokkeerlijst";
     static readonly SHARE_SWITCH_LABEL = "Mijn geblokkeerde kanalen delen met Feedscrubber";
     static readonly SHARE_SWITCH_HINT = "Standaard uit. Ongeveer één keer per dag worden de ID's van nieuwe geblokkeerde kanalen (door jou toegevoegd of automatisch gevonden) die niet op de blokkeerlijst staan naar de server van Feedscrubber gestuurd om te worden gecontroleerd. Verder wordt er niets verstuurd.";
-    static readonly MANUAL_AUTOMATIC = "Automatisch gevonden";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Automatische detectie" : `Automatische detectie - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "Automatische AI-herkenning";
     static readonly AI_DETECTION_SWITCH_LABEL = "Overduidelijke AI-video's, Shorts en nummers verbergen die nog niet op de blokkeerlijst staan";
-    static readonly AI_DETECTION_SWITCH_HINT = "Standaard aan. Werkt in je browser en gebruikt alleen wat YouTube laat zien: het eigen label \"Gemaakt met AI\" van YouTube, of duidelijke tekenen in de titel en kanaalnaam, zoals \"AI gegenereerd\" of \"#aiart\".";
+    static readonly AI_DETECTION_SWITCH_HINT = "Standaard aan. Werkt in je browser en gebruikt alleen wat YouTube laat zien: het eigen label \"Gemaakt met AI\" van YouTube, of duidelijke tekenen in de titel en kanaalnaam, zoals \"AI gegenereerd\" of \"#aiart\". Volgt de modus: Streng vindt meer, Soepel alleen de duidelijkste gevallen.";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "De gevonden kanalen blokkeren met Feedscrubber";
     static readonly AUTO_BLOCK_SWITCH_HINT = "Standaard aan. Ze verschijnen onder Geblokkeerde kanalen, waar je ze kunt verwijderen. In privévensters wordt niets opgeslagen.";
 

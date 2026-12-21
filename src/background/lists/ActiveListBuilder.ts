@@ -42,7 +42,9 @@ export class ActiveListBuilder {
         for (const manualId of Object.keys((storedList[StorageKeyConstants.MANUAL_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {})) {
             extraConfidences.set(manualId, ListFormatConstants.MAX_CONFIDENCE);
         }
-        for (const autoId of Object.keys((storedList[StorageKeyConstants.AUTO_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {})) extraConfidences.set(autoId, ListFormatConstants.MAX_CONFIDENCE);
+        for (const [autoId, autoAddition] of Object.entries((storedList[StorageKeyConstants.AUTO_ADDITIONS] as Record<string, ManualChannelAddition> | undefined) ?? {})) {
+            extraConfidences.set(autoId, autoAddition.foundInMode === undefined ? ListFormatConstants.MAX_CONFIDENCE : ListFormatConstants.MIN_CONFIDENCE_BY_MODE[autoAddition.foundInMode]);
+        }
         const extraIds = [...extraConfidences.keys()].sort();
         let extraIndex = 0;
         let activeChannels = "";

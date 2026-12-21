@@ -4,6 +4,7 @@ import { ChannelIdHashIndex } from "../../shared/ChannelIdHashIndex";
 import { ListFormatConstants } from "../../shared/constants/ListFormatConstants";
 import { ManualAdditionConstants } from "../../shared/constants/ManualAdditionConstants";
 import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
+import type { StrictnessMode } from "../../shared/enums/StrictnessModeEnum";
 import type { SettingsSaving } from "../../shared/settings/SettingsSaving";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
 import type { ManualChannelAddition } from "../../shared/structs/ManualChannelAdditionStruct";
@@ -52,7 +53,7 @@ export class ManualAdditionSaving {
         return added;
     }
 
-    async addAutomaticChannel(target: MenuChannelTarget): Promise<boolean> {
+    async addAutomaticChannel(target: MenuChannelTarget, foundInMode: StrictnessMode): Promise<boolean> {
         const storedValues = await this.storage.getValues([StorageKeyConstants.MANUAL_ADDITIONS, StorageKeyConstants.AUTO_DISMISSED]);
         const settings = await this.settingsSaving.loadSettings();
         if (!settings.aiDetectionEnabled || !settings.autoBlockDetected || (storedValues[StorageKeyConstants.MANUAL_ADDITIONS] as Record<string, unknown> | undefined)?.[target.channelId] !== undefined || (storedValues[StorageKeyConstants.AUTO_DISMISSED] as Record<string, unknown> | undefined)?.[target.channelId] !== undefined) {
@@ -60,10 +61,13 @@ export class ManualAdditionSaving {
         }
         const listIndex = await ManualAdditionSaving.loadListIndex(this.storage);
         const added = await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.AUTO_ADDITIONS, (autoAdditions) => {
-            if (autoAdditions[target.channelId] !== undefined) {
-                return false;
+            const storedAddition = autoAdditions[target.channelId];
+            if (storedAddition !== undefined) {
+                if (storedAddition.foundInMode === undefined || storedAddition.foundInMode <= foundInMode) return false;
+                autoAdditions[target.channelId] = { ...storedAddition, foundInMode };
+                return true;
             }
-            const autoAddition: ManualChannelAddition = { name: target.name, addedAt: Date.now(), listed: listIndex.has(target.channelId), sharedAt: null };
+            const autoAddition: ManualChannelAddition = { name: target.name, addedAt: Date.now(), listed: listIndex.has(target.channelId), sharedAt: null, foundInMode };
             autoAdditions[target.channelId] = autoAddition;
             return true;
         });

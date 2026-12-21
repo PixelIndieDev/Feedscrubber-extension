@@ -42,8 +42,8 @@ const feedbackCollector = new FeedbackCollector(findingsService, itemRegistry, l
     AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(enqueueRequest), "sendToServiceWorker");
 });
 const feedbackBridge = new IsolatedFeedbackBridge();
-const aiChannelDetector = new AiChannelDetector(findingsService, itemRegistry, inPrivateWindow, (target) => {
-    const autoAdditionRequest: ExtensionRequest = { type: "autoAddition.add", target };
+const aiChannelDetector = new AiChannelDetector(findingsService, itemRegistry, inPrivateWindow, (target, foundInMode) => {
+    const autoAdditionRequest: ExtensionRequest = { type: "autoAddition.add", target, mode: foundInMode };
     AsyncFailureHelper.runSafely(runtime.sendToServiceWorker(autoAdditionRequest), "sendToServiceWorker");
 });
 let withheldFindingsLogged = false;
@@ -69,7 +69,7 @@ function recheckAfterDetectionChange(): void {
 
 async function reloadAiDetectionSettings(): Promise<void> {
     const settings = await new SettingsSaving(storage).loadSettings();
-    if (aiChannelDetector.applySettings(settings.aiDetectionEnabled, settings.autoBlockDetected)) recheckAfterDetectionChange();
+    if (aiChannelDetector.applySettings(settings.aiDetectionEnabled, settings.autoBlockDetected, settings.mode)) recheckAfterDetectionChange();
 }
 
 async function reloadDismissedChannels(): Promise<void> {

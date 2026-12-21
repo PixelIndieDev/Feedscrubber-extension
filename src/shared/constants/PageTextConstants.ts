@@ -35,7 +35,7 @@ export class PageTextConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Blocked channels (${additionCount})`;
     static readonly MANUAL_TITLE: string = "Blocked channels";
     static readonly MANUAL_BACK: string = "Back";
-    static readonly MANUAL_HINT: string = "Add channels with \"Block this channel with Feedscrubber\" in the three-dot menu of a video, Short or song, or let the automatic AI detection add them. They are blocked in every mode. Crossed out ones are on the blocklist now. A channel you remove is never found automatically again. The menu option is not shown in private windows.";
+    static readonly MANUAL_HINT: string = "Add channels with \"Block this channel with Feedscrubber\" in the three-dot menu of a video, Short or song, or let the automatic AI detection add them. Ones you add are blocked in every mode, found ones in the mode shown and stricter modes. Crossed out ones are on the blocklist now. A channel you remove is never found automatically again. The menu option is not shown in private windows.";
     static readonly MANUAL_LIST_LEGEND: string = "Your blocked channels";
     static readonly MANUAL_SEARCH_LABEL: string = "Search";
     static readonly MANUAL_SEARCH_PLACEHOLDER: string = "Channel name or ID";
@@ -49,10 +49,10 @@ export class PageTextConstants {
     static readonly SHARE_LEGEND: string = "Help the blocklist";
     static readonly SHARE_SWITCH_LABEL: string = "Share my blocked channels with Feedscrubber";
     static readonly SHARE_SWITCH_HINT: string = "Off by default. About once a day, the IDs of new blocked channels (added by you or found automatically) that are not on the blocklist are sent to Feedscrubber's server to be checked. Nothing else is sent.";
-    static readonly MANUAL_AUTOMATIC: string = "Found automatically";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Automatic detection" : `Automatic detection - ${modeName}`;
     static readonly AI_DETECTION_LEGEND: string = "Automatic AI detection";
     static readonly AI_DETECTION_SWITCH_LABEL: string = "Hide very obvious AI videos, Shorts and songs that are not on the blocklist yet";
-    static readonly AI_DETECTION_SWITCH_HINT: string = "On by default. Runs in your browser, using only what YouTube shows: its own \"Made with AI\" label, or clear signs in the title and channel name, like \"AI generated\" or \"#aiart\".";
+    static readonly AI_DETECTION_SWITCH_HINT: string = "On by default. Runs in your browser, using only what YouTube shows: its own \"Made with AI\" label, or clear signs in the title and channel name, like \"AI generated\" or \"#aiart\". Follows the Mode setting: Strict finds more, Relaxed only the clearest cases.";
     static readonly AUTO_BLOCK_SWITCH_LABEL: string = "Block the channels it finds with Feedscrubber";
     static readonly AUTO_BLOCK_SWITCH_HINT: string = "On by default. They appear under Blocked channels, where you can remove them. Nothing is saved in private windows.";
 

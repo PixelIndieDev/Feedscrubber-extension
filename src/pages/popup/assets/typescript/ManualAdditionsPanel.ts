@@ -105,7 +105,7 @@ export class ManualAdditionsPanel {
             if (isAutomatic) {
                 const automaticText = document.createElement("span");
                 automaticText.className = "manual-automatic";
-                automaticText.textContent = this.pageTexts.MANUAL_AUTOMATIC;
+                automaticText.textContent = this.pageTexts.MANUAL_AUTOMATIC(manualAddition.foundInMode === undefined ? null : this.pageTexts.MODE_NAMES[manualAddition.foundInMode]);
                 channelText.append(automaticText);
             }
             const removeButton = document.createElement("button");

@@ -1,28 +1,37 @@
 import { AiDetectionConstants } from "../../shared/constants/AiDetectionConstants";
+import { StrictnessMode } from "../../shared/enums/StrictnessModeEnum";
 import type { FindingsService } from "./FindingsService";
-import { AiClueChecker } from "./helpers/AiClueChecker";
+import { AiClueChecker } from "../../shared/helpers/AiClueChecker";
 import type { ItemRegistry } from "./ItemRegistry";
 import type { ExtractedItemsMessage } from "../../shared/structs/ExtractedItemsMessageStruct";
 import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
+import type { WaitingAutoBlock } from "./structs/WaitingAutoBlockStruct";
 
 export class AiChannelDetector {
     private detectionEnabled = false;
     private autoBlockEnabled = false;
+    private detectionMode = StrictnessMode.RELAXED;
     private dismissedChannels: ReadonlySet<string> = new Set();
-    private readonly waitingAutoBlocks = new Map<string, string>();
+    private readonly waitingAutoBlocks = new Map<string, WaitingAutoBlock>();
 
-    constructor(private readonly findingsService: FindingsService, private readonly itemRegistry: ItemRegistry, private readonly inPrivateWindow: boolean, private readonly requestAutoBlock: (target: MenuChannelTarget) => void) {
+    constructor(private readonly findingsService: FindingsService, private readonly itemRegistry: ItemRegistry, private readonly inPrivateWindow: boolean, private readonly requestAutoBlock: (target: MenuChannelTarget, foundInMode: StrictnessMode) => void) {
         
     }
 
-    applySettings(detectionEnabled: boolean, autoBlockEnabled: boolean): boolean {
+    applySettings(detectionEnabled: boolean, autoBlockEnabled: boolean, detectionMode: StrictnessMode): boolean {
+        const modeLoosened = detectionMode < this.detectionMode;
         this.detectionEnabled = detectionEnabled;
         this.autoBlockEnabled = autoBlockEnabled && !this.inPrivateWindow;
+        this.detectionMode = detectionMode;
         if (!this.autoBlockEnabled) {
             this.waitingAutoBlocks.clear();
         }
-        return !detectionEnabled && this.findingsService.clearDetectedChannels();
+
+        for (const [channelId, waitingAutoBlock] of this.waitingAutoBlocks) {
+            if (waitingAutoBlock.foundInMode > detectionMode) this.waitingAutoBlocks.delete(channelId);
+        }
+        return (!detectionEnabled || modeLoosened) && this.findingsService.clearDetectedChannels();
     }
 
     setDismissedChannels(dismissedChannels: ReadonlySet<string>): boolean {
@@ -37,7 +46,7 @@ export class AiChannelDetector {
 
         let detectedNew = false;
         for (const channelId of message.aiLabelChannelIds ?? []) {
-            if (this.markDetected(channelId, this.itemRegistry.channelNameFor(channelId) ?? "")) detectedNew = true;
+            if (this.markDetected(channelId, this.itemRegistry.channelNameFor(channelId) ?? "", StrictnessMode.RELAXED)) detectedNew = true;
         }
 
         for (const item of message.items) {
@@ -46,7 +55,8 @@ export class AiChannelDetector {
                 continue;
             }
             const channelName = item.channelNames[0] ?? this.itemRegistry.channelNameFor(channelId) ?? "";
-            if (AiClueChecker.isObviousAiItem(item.title, channelName) && this.markDetected(channelId, channelName)) {
+            const foundInMode = AiClueChecker.findLowestDetectingMode(item.title, channelName);
+            if (foundInMode !== null && foundInMode <= this.detectionMode && this.markDetected(channelId, channelName, foundInMode)) {
                 detectedNew = true;
             }
         }
@@ -55,24 +65,24 @@ export class AiChannelDetector {
 
     sendWaitingAutoBlocks(subsKnown: boolean): void {
         if (!subsKnown) return;
-        for (const [channelId, channelName] of this.waitingAutoBlocks) {
-            const detectedChannel: ItemIds = { videoId: null, channelIds: [channelId], channelNames: [channelName] };
+        for (const [channelId, waitingAutoBlock] of this.waitingAutoBlocks) {
+            const detectedChannel: ItemIds = { videoId: null, channelIds: [channelId], channelNames: [waitingAutoBlock.channelName] };
             if (this.findingsService.findBlockedChannel(detectedChannel) === null) {
                 continue;
             }
-            const autoBlockTarget: MenuChannelTarget = { channelId, name: channelName };
-            this.requestAutoBlock(autoBlockTarget);
+            const autoBlockTarget: MenuChannelTarget = { channelId, name: waitingAutoBlock.channelName };
+            this.requestAutoBlock(autoBlockTarget, waitingAutoBlock.foundInMode);
         }
         this.waitingAutoBlocks.clear();
     }
 
-    private markDetected(channelId: string, channelName: string): boolean {
+    private markDetected(channelId: string, channelName: string, foundInMode: StrictnessMode): boolean {
         if (this.dismissedChannels.has(channelId) || this.findingsService.isChannelBlocked(channelId)) {
             return false;
         }
         this.findingsService.addDetectedChannel(channelId);
         if (this.autoBlockEnabled && this.waitingAutoBlocks.size < AiDetectionConstants.MAX_WAITING_AUTO_BLOCKS) {
-            this.waitingAutoBlocks.set(channelId, channelName);
+            this.waitingAutoBlocks.set(channelId, { channelName, foundInMode });
         }
         return true;
     }

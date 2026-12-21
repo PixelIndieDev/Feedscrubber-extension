@@ -32,7 +32,7 @@ export class PageTextJapaneseConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `ブロックしたチャンネル（${additionCount}）`;
     static readonly MANUAL_TITLE = "ブロックしたチャンネル";
     static readonly MANUAL_BACK = "戻る";
-    static readonly MANUAL_HINT = "動画、ショート、曲のその他メニュー（︙）にある「Feedscrubber でこのチャンネルをブロック」でチャンネルを追加するか、AI の自動検出に追加させることができます。追加したチャンネルはすべてのモードでブロックされます。取り消し線の付いたチャンネルは、現在ブロックリストに含まれています。削除したチャンネルが自動で再び検出されることはありません。このメニュー項目はシークレット ウィンドウには表示されません。";
+    static readonly MANUAL_HINT = "動画、ショート、曲のその他メニュー（︙）にある「Feedscrubber でこのチャンネルをブロック」でチャンネルを追加するか、AI の自動検出に追加させることができます。自分で追加したチャンネルはすべてのモードで、自動で検出されたチャンネルは表示されたモードとそれより厳しいモードでブロックされます。取り消し線の付いたチャンネルは、現在ブロックリストに含まれています。削除したチャンネルが自動で再び検出されることはありません。このメニュー項目はシークレット ウィンドウには表示されません。";
     static readonly MANUAL_LIST_LEGEND = "ブロックしたチャンネル";
     static readonly MANUAL_SEARCH_LABEL = "検索";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "チャンネル名または ID";
@@ -46,10 +46,10 @@ export class PageTextJapaneseConstants {
     static readonly SHARE_LEGEND = "ブロックリストの改善に協力";
     static readonly SHARE_SWITCH_LABEL = "ブロックしたチャンネルを Feedscrubber と共有する";
     static readonly SHARE_SWITCH_HINT = "初期設定ではオフです。1 日に 1 回程度、新しくブロックしたチャンネル（手動で追加したもの、または自動で検出されたもの）のうちブロックリストにないものの ID が、確認のため Feedscrubber のサーバーに送信されます。それ以外は何も送信されません。";
-    static readonly MANUAL_AUTOMATIC = "自動で検出";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "自動検出" : `自動検出 - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "AI の自動検出";
     static readonly AI_DETECTION_SWITCH_LABEL = "まだブロックリストにない、明らかに AI で作られた動画、ショート、曲を非表示にする";
-    static readonly AI_DETECTION_SWITCH_HINT = "初期設定ではオンです。ブラウザ内で動作し、YouTube に表示される情報だけを使います。YouTube 独自の AI ラベル、またはタイトルとチャンネル名にある 明確な手がかり（「AI生成」や「#aiart」など）です。";
+    static readonly AI_DETECTION_SWITCH_HINT = "初期設定ではオンです。ブラウザ内で動作し、YouTube に表示される情報だけを使います。YouTube 独自の AI ラベル、またはタイトルとチャンネル名にある 明確な手がかり（「AI生成」や「#aiart」など）です。モードに従います。厳格はより多く、緩めは最も明確なものだけを検出します。";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "検出したチャンネルを Feedscrubber でブロックする";
     static readonly AUTO_BLOCK_SWITCH_HINT = "初期設定ではオンです。「ブロックしたチャンネル」に表示され、そこで削除できます。シークレット ウィンドウでは何も保存されません。";
 

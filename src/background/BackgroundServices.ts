@@ -86,8 +86,8 @@ export class BackgroundServices {
                 return this.settingsSaving.updateSettings({ autoBlockDetected: requestFields.autoBlockDetected });
             }
 
-            if (requestFields.type === "autoAddition.add" && ManualAdditionSaving.isValidTarget(requestFields.target)) {
-                return this.manualAdditionSaving.addAutomaticChannel(requestFields.target);
+            if (requestFields.type === "autoAddition.add" && ManualAdditionSaving.isValidTarget(requestFields.target) && SettingsSaving.isStrictnessMode(requestFields.mode)) {
+                return this.manualAdditionSaving.addAutomaticChannel(requestFields.target, requestFields.mode);
             }
 
             if (requestFields.type === "manualAddition.add" && ManualAdditionSaving.isValidTarget(requestFields.target)) {

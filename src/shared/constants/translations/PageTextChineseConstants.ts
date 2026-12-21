@@ -32,7 +32,7 @@ export class PageTextChineseConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `已屏蔽的频道（${additionCount}）`;
     static readonly MANUAL_TITLE = "已屏蔽的频道";
     static readonly MANUAL_BACK = "返回";
-    static readonly MANUAL_HINT = "在视频、Shorts 或歌曲的三点菜单中选择“使用 Feedscrubber 屏蔽此频道”即可添加频道，也可以让自动 AI 识别来添加。添加的频道在所有模式下都会被屏蔽。带删除线的频道现在已在屏蔽列表中。你删除的频道不会再被自动识别。该菜单选项不会在无痕窗口中显示。";
+    static readonly MANUAL_HINT = "在视频、Shorts 或歌曲的三点菜单中选择“使用 Feedscrubber 屏蔽此频道”即可添加频道，也可以让自动 AI 识别来添加。你添加的频道在所有模式下都会被屏蔽，自动识别的频道在所显示的模式及更严格的模式下被屏蔽。带删除线的频道现在已在屏蔽列表中。你删除的频道不会再被自动识别。该菜单选项不会在无痕窗口中显示。";
     static readonly MANUAL_LIST_LEGEND = "你屏蔽的频道";
     static readonly MANUAL_SEARCH_LABEL = "搜索";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "频道名称或 ID";
@@ -46,10 +46,10 @@ export class PageTextChineseConstants {
     static readonly SHARE_LEGEND = "帮助完善屏蔽列表";
     static readonly SHARE_SWITCH_LABEL = "与 Feedscrubber 分享我屏蔽的频道";
     static readonly SHARE_SWITCH_HINT = "默认关闭。大约每天一次，新屏蔽且不在屏蔽列表中的频道（你手动添加的或自动识别的）的 ID 会被发送到 Feedscrubber 的服务器进行检查。不会发送其他任何内容。";
-    static readonly MANUAL_AUTOMATIC = "自动识别";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "自动识别" : `自动识别 - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "自动 AI 识别";
     static readonly AI_DETECTION_SWITCH_LABEL = "隐藏尚未在屏蔽列表中、明显由 AI 生成的视频、Shorts 和歌曲";
-    static readonly AI_DETECTION_SWITCH_HINT = "默认开启。在你的浏览器中运行，只使用 YouTube 显示的信息：YouTube 自己的 AI 标签，或标题和频道名称中的明确迹象，例如“AI生成”或“#aiart”。";
+    static readonly AI_DETECTION_SWITCH_HINT = "默认开启。在你的浏览器中运行，只使用 YouTube 显示的信息：YouTube 自己的 AI 标签，或标题和频道名称中的明确迹象，例如“AI生成”或“#aiart”。遵循模式设置：严格会找到更多，宽松只找最明确的。";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "使用 Feedscrubber 屏蔽识别出的频道";
     static readonly AUTO_BLOCK_SWITCH_HINT = "默认开启。它们会显示在“已屏蔽的频道”中，你可以在那里删除。无痕窗口中不会保存任何内容。";
 

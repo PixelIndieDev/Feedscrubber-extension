@@ -32,7 +32,7 @@ export class PageTextFrenchConstants {
     static readonly MANUAL_TOGGLE = (additionCount: number): string => `Chaînes bloquées (${additionCount})`;
     static readonly MANUAL_TITLE = "Chaînes bloquées";
     static readonly MANUAL_BACK = "Retour";
-    static readonly MANUAL_HINT = "Ajoutez des chaînes avec « Bloquer cette chaîne avec Feedscrubber » dans le menu à trois points d'une vidéo, d'un Short ou d'un titre, ou laissez la détection automatique de l'IA les ajouter. Elles sont bloquées dans tous les modes. Les chaînes barrées sont désormais dans la liste de blocage. Une chaîne que vous retirez n'est plus jamais trouvée automatiquement. L'option de menu n'apparaît pas dans les fenêtres de navigation privée.";
+    static readonly MANUAL_HINT = "Ajoutez des chaînes avec « Bloquer cette chaîne avec Feedscrubber » dans le menu à trois points d'une vidéo, d'un Short ou d'un titre, ou laissez la détection automatique de l'IA les ajouter. Celles que vous ajoutez sont bloquées dans tous les modes, celles trouvées dans le mode indiqué et les modes plus stricts. Les chaînes barrées sont désormais dans la liste de blocage. Une chaîne que vous retirez n'est plus jamais trouvée automatiquement. L'option de menu n'apparaît pas dans les fenêtres de navigation privée.";
     static readonly MANUAL_LIST_LEGEND = "Vos chaînes bloquées";
     static readonly MANUAL_SEARCH_LABEL = "Rechercher";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Nom ou ID de la chaîne";
@@ -46,10 +46,10 @@ export class PageTextFrenchConstants {
     static readonly SHARE_LEGEND = "Contribuer à la liste de blocage";
     static readonly SHARE_SWITCH_LABEL = "Partager mes chaînes bloquées avec Feedscrubber";
     static readonly SHARE_SWITCH_HINT = "Désactivé par défaut. Environ une fois par jour, les ID des nouvelles chaînes bloquées (ajoutées par vous ou trouvées automatiquement) absentes de la liste de blocage sont envoyés au serveur de Feedscrubber pour être vérifiés. Rien d'autre n'est envoyé.";
-    static readonly MANUAL_AUTOMATIC = "Trouvée automatiquement";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Détection automatique" : `Détection automatique - ${modeName}`;
     static readonly AI_DETECTION_LEGEND = "Détection automatique de l'IA";
     static readonly AI_DETECTION_SWITCH_LABEL = "Masquer les vidéos, Shorts et titres très clairement générés par IA qui ne sont pas encore dans la liste de blocage";
-    static readonly AI_DETECTION_SWITCH_HINT = "Activé par défaut. Fonctionne dans votre navigateur et n'utilise que ce que YouTube affiche : le propre label IA de YouTube, ou des signes clairs dans le titre et le nom de la chaîne, comme « généré par IA » ou « #aiart ».";
+    static readonly AI_DETECTION_SWITCH_HINT = "Activé par défaut. Fonctionne dans votre navigateur et n'utilise que ce que YouTube affiche : le propre label IA de YouTube, ou des signes clairs dans le titre et le nom de la chaîne, comme « généré par IA » ou « #aiart ». Suit le mode : Strict en trouve plus, Souple seulement les cas les plus clairs.";
     static readonly AUTO_BLOCK_SWITCH_LABEL = "Bloquer les chaînes trouvées avec Feedscrubber";
     static readonly AUTO_BLOCK_SWITCH_HINT = "Activé par défaut. Elles apparaissent dans Chaînes bloquées, où vous pouvez les retirer. Rien n'est enregistré dans les fenêtres de navigation privée.";
 
