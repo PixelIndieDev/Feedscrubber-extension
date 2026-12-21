@@ -23,6 +23,7 @@ AI had access to a whole repository of context containing documentation, example
 7. **Wording improvements:** AI assisted me with writing some of the text in parts of markdown documents. I'm not the best with words and tend to sometimes create illogical sentences that are hard to understand. AI assisted me with suggestions on how to improve the sentences.
 8. **Github issue templates:** AI wrote the issue templates this repository uses.
 9. **Language translations:** AI wrote the translations. I checked them for so far I could.
+10. **Automated Youtube video title detection "research":** AI was used to search through various AI channels (70.000+) and various verified human channels (1000+) for patterns in the titles, topic, etc. The results are used for the extension automatic detection and my PiggyBot.
 
 ## What AI tools where not used for
 - AI did not plan out the extension on its own.
