@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.4.1
+- Improved the automatic AI detection
+    - It now follows the strictness setting
+    - Improved AI detection in different languages
+    - Reduced false positives
+- The popup menu now shows channels you blocked that are not on the list separately, like "Blocking 100400 + 3 of 100400 listed channels."
+- Made the extension animations more subtle
+- Fixed an issue where the text in the popup menu at the bottom briefly flashed brighter after switching back from the 'Blocked channels' menu
+- Fixed a channel showing twice in 'Blocked channels' when it was both added manually and found automatically
+- Fixed a double period at the end of the list status text in Korean
+
 ## 1.4.0
 - Added automatic AI detection (on by default)
     - Hides very obvious AI videos, shorts and songs that are not on the blocklist yet, using only what YouTube shows: YouTube's own "Made with AI" label, or clear signs in the title and channel name, like "AI generated" or "#aiart" (videos about AI, like AI news and tutorials, are left alone in most cases)
