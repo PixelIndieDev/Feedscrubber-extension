@@ -97,12 +97,14 @@ if (missingIcons.length === 0) {
     }
 }
 
-for (const pageName of pageNames) {
+for (const pageName of [...pageNames, "shared"]) {
     const pageFolder = join(extensionRoot, "src/pages", pageName);
-    await copyFile(join(pageFolder, `${pageName}.html`), join(outdir, `${pageName}.html`));
+    if (pageName !== "shared") await copyFile(join(pageFolder, `${pageName}.html`), join(outdir, `${pageName}.html`));
+
     for (const assetEntry of await readdir(join(pageFolder, "assets"), { recursive: true, withFileTypes: true })) {
         const assetPath = relative(pageFolder, join(assetEntry.parentPath, assetEntry.name));
         if (!assetEntry.isFile() || assetPath.split(sep)[1] === "typescript") continue;
+        if (!devBuild && assetEntry.name.includes("-dev.")) continue;
 
         if (existsSync(join(outdir, assetPath))) {
             console.error(`two pages have the asset ${assetPath}, give one of them another name`);
@@ -114,7 +116,7 @@ for (const pageName of pageNames) {
 }
 if (devBuild) {
     const popupPage = await readFile(join(outdir, "popup.html"), "utf8");
-    await writeFile(join(outdir, "popup.html"), popupPage.replace('<script src="assets/typescript/popup.js"></script>', '<script src="assets/typescript/popup.js"></script>\n  <script src="assets/typescript/popup-dev.js"></script>'));
+    await writeFile(join(outdir, "popup.html"), popupPage.replace('<script src="assets/typescript/popup.js"></script>', '<script src="assets/typescript/popup.js"></script>\n  <script src="assets/typescript/popup-dev.js"></script>').replace('<link rel="stylesheet" href="assets/css/popup.css">', '<link rel="stylesheet" href="assets/css/popup.css">\n  <link rel="stylesheet" href="assets/css/popup-dev.css">'));
 }
 if (remoteListUrl === null) {
     await copyFile(resolve(listSource), join(outdir, "blocklist.json"));
