@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-21T11:08:48Z",
+  "generatedAt": "2026-12-21T11:33:09Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -115295,6 +115295,11 @@
     {"id":"UCP2YbgEsdc8vVWyLSuy0-_w","usrn":"@WhiskeyBluesLounge-q7q","conf":100},
     {"id":"UCPnxSqhbiJG4chvUMw8lvJA","usrn":"@SoulfulChristmasPraise","conf":99},
     {"id":"UCFdskXqEfiNOWjkkm2pgxeg","usrn":"@SacredGospelRB","conf":75},
-    {"id":"UCvA8fyi9MJB_nOdaPm0RP5w","usrn":"@CandyCaneMelodies","conf":85}
+    {"id":"UCvA8fyi9MJB_nOdaPm0RP5w","usrn":"@CandyCaneMelodies","conf":85},
+    {"id":"UCSvepS7lTb440pCFr0FMzjw","usrn":"@MOONOVERMIAMI","conf":73},
+    {"id":"UC3RMdrQtndjSGJsVR4_gL6A","usrn":"@DuartePerformance","conf":73},
+    {"id":"UC46T_xkW3gU3DJdmSd_njHA","usrn":"@ApostleDamilolaDada","conf":73},
+    {"id":"UCR7LrCCiQM-LotC-Njms3xA","usrn":"@TAGLanhamMD","conf":85},
+    {"id":"UCbdfSKg6fb4lVSCrXEmA-oQ","usrn":"@melca_sobralbikeindoor","conf":75}
   ]
 }
