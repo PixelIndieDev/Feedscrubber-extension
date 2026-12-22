@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T14:04:21Z",
+  "generatedAt": "2026-12-22T14:24:38Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -116375,6 +116375,12 @@
     {"id":"UCiviw8HUymMFwqu9LisWu-Q","usrn":"@JawlatunaFiUAE","conf":73},
     {"id":"UCgJTBomDsEvS3dYe1aruZWw","usrn":"@LucieCalisthenics","conf":85},
     {"id":"UCW8Biq5ZMLiHD9c1lMlqCvA","usrn":"@LBhomeworkout","conf":85},
-    {"id":"UCHEPcLssq1VP_1hzh_V7BFg","usrn":"@ajmfitness3","conf":73}
+    {"id":"UCHEPcLssq1VP_1hzh_V7BFg","usrn":"@ajmfitness3","conf":73},
+    {"id":"UCVGYXzMCXsvQZtHRLeCG8jA","usrn":"@UFGators","conf":73},
+    {"id":"UC-xHAZGRUs9rKCiQ3xau5Gw","usrn":"@WarTide_Podcast","conf":79},
+    {"id":"UC_khbgasHiiwUxPHOMfbR0A","usrn":"@PigskinFrenzy","conf":73},
+    {"id":"UCZ7Q6z8j_WCmwsarbLpl0Ag","usrn":"@SidShirtYapping","conf":85},
+    {"id":"UCyd5DJrc__eR0mRfFwci96A","usrn":"@JusticeFiles-t3c","conf":60},
+    {"id":"UCQx8OvFlu5mSq8vy1N1XQOA","usrn":"@AllenJacksonMinistry-t6w","conf":75}
   ]
 }
