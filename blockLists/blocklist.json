@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-22T12:02:21Z",
+  "generatedAt": "2026-12-22T13:03:20Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -116326,6 +116326,26 @@
     {"id":"UC99o1p0n_2skTBds-rwWdyA","usrn":"@PrayerFlowDaily","conf":67},
     {"id":"UCvk2G1LdwAGzFpTRQxJRpaw","usrn":"@AvoidantUncovered","conf":73},
     {"id":"UCDQFFv1PZoQASbKndiiGF5A","usrn":"@ChosenMiracles365","conf":79},
-    {"id":"UC2B4vQ6F4tjE_dfu5I7UdTA","usrn":"@karan_invest_1","conf":85}
+    {"id":"UC2B4vQ6F4tjE_dfu5I7UdTA","usrn":"@karan_invest_1","conf":85},
+    {"id":"UC3M5cgqEEnnO0_-n59fo3_w","usrn":"@Fitwithcherri","conf":75},
+    {"id":"UC92-QTmMcUdh-xTi2EYMjrg","usrn":"@auditcamfiles","conf":96},
+    {"id":"UCtHdlQASFsqFX5RhmW4HIGg","usrn":"@Case-FileCam","conf":98},
+    {"id":"UCy7AfiHvU3_FOpJ7-SyF-lA","usrn":"@BlackRobeJusticeTV","conf":88},
+    {"id":"UCetZbTQt3xA-lvRTjSuHihQ","usrn":"@CitedAndCuffed","conf":96},
+    {"id":"UCjnGuYIH-uDuUP2LsOmv51g","usrn":"@PeacefulStreetAmbience","conf":67},
+    {"id":"UCEZmwsXskhOgEbS7UgfA64w","usrn":"@deshaunwalker8876","conf":73},
+    {"id":"UCpO0fu-03qWb12If-DAUe9w","usrn":"@VerdantInn","conf":85},
+    {"id":"UCMHoaEZnwNLyCjuEw5Dpd9w","usrn":"@Dullekidii","conf":62},
+    {"id":"UC3s0CHwgxOal8OD6S-L8-cg","usrn":"@WaarBleefDeTijd","conf":83},
+    {"id":"UCBL2dE-4Xya0J6v00G1_-ew","usrn":"@OhWowSports","conf":75},
+    {"id":"UCkDZB2Cy0KiJmvoC-PTfM2A","usrn":"@DavidLombardi","conf":73},
+    {"id":"UC6nSIZV2orfiKNAurZNoUNg","usrn":"@RelaxingTimeTravels","conf":85},
+    {"id":"UC0WFNu_WfZ8Bqr9ZKOTmEVQ","usrn":"@BillThePackerFan","conf":73},
+    {"id":"UC9Bgdr1NKfDVI2_SMY0AmGw","usrn":"@985thesportshub","conf":62},
+    {"id":"UCYbOXI1470EiS1VQjgIHupA","usrn":"@LPNEWSTODAY","conf":85},
+    {"id":"UCvOBXRBOGZgWr_V18auPT6w","usrn":"@finessinsports","conf":85},
+    {"id":"UCoy-yR5YwHHpPpj0WFF6PhA","usrn":"@NFLPigskinPulse","conf":69},
+    {"id":"UCB2D_EPpHPtHsyVidIrVA0g","usrn":"@TheAthleteCommittee","conf":93},
+    {"id":"UClvMzGuFDiEfMNHYlIftY0g","usrn":"@PastlineOfficial","conf":93}
   ]
 }
