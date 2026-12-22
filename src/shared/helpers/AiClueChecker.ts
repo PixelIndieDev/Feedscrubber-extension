@@ -58,6 +58,6 @@ export class AiClueChecker {
     }
 
     private static normalizeText(text: string): string {
-        return ` ${text.normalize("NFKC").toLowerCase().replace(/[‘’`´]/gu, "'").replace(/[[【「『［〔{]/gu, "(").replace(/[\]】」』］〕}]/gu, ")").replace(/\s[-–—]\s|[|｜•·:]/gu, " | ").replace(/[^\p{L}\p{M}\p{N}#?¿$'()|]+/gu, " ").replace(/ +/gu, " ")} `;
+        return ` ${text.normalize("NFKC").toLowerCase().replace(/[‘’`´]/gu, "'").replace(AiDetectionConstants.DOTTED_AI_PATTERN, "$1$2").replace(/[[【「『［〔{]/gu, "(").replace(/[\]】」』］〕}]/gu, ")").replace(/\s[-–—]\s|[|｜•·:]/gu, " | ").replace(/[^\p{L}\p{M}\p{N}#?¿$'()|]+/gu, " ").replace(/ +/gu, " ")} `;
     }
 }

@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.4.2
+- Slightly improved automatic AI detection
+- Added more supported languages
+    - Added Português
+    - Added Русский
+
 ## 1.4.1
 - Improved the automatic AI detection
     - It now follows the strictness setting

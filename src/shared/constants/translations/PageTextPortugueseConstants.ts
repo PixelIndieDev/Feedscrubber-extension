@@ -1,0 +1,63 @@
+import { StrictnessMode } from "../../enums/StrictnessModeEnum";
+
+export class PageTextPortugueseConstants {
+    static readonly LANGUAGE = "pt";
+    static readonly EXTENSION_NAME = "Feedscrubber";
+    static readonly FEEDBACK_LEGEND = "Enviar feedback ao YouTube";
+    static readonly FEEDBACK_SWITCH_LABEL = "Enviar solicitações \"Não tenho interesse\" e \"Não recomendar o canal\" para os vídeos de IA que o Feedscrubber oculta";
+    static readonly FEEDBACK_SWITCH_HINT = "Desativado por padrão. As solicitações são enviadas ao YouTube pela sua própria conta, aos poucos e em segundo plano.";
+    static readonly PAGE_MENU_BLOCK_CHANNEL = "Bloquear este canal com o Feedscrubber";
+    static readonly PAGE_MENU_BLOCKED = "Bloqueado com o Feedscrubber";
+    static readonly PAGE_MENU_NOT_ADDED = "Já adicionado, ou sua lista de canais adicionados manualmente está cheia";
+
+    static readonly MODE_LEGEND = "Modo";
+    static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "Rigoroso", [StrictnessMode.BALANCED]: "Equilibrado", [StrictnessMode.RELAXED]: "Flexível" };
+    static readonly MODE_EFFECTS: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "bloqueia mais", [StrictnessMode.BALANCED]: "meio-termo", [StrictnessMode.RELAXED]: "só confiança alta" };
+    static readonly MODE_OPTION = (modeName: string, minConfidence: number, modeEffect: string): string => `${modeName}: bloqueia canais com confiança de ${minConfidence}% ou mais (${modeEffect})`;
+    static readonly FLAVOR_FEEDBACK_ON = "No momento, o Feedscrubber avisa discretamente ao YouTube que você não tem interesse nos vídeos de IA que ele oculta.";
+    static readonly FLAVOR_FEEDBACK_OFF = "No momento, o Feedscrubber oculta vídeos de IA. Ative o feedback para também avisar ao YouTube que você não tem interesse neles.";
+    static readonly LIST_NOT_SYNCED = "Ainda não sincronizada";
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `Bloqueando ${blockedCount} de ${listedCount} canais da lista. Verificada em ${checkedAt}${listDate === null ? "" : `, lista de ${listDate}`}.`;
+    static readonly LIST_SYNC_FAILED = (error: string): string => `Falha na última sincronização: ${error}`;
+    static readonly FEEDBACK_OFF = "Feedback: desativado";
+    static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `Feedback pausado até ${pausedUntil}: ${reason}`;
+    static readonly FEEDBACK_ON = (waitingCount: number): string => `Feedback: ativado, ${waitingCount} na fila.`;
+    static readonly FEEDBACK_DRY_RUN = (waitingCount: number): string => `Feedback: teste, nada é enviado, ${waitingCount} na fila.`;
+    static readonly SYNC_BUTTON = "Sincronizar lista";
+    static readonly SYNC_RUNNING = "Sincronizando...";
+    static readonly SYNC_UPDATED = "Lista atualizada";
+    static readonly SYNC_UNCHANGED = "Sem alterações";
+    static readonly SYNC_TOO_SOON = (waitSec: number): string => `Verificada agora há pouco, tente novamente em ${waitSec} s`;
+    static readonly SYNC_FAILED = "Falha na sincronização";
+    static readonly MANUAL_TOGGLE = (additionCount: number): string => `Canais bloqueados (${additionCount})`;
+    static readonly MANUAL_TITLE = "Canais bloqueados";
+    static readonly MANUAL_BACK = "Voltar";
+    static readonly MANUAL_HINT = "Adicione canais com \"Bloquear este canal com o Feedscrubber\" no menu de três pontos de um vídeo, Short ou música, ou deixe a detecção automática de IA adicioná-los. Os que você adiciona são bloqueados em todos os modos, os encontrados no modo indicado e nos mais rigorosos. Os riscados já estão na lista de bloqueio. Um canal que você remove nunca mais é encontrado automaticamente. A opção do menu não aparece em janelas privadas.";
+    static readonly MANUAL_LIST_LEGEND = "Seus canais bloqueados";
+    static readonly MANUAL_SEARCH_LABEL = "Pesquisar";
+    static readonly MANUAL_SEARCH_PLACEHOLDER = "Nome ou ID do canal";
+    static readonly MANUAL_HIDE_LISTED = "Mostrar apenas canais que não estão na lista de bloqueio";
+    static readonly MANUAL_EMPTY = "Ainda não há canais bloqueados.";
+    static readonly MANUAL_NO_MATCH = "Nenhum canal bloqueado corresponde.";
+    static readonly MANUAL_UNNAMED = "Nome desconhecido";
+    static readonly MANUAL_LISTED = "Já está na lista de bloqueio";
+    static readonly MANUAL_REMOVE = "Remover";
+    static readonly MANUAL_REMOVE_LABEL = (channelName: string): string => `Remover ${channelName}`;
+    static readonly SHARE_LEGEND = "Ajude a melhorar a lista de bloqueio";
+    static readonly SHARE_SWITCH_LABEL = "Compartilhar meus canais bloqueados com o Feedscrubber";
+    static readonly SHARE_SWITCH_HINT = "Desativado por padrão. Cerca de uma vez por dia, os IDs dos novos canais bloqueados (adicionados por você ou encontrados automaticamente) que não estão na lista de bloqueio são enviados ao servidor do Feedscrubber para verificação. Nada mais é enviado.";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Detecção automática" : `Detecção automática - ${modeName}`;
+    static readonly AI_DETECTION_LEGEND = "Detecção automática de IA";
+    static readonly AI_DETECTION_SWITCH_LABEL = "Ocultar vídeos, Shorts e músicas de IA muito evidentes que ainda não estão na lista de bloqueio";
+    static readonly AI_DETECTION_SWITCH_HINT = "Ativado por padrão. Funciona no seu navegador e usa apenas o que o YouTube mostra: o próprio rótulo de IA do YouTube ou sinais claros no título e no nome do canal, como \"feito com IA\" ou \"#aiart\". Segue o modo: Rigoroso encontra mais, Flexível só os casos mais claros.";
+    static readonly AUTO_BLOCK_SWITCH_LABEL = "Bloquear com o Feedscrubber os canais encontrados";
+    static readonly AUTO_BLOCK_SWITCH_HINT = "Ativado por padrão. Eles aparecem em Canais bloqueados, onde você pode removê-los. Nada é salvo em janelas privadas.";
+
+    static readonly PLAYER_QUESTION_TITLE = "O Feedscrubber está instalado";
+    static readonly PLAYER_QUESTION_WORKING = "Esta extensão continuará funcionando enquanto estiver instalada e ativada. Se você desativar ou desinstalar a extensão, ela deixará de funcionar.";
+    static readonly PLAYER_QUESTION_FEEDBACK = "O envio dos feedbacks \"Não tenho interesse\" e \"Não recomendar o canal\" ao YouTube fica desativado até você ativá-lo abaixo ou no menu da extensão.";
+    static readonly PLAYER_QUESTION_AI_DETECTION = "O Feedscrubber também oculta vídeos, Shorts e músicas de IA muito evidentes que encontra por conta própria e bloqueia os canais deles. Isso funciona no seu navegador e pode ser desativado no menu da extensão.";
+    static readonly PRIVACY_POLICY_LINK = "Política de privacidade";
+    static readonly PRIVACY_POLICY_FILE = "privacy/PRIVACY.pt_BR.md";
+    static readonly PLAYER_QUESTION_CLOSE = "Entendi";
+}

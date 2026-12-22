@@ -1,0 +1,63 @@
+import { StrictnessMode } from "../../enums/StrictnessModeEnum";
+
+export class PageTextRussianConstants {
+    static readonly LANGUAGE = "ru";
+    static readonly EXTENSION_NAME = "Feedscrubber";
+    static readonly FEEDBACK_LEGEND = "Отправка отзывов в YouTube";
+    static readonly FEEDBACK_SWITCH_LABEL = "Отправлять запросы «Не интересует» и «Не рекомендовать канал» для ИИ-видео, которые скрывает Feedscrubber";
+    static readonly FEEDBACK_SWITCH_HINT = "По умолчанию выключено. Запросы отправляются в YouTube из вашего аккаунта, постепенно и в фоновом режиме.";
+    static readonly PAGE_MENU_BLOCK_CHANNEL = "Заблокировать этот канал в Feedscrubber";
+    static readonly PAGE_MENU_BLOCKED = "Заблокирован в Feedscrubber";
+    static readonly PAGE_MENU_NOT_ADDED = "Уже добавлен, или список добавленных вручную каналов заполнен";
+
+    static readonly MODE_LEGEND = "Режим";
+    static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "Строгий", [StrictnessMode.BALANCED]: "Сбалансированный", [StrictnessMode.RELAXED]: "Мягкий" };
+    static readonly MODE_EFFECTS: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "блокирует больше всего", [StrictnessMode.BALANCED]: "нечто среднее", [StrictnessMode.RELAXED]: "только высокая уверенность" };
+    static readonly MODE_OPTION = (modeName: string, minConfidence: number, modeEffect: string): string => `${modeName}: блокирует каналы с уверенностью от ${minConfidence} % (${modeEffect})`;
+    static readonly FLAVOR_FEEDBACK_ON = "Сейчас Feedscrubber незаметно сообщает YouTube, что вам не интересны ИИ-видео, которые он скрывает.";
+    static readonly FLAVOR_FEEDBACK_OFF = "Сейчас Feedscrubber скрывает ИИ-видео. Включите отправку отзывов, чтобы также сообщать YouTube, что они вам не интересны.";
+    static readonly LIST_NOT_SYNCED = "Ещё не синхронизирован";
+    static readonly LIST_STATUS = (blockedCount: string, listedCount: number, checkedAt: string, listDate: string | null): string => `Блокируется каналов из списка: ${blockedCount} из ${listedCount}. Проверено ${checkedAt}${listDate === null ? "" : `, список от ${listDate}`}.`;
+    static readonly LIST_SYNC_FAILED = (error: string): string => `Ошибка последней синхронизации: ${error}`;
+    static readonly FEEDBACK_OFF = "Отзывы: выключены";
+    static readonly FEEDBACK_PAUSED = (pausedUntil: string, reason: string | null): string => `Отправка отзывов приостановлена до ${pausedUntil}: ${reason}`;
+    static readonly FEEDBACK_ON = (waitingCount: number): string => `Отзывы: включены, в очереди: ${waitingCount}.`;
+    static readonly FEEDBACK_DRY_RUN = (waitingCount: number): string => `Отзывы: пробный режим, ничего не отправляется, в очереди: ${waitingCount}.`;
+    static readonly SYNC_BUTTON = "Синхронизировать список";
+    static readonly SYNC_RUNNING = "Синхронизация...";
+    static readonly SYNC_UPDATED = "Список обновлён";
+    static readonly SYNC_UNCHANGED = "Изменений нет";
+    static readonly SYNC_TOO_SOON = (waitSec: number): string => `Только что проверено, повторите через ${waitSec} с`;
+    static readonly SYNC_FAILED = "Ошибка синхронизации";
+    static readonly MANUAL_TOGGLE = (additionCount: number): string => `Заблокированные каналы (${additionCount})`;
+    static readonly MANUAL_TITLE = "Заблокированные каналы";
+    static readonly MANUAL_BACK = "Назад";
+    static readonly MANUAL_HINT = "Добавляйте каналы с помощью пункта «Заблокировать этот канал в Feedscrubber» в меню с тремя точками у видео, Shorts или песни, или их добавит автоматическое распознавание ИИ. Добавленные вами каналы блокируются во всех режимах, найденные автоматически: в указанном режиме и более строгих. Зачёркнутые каналы уже есть в списке блокировки. Удалённый вами канал больше никогда не будет найден автоматически. В приватных окнах этот пункт меню не показывается.";
+    static readonly MANUAL_LIST_LEGEND = "Ваши заблокированные каналы";
+    static readonly MANUAL_SEARCH_LABEL = "Поиск";
+    static readonly MANUAL_SEARCH_PLACEHOLDER = "Название или ID канала";
+    static readonly MANUAL_HIDE_LISTED = "Показывать только каналы, которых нет в списке блокировки";
+    static readonly MANUAL_EMPTY = "Заблокированных каналов пока нет.";
+    static readonly MANUAL_NO_MATCH = "Подходящих заблокированных каналов нет.";
+    static readonly MANUAL_UNNAMED = "Название неизвестно";
+    static readonly MANUAL_LISTED = "Уже в списке блокировки";
+    static readonly MANUAL_REMOVE = "Удалить";
+    static readonly MANUAL_REMOVE_LABEL = (channelName: string): string => `Удалить ${channelName}`;
+    static readonly SHARE_LEGEND = "Помогите улучшить список блокировки";
+    static readonly SHARE_SWITCH_LABEL = "Делиться моими заблокированными каналами с Feedscrubber";
+    static readonly SHARE_SWITCH_HINT = "По умолчанию выключено. Примерно раз в день ID новых заблокированных каналов (добавленных вами или найденных автоматически), которых нет в списке блокировки, отправляются на сервер Feedscrubber для проверки. Больше ничего не отправляется.";
+    static readonly MANUAL_AUTOMATIC = (modeName: string | null): string => modeName === null ? "Автоматическое распознавание" : `Автоматическое распознавание - ${modeName}`;
+    static readonly AI_DETECTION_LEGEND = "Автоматическое распознавание ИИ";
+    static readonly AI_DETECTION_SWITCH_LABEL = "Скрывать совершенно очевидные ИИ-видео, Shorts и песни, которых ещё нет в списке блокировки";
+    static readonly AI_DETECTION_SWITCH_HINT = "По умолчанию включено. Работает в вашем браузере и использует только то, что показывает YouTube: его собственную метку об ИИ или явные признаки в названии видео и канала, например «создано ИИ» или «#aiart». Зависит от режима: Строгий находит больше, Мягкий только самые явные случаи.";
+    static readonly AUTO_BLOCK_SWITCH_LABEL = "Блокировать найденные каналы в Feedscrubber";
+    static readonly AUTO_BLOCK_SWITCH_HINT = "По умолчанию включено. Они появляются в разделе «Заблокированные каналы», где их можно удалить. В приватных окнах ничего не сохраняется.";
+
+    static readonly PLAYER_QUESTION_TITLE = "Feedscrubber установлен";
+    static readonly PLAYER_QUESTION_WORKING = "Это расширение работает, пока оно установлено и включено. Если отключить или удалить расширение, оно перестанет работать.";
+    static readonly PLAYER_QUESTION_FEEDBACK = "Отправка отзывов «Не интересует» и «Не рекомендовать канал» в YouTube выключена, пока вы не включите её ниже или в меню расширения.";
+    static readonly PLAYER_QUESTION_AI_DETECTION = "Feedscrubber также скрывает совершенно очевидные ИИ-видео, Shorts и песни, которые находит сам, и блокирует их каналы. Это работает в вашем браузере, и это можно отключить в меню расширения.";
+    static readonly PRIVACY_POLICY_LINK = "Политика конфиденциальности";
+    static readonly PRIVACY_POLICY_FILE = "privacy/PRIVACY.ru.md";
+    static readonly PLAYER_QUESTION_CLOSE = "Понятно";
+}

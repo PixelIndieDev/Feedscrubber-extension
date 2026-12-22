@@ -21,7 +21,7 @@ Feedscrubber hides or skips content from AI channels on its blocklist. On top of
 > [!NOTE]
 > Now available with translation support!
 > 
-> Supported languages: English, Nederlands, Deutsch, Français, Español, 日本語, 한국어 and 简体中文
+> Supported languages: English, Nederlands, Deutsch, Français, Español, Português (Brasil), Русский, 日本語, 한국어 and 简体中文
 
 ## Key Features
 * **Hide AI Videos and Shorts on YouTube:** Visually filters out videos and Shorts from blocklisted AI-generated channels.

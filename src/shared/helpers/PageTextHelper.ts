@@ -5,10 +5,12 @@ import { PageTextFrenchConstants } from "../constants/translations/PageTextFrenc
 import { PageTextGermanConstants } from "../constants/translations/PageTextGermanConstants";
 import { PageTextJapaneseConstants } from "../constants/translations/PageTextJapaneseConstants";
 import { PageTextKoreanConstants } from "../constants/translations/PageTextKoreanConstants";
+import { PageTextPortugueseConstants } from "../constants/translations/PageTextPortugueseConstants";
+import { PageTextRussianConstants } from "../constants/translations/PageTextRussianConstants";
 import { PageTextSpanishConstants } from "../constants/translations/PageTextSpanishConstants";
 
 export class PageTextHelper {
-    private static readonly TEXTS_BY_LANGUAGE: ReadonlyMap<string, typeof PageTextConstants> = new Map<string, typeof PageTextConstants>([[PageTextConstants.LANGUAGE, PageTextConstants], [PageTextDutchConstants.LANGUAGE, PageTextDutchConstants], [PageTextGermanConstants.LANGUAGE, PageTextGermanConstants], [PageTextFrenchConstants.LANGUAGE, PageTextFrenchConstants], [PageTextSpanishConstants.LANGUAGE, PageTextSpanishConstants], [PageTextJapaneseConstants.LANGUAGE, PageTextJapaneseConstants], [PageTextKoreanConstants.LANGUAGE, PageTextKoreanConstants], [PageTextChineseConstants.LANGUAGE, PageTextChineseConstants]]);
+    private static readonly TEXTS_BY_LANGUAGE: ReadonlyMap<string, typeof PageTextConstants> = new Map<string, typeof PageTextConstants>([[PageTextConstants.LANGUAGE, PageTextConstants], [PageTextDutchConstants.LANGUAGE, PageTextDutchConstants], [PageTextGermanConstants.LANGUAGE, PageTextGermanConstants], [PageTextFrenchConstants.LANGUAGE, PageTextFrenchConstants], [PageTextSpanishConstants.LANGUAGE, PageTextSpanishConstants], [PageTextPortugueseConstants.LANGUAGE, PageTextPortugueseConstants], [PageTextRussianConstants.LANGUAGE, PageTextRussianConstants], [PageTextJapaneseConstants.LANGUAGE, PageTextJapaneseConstants], [PageTextKoreanConstants.LANGUAGE, PageTextKoreanConstants], [PageTextChineseConstants.LANGUAGE, PageTextChineseConstants]]);
 
     static pickTexts(languageTags: readonly string[]): typeof PageTextConstants {
         for (const languageTag of languageTags) {
