@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T19:00:15Z",
+  "generatedAt": "2026-12-23T19:42:26Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117045,6 +117045,18 @@
     {"id":"UCA3jdFTbWE9MFsS0dyz5Z1Q","usrn":"@LOINOITICHCUC112","conf":79},
     {"id":"UCj_RBgSkgrM3day12fd18rQ","usrn":"@Outube-j6s","conf":75},
     {"id":"UCB_W9XDzbtSad6zTIaxrlDQ","usrn":"@Dentistrynortherncross","conf":73},
-    {"id":"UCEt0ilkuy8YBLzXr6Qy_gcw","usrn":"@khftyxykjkyfxk","conf":75}
+    {"id":"UCEt0ilkuy8YBLzXr6Qy_gcw","usrn":"@khftyxykjkyfxk","conf":75},
+    {"id":"UC5Jhph3Tg-b8xHgOWF_aEBQ","usrn":"@VitalLore-YT","conf":85},
+    {"id":"UCC2EjpnIMEWF1cMcV-8Q1aA","usrn":"@theketoland","conf":75},
+    {"id":"UCMCz4CWFaKY8oCSTVGyDF3w","usrn":"@DrLeahStockton","conf":94},
+    {"id":"UCPPctLXyNwdAltpDNPtBkKQ","usrn":"@MrDoubtwell","conf":96},
+    {"id":"UCi1gRH5kBDJ6Hno227GwQag","usrn":"@Bloxzyroblox5m","conf":94},
+    {"id":"UCgYUIf2mnBTRqr3NnbOiSJg","usrn":"@TaiChiMorning","conf":85},
+    {"id":"UCm-AmuC-rxbgJjNxIGAHBvw","usrn":"@strength.alpha-8","conf":73},
+    {"id":"UC02bOw5bv_RVZkB_nyjSrIw","usrn":"@PawsitiveDentalEducation","conf":79},
+    {"id":"UC6u33WBkyi0Utc1kzCnFOaQ","usrn":"@FocusLoft-e4q","conf":85},
+    {"id":"UC3tzc0-3qW0cM5jCo4oQnmA","usrn":"@JAZZMe-i1c","conf":62},
+    {"id":"UC53hePhzflGpGwWTFTGmMDg","usrn":"@erica-mydental","conf":73},
+    {"id":"UCjo6qsx4hTb4saziQNKqv6A","usrn":"@Ultimate.Insulation","conf":79}
   ]
 }
