@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T16:11:46Z",
+  "generatedAt": "2026-12-23T16:32:17Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -116963,6 +116963,8 @@
     {"id":"UC82cnNcoeTatdP4Ydxz1eWQ","usrn":"@YasminDramaAR","conf":88},
     {"id":"UCGBSKvS3uU6FgjwXoHa0Syw","usrn":"@ArshDrama-g6v","conf":88},
     {"id":"UCkCABrhVv3nVtodkVbSQnJQ","usrn":"@HikayatAlQadar","conf":75},
-    {"id":"UCzt3HNDmZx11cfe8uidFuNA","usrn":"@حلمدراما","conf":75}
+    {"id":"UCzt3HNDmZx11cfe8uidFuNA","usrn":"@حلمدراما","conf":75},
+    {"id":"UCLAHSdF9h-l3Y3dz2LnZYrQ","usrn":"@GeorgieslifeUnfiltered","conf":73},
+    {"id":"UCZXqMAO7N4F8pexJGenXDAg","usrn":"@泡泡果剧场","conf":99}
   ]
 }
