@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-23T19:42:26Z",
+  "generatedAt": "2026-12-24T05:56:06Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -77751,7 +77751,7 @@
     {"id":"UCRwc5Z7E3DmKUHQhQXpI0Gw","usrn":"@ErasedEdges","conf":85},
     {"id":"UCiA-Pe_ChePCZU6IwIo_Bzg","usrn":"@companionsoundsofficial","conf":100},
     {"id":"UC3Kpz6O_D1da_IiugOQZTcg","usrn":"@COSMED0","conf":100},
-    {"id":"UCGLsjcH6HrK2pr2x7mCA25w","usrn":"@QuietDystopiaMusic","conf":83},
+    {"id":"UCGLsjcH6HrK2pr2x7mCA25w","usrn":"@QuietDystopiaMusic","conf":95},
     {"id":"UC4ekXzxOzoTgw9SYoq-pdHQ","usrn":"@sonorvex","conf":100},
     {"id":"UCd0lYb5-xiq9yuZWCfwa_0A","usrn":"@TheAmbientLuminary","conf":95},
     {"id":"UCXrJirKkGCm_0Hiw6fFJbYg","usrn":"@Neon_Roots_Station","conf":100},
@@ -117057,6 +117057,14 @@
     {"id":"UC6u33WBkyi0Utc1kzCnFOaQ","usrn":"@FocusLoft-e4q","conf":85},
     {"id":"UC3tzc0-3qW0cM5jCo4oQnmA","usrn":"@JAZZMe-i1c","conf":62},
     {"id":"UC53hePhzflGpGwWTFTGmMDg","usrn":"@erica-mydental","conf":73},
-    {"id":"UCjo6qsx4hTb4saziQNKqv6A","usrn":"@Ultimate.Insulation","conf":79}
+    {"id":"UCjo6qsx4hTb4saziQNKqv6A","usrn":"@Ultimate.Insulation","conf":79},
+    {"id":"UCa-H4yv_OV8S6GZ4pe3PhCQ","usrn":"@CapyTimeHistory","conf":95},
+    {"id":"UCLi-pit_GzWSJ4aRZHzWAUA","usrn":"@AbsurdActually","conf":95},
+    {"id":"UCxkL6txptWLDhG0xF0jO8UA","usrn":"@Pulmakercom","conf":95},
+    {"id":"UCdJLY6EH6TvMoiefc-7cv5g","usrn":"@Osparadoxos","conf":95},
+    {"id":"UCwAWG4PuWSoI0vgzjjJCPeg","usrn":"@TheDocumentary-00","conf":95},
+    {"id":"UCFr9zkC-N-Mkph3SA7ZcQhg","usrn":"@OddlyBloxProductions","conf":95},
+    {"id":"UCxoRHZDkdccjv1sM8SB0oHQ","usrn":"@SelfAwareToasterAI","conf":95},
+    {"id":"UCpTUHcYIPQFKx4S6UqMEzLg","usrn":"@HistoryofInfections","conf":95}
   ]
 }
