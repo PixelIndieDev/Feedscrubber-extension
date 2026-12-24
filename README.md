@@ -81,7 +81,7 @@ Each entry in the blocklist contains the following fields:
 - `usrn` (optional): The username captured at the moment the ID was added.
 - `conf`: The confidence level for the entry. For example, `95%` means there is a 95% chance the channel is AI-generated.
 
-The blocklist is updated through manual additions, but primarily relies on automated detection. Manual additions and automatically found channels that users choose to share are checked by the same automated detection, they are never added to the list directly. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. This blocklist is probably one of the most complete AI channel lists.
+The blocklist is updated through manual additions, but primarily relies on automated detection. Manual additions and automatically found channels that users choose to share are checked by the same automated detection, they are never added to the list directly. This allows new AI channels to be added without waiting for user submissions, keeping the list continuously up to date. This blocklist is probably one of the most complete AI channel lists, but it will contain false positives.
 
 ### What qualifies as an AI channel?
 - Uses mainly AI voiceovers
