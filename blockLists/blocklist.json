@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T18:31:12Z",
+  "generatedAt": "2026-12-24T19:32:12Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117370,6 +117370,25 @@
     {"id":"UC4lNiVwGR42Ow1f4jCTlsXg","usrn":"@TrackToysWorld","conf":69},
     {"id":"UCYfhm8VFPfywlGb46wM4ZAA","usrn":"@QuietOceanSounds","conf":75},
     {"id":"UCuqemJN9brOCDMYTUwWtNbA","usrn":"@ISAMUYOSHIDAA","conf":69},
-    {"id":"UCAqWoOKalp5SnwfU6WIoqTw","usrn":"@AquaTankTony","conf":73}
+    {"id":"UCAqWoOKalp5SnwfU6WIoqTw","usrn":"@AquaTankTony","conf":73},
+    {"id":"UCCmRP-QKmHD7VDZ2Y9gqEQw","usrn":"@VelvetFireplaceJazzMusic","conf":75},
+    {"id":"UCYsrcAYVfRNihuFp3cQ-m4w","usrn":"@HappyJazzMoments-h4f","conf":75},
+    {"id":"UC2ZMwv4H742rfhl4vhNR88w","usrn":"@BlackVelvetHours","conf":85},
+    {"id":"UCm-Hj4xbWOJZKlMXgZiAIjw","usrn":"@LyLydailylife68","conf":75},
+    {"id":"UCdQoLofCaOfiu7xlhQxv0fw","usrn":"@SweetAnimeClub","conf":98},
+    {"id":"UCvWeM1lWSZDq0EfdVepkqng","usrn":"@EverglowChristmasMusic","conf":85},
+    {"id":"UCBHuU4R_Lj_Cwk25JPxinnA","usrn":"@TheTimelessBard","conf":99},
+    {"id":"UC4XuFhsG7FbXM9GSsW6e2vg","usrn":"@BibleBackToBack","conf":100},
+    {"id":"UCrdJqT5Ik0wq-LENlVpH73w","usrn":"@relajantesavonasmr","conf":85},
+    {"id":"UCkFCmNFCAPUo6bYMyv0akzw","usrn":"@JabónRelajanteASMR-t6v","conf":85},
+    {"id":"UC3FKToB9-9RzQ57zgTxCy7A","usrn":"@tinglenet-k7f","conf":100},
+    {"id":"UCcolenD40PcNC4-DyoNatUg","usrn":"@waterlounge-11x","conf":75},
+    {"id":"UCuG_dnCGHAWaJlzjHExe_FA","usrn":"@TrieuXuanDaily","conf":69},
+    {"id":"UCfWXksKE4i-q69FsiSnVWQA","usrn":"@ThoaFarmJourney","conf":85},
+    {"id":"UCjCcF8PtAUce1DfiP2idOqQ","usrn":"@DivineNightfalljesus","conf":85},
+    {"id":"UCHXZga21bbvQzp4FXE_dMbQ","usrn":"@RMn-w8q","conf":75},
+    {"id":"UC0yP9ofi1xMb6Bik7OmrFnw","usrn":"@PeacefulMoonlight24h","conf":73},
+    {"id":"UC9DwZGvZ_6AB_u3LzjQ9yVw","usrn":"@PhuongBuilds","conf":85},
+    {"id":"UC8mvpcY-7iZ8LiD7dhpSAUw","usrn":"@TrieuXuanBuilding","conf":85}
   ]
 }
