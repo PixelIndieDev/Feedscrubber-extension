@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T19:32:12Z",
+  "generatedAt": "2026-12-24T19:53:06Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117389,6 +117389,19 @@
     {"id":"UCHXZga21bbvQzp4FXE_dMbQ","usrn":"@RMn-w8q","conf":75},
     {"id":"UC0yP9ofi1xMb6Bik7OmrFnw","usrn":"@PeacefulMoonlight24h","conf":73},
     {"id":"UC9DwZGvZ_6AB_u3LzjQ9yVw","usrn":"@PhuongBuilds","conf":85},
-    {"id":"UC8mvpcY-7iZ8LiD7dhpSAUw","usrn":"@TrieuXuanBuilding","conf":85}
+    {"id":"UC8mvpcY-7iZ8LiD7dhpSAUw","usrn":"@TrieuXuanBuilding","conf":85},
+    {"id":"UCcsS-8Zg6c0pfH_8w5SKpCw","usrn":"@BackyardBill_YT","conf":88},
+    {"id":"UCJZswkODIjMkijSG2TgDnpQ","usrn":"@HomesteadHank","conf":73},
+    {"id":"UCeTTZboUJq1CeYnSR-odhNQ","usrn":"@GrowWiseGarden","conf":75},
+    {"id":"UCb4sJ5ykVE0YtB7z3mTJFEA","usrn":"@TheGardenSecrets","conf":75},
+    {"id":"UCwe5aBVCrJPuQEgP0nfxRGQ","usrn":"@Fashion-gu2di","conf":67},
+    {"id":"UCwG7yW9V6DK6Es_-KoHMBMA","usrn":"@TruthRevealedDramaTV","conf":96},
+    {"id":"UCrbncpQgrOh6H9l0HQ7Hihw","usrn":"@EdelweissValleyGarden","conf":88},
+    {"id":"UCzpdZ5VIJueSqrS0ozcl_jw","usrn":"@TwistofFateDrama-d5h","conf":94},
+    {"id":"UC-sjf5USsOYJeOVQFd9kdIA","usrn":"@fermerlowwel","conf":85},
+    {"id":"UCR-gI2ZoUpit9a7a46-XMkA","usrn":"@Slowlivingchillfarm","conf":75},
+    {"id":"UCYA53MlYlzbLpa1FUru57kA","usrn":"@TheLuneHome","conf":100},
+    {"id":"UCLglqy1CrjRhVtNz520YiUQ","usrn":"@Garden-Genius-GG","conf":75},
+    {"id":"UCsZeSXbaRnaOlmRx1A0rqLA","usrn":"@TheScriptureChronicles_79","conf":85}
   ]
 }
