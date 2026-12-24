@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T12:36:14Z",
+  "generatedAt": "2026-12-24T12:59:12Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117300,6 +117300,10 @@
     {"id":"UCAsn64UjKHolAXJwDDW5h_A","usrn":"@MightyVanWhalen","conf":85},
     {"id":"UCdHIixnylVHNz17B21zu5Hg","usrn":"@gaskinsdrumacademy82026","conf":73},
     {"id":"UCvRepQvAsAXbcod1I96GbqA","usrn":"@FAVENZA-o3t","conf":85},
-    {"id":"UCMVUoyjEXKO1rMfGzKSEJwA","usrn":"@ChristmasWinterGlow","conf":75}
+    {"id":"UCMVUoyjEXKO1rMfGzKSEJwA","usrn":"@ChristmasWinterGlow","conf":75},
+    {"id":"UCCOzIFn34WHSoSbbrfOFUvw","usrn":"@realworshipvault","conf":67},
+    {"id":"UCuKmeNrShbCvsHDBXCqscxg","usrn":"@worshipsocietyhq","conf":67},
+    {"id":"UCuXqWZ3sY-PGp-5nXEWcTCQ","usrn":"@Elevationministers","conf":85},
+    {"id":"UCinPAUGGsWsZcbC8GtQFfnQ","usrn":"@emjayworld","conf":73}
   ]
 }
