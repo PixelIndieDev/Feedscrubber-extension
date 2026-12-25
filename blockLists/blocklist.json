@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T19:05:45Z",
+  "generatedAt": "2026-12-25T20:00:02Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117696,6 +117696,12 @@
     {"id":"UClio-B2o35ZlXIm5adcDolw","usrn":"@bacaraNight","conf":75},
     {"id":"UCItyd8QadXfNvOWEFKCvIfQ","usrn":"@SmokeHarmony","conf":99},
     {"id":"UCNba5WFP7YhJH9nU3ACM4iQ","usrn":"@RumiOneSounds","conf":75},
-    {"id":"UCI4UFtjgXcTYm706CyeoFxg","usrn":"@AtharStudioz","conf":65}
+    {"id":"UCI4UFtjgXcTYm706CyeoFxg","usrn":"@AtharStudioz","conf":65},
+    {"id":"UCM8-e2bmhKz7RIC8A9oeBfw","usrn":"@KokuyoCat","conf":85},
+    {"id":"UCQWszNtcTuV6peb_j1qiPkA","usrn":"@vixionVisuals","conf":95},
+    {"id":"UCp60wWeUqXa-fA-ywZsSynw","usrn":"@UmmahCreativeStudio","conf":75},
+    {"id":"UC6zN7a4XF9ktMn-ElEljvmA","usrn":"@Kryptik.01","conf":75},
+    {"id":"UCHhb59Ot9Kdwde9_BFXcBDA","usrn":"@Tola-j8r","conf":79},
+    {"id":"UC6LBCafHBgUX2mbddODziyw","usrn":"@evenprodmedias","conf":65}
   ]
 }
