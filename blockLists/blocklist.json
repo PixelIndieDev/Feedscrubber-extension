@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-25T15:51:20Z",
+  "generatedAt": "2026-12-25T19:05:45Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117680,6 +117680,22 @@
     {"id":"UCC_cgpXMoPUn_Q-ZKbhxH_Q","usrn":"@SIRAMCQ-p3h","conf":85},
     {"id":"UCz0CrHE1bZJ2h33PmH8kR-Q","usrn":"@Saku_Dronelk4","conf":75},
     {"id":"UCakMBhTa2992D5FYTAJUNmg","usrn":"@GoldenDhammaရွှေရောင်ဓမ္မ-m4f","conf":69},
-    {"id":"UCuV0CkxpgXs6mCQQtrdJ-BA","usrn":"@LordUtama","conf":73}
+    {"id":"UCuV0CkxpgXs6mCQQtrdJ-BA","usrn":"@LordUtama","conf":73},
+    {"id":"UCNiLgmht5K48BEnVShdxmCw","usrn":"@FireplaceJazzSmooth","conf":75},
+    {"id":"UCnykyjipN0XTOGR9yO2kqrg","usrn":"@아름다운숲교회","conf":73},
+    {"id":"UC1DyF0EGoNc-iuTkxdYMnMw","usrn":"@DonRoy-r7e","conf":85},
+    {"id":"UCgrqCPgTV3lXmPSXzYK94bA","usrn":"@AIChannelsTested","conf":98},
+    {"id":"UCo9eazc6mTNw96IHxinfVqg","usrn":"@JonkaStudio","conf":99},
+    {"id":"UCMOpgYlNYwiHfy16TyZYhzg","usrn":"@RoshanayeKetab","conf":99},
+    {"id":"UCQMnFfowORCq_P2QDxo-8Ew","usrn":"@AWAAlliance","conf":75},
+    {"id":"UC8dcPDcBfXDDGnyzYkycRdA","usrn":"@mub-magazine","conf":73},
+    {"id":"UCUxmjSBn7Blx6eWpeC0I4xQ","usrn":"@maryamsadeghi-ai","conf":85},
+    {"id":"UCRMVaK0JV9YN8RYQBjd5sUQ","usrn":"@eviemarguerite","conf":85},
+    {"id":"UC1bdgm5uWPty6YuakkUFyJw","usrn":"@StusGamebox","conf":85},
+    {"id":"UC5ckdq501W5GrPuYkBKkihQ","usrn":"@iamactioncoach","conf":96},
+    {"id":"UClio-B2o35ZlXIm5adcDolw","usrn":"@bacaraNight","conf":75},
+    {"id":"UCItyd8QadXfNvOWEFKCvIfQ","usrn":"@SmokeHarmony","conf":99},
+    {"id":"UCNba5WFP7YhJH9nU3ACM4iQ","usrn":"@RumiOneSounds","conf":75},
+    {"id":"UCI4UFtjgXcTYm706CyeoFxg","usrn":"@AtharStudioz","conf":65}
   ]
 }
