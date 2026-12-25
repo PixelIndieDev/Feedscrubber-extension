@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-24T19:53:06Z",
+  "generatedAt": "2026-12-25T05:50:13Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -117402,6 +117402,7 @@
     {"id":"UCR-gI2ZoUpit9a7a46-XMkA","usrn":"@Slowlivingchillfarm","conf":75},
     {"id":"UCYA53MlYlzbLpa1FUru57kA","usrn":"@TheLuneHome","conf":100},
     {"id":"UCLglqy1CrjRhVtNz520YiUQ","usrn":"@Garden-Genius-GG","conf":75},
-    {"id":"UCsZeSXbaRnaOlmRx1A0rqLA","usrn":"@TheScriptureChronicles_79","conf":85}
+    {"id":"UCsZeSXbaRnaOlmRx1A0rqLA","usrn":"@TheScriptureChronicles_79","conf":85},
+    {"id":"UCQl5Ih6bbTd-e3Oc11RbGnw","usrn":"@TesorosMusicales-z8g","conf":95}
   ]
 }
