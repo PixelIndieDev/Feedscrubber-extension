@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T15:38:59Z",
+  "generatedAt": "2026-12-26T16:21:38Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118118,6 +118118,17 @@
     {"id":"UCLZGf_Chht_W8xaxT_w3aBg","usrn":"@SatnamSimran-h4w","conf":62},
     {"id":"UC0Eobjj9g3mOTT1m8AVc2Iw","usrn":"@GurfatehLiveGurbani","conf":65},
     {"id":"UCQLEbraENUGWh6p1Rv664rQ","usrn":"@ptcnews","conf":62},
-    {"id":"UCpn4wEw3BDtphQYv1IRph8A","usrn":"@CHRAYSIC","conf":85}
+    {"id":"UCpn4wEw3BDtphQYv1IRph8A","usrn":"@CHRAYSIC","conf":85},
+    {"id":"UC_G3iSWOlOfKnE5X79QU6jA","usrn":"@Mbvfiles","conf":96},
+    {"id":"UCVywo_n9K7ZcuWLJSsfKPgQ","usrn":"@JotSingh-y7v2z","conf":98},
+    {"id":"UCX18K5NdAvQz-Ej8SrfevsA","usrn":"@Sehajras-c8l","conf":60},
+    {"id":"UCQX1lpI3pD_cEv-Qoy11GEg","usrn":"@SatnamAmrit-p5i","conf":60},
+    {"id":"UCtK5NjpBzYFw86B7BQpnmKA","usrn":"@SatnamGurbaniSukh-g2r","conf":60},
+    {"id":"UCEq7JaHmWiDqxTDQue532IA","usrn":"@BlessingBeat88Nox","conf":85},
+    {"id":"UCNFnWX94Z7ZuU3uB6Oravbw","usrn":"@StJohnsHazleton","conf":79},
+    {"id":"UC95LwVQJ8E8QzGIN-zcqhHw","usrn":"@relaxingfireplace-y1","conf":73},
+    {"id":"UCCNA8s1t73awHaEOGWTT5tg","usrn":"@leomusicaistudio","conf":99},
+    {"id":"UCWQQKqQ-5NobprnJ5JT1sTw","usrn":"@unitedkhalsa9180","conf":94},
+    {"id":"UCQnZHy9Orp6GcSoWzTA_RKw","usrn":"@aicoverock","conf":100}
   ]
 }
