@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T19:06:42Z",
+  "generatedAt": "2026-12-26T20:06:32Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118171,6 +118171,16 @@
     {"id":"UCeeCTmNswn75NQ7e3LkLpYw","usrn":"@huad_11","conf":85},
     {"id":"UC26cGWRPu33c2QgYg6iWXOA","usrn":"@TheStockroomYT","conf":83},
     {"id":"UCxTomZuwz2SjoMGNmO8HE0A","usrn":"@MuslimStoriesArabic","conf":88},
-    {"id":"UCvt-o17hao2YWrKAl5HkLyg","usrn":"@Sapnarajputjaipur","conf":85}
+    {"id":"UCvt-o17hao2YWrKAl5HkLyg","usrn":"@Sapnarajputjaipur","conf":85},
+    {"id":"UC1u_kd-VI3ICKWcwldihp-g","usrn":"@katvanillish2256","conf":73},
+    {"id":"UCYu3Np14_BdHmyqJqILs4bg","usrn":"@DjShawnDawg","conf":85},
+    {"id":"UCzdlL2OPWoWBGEIyNkDfw_A","usrn":"@newbeginningsfaithministries","conf":96},
+    {"id":"UCIXlbc6fZGOiMxAaC2N9PXw","usrn":"@aieunlimited","conf":73},
+    {"id":"UCCdgAeXJVCS3QW3OsAPX1HQ","usrn":"@SkimokingAI","conf":85},
+    {"id":"UChuF3fCqFreAD9xkaHvPccQ","usrn":"@africanministry2311","conf":73},
+    {"id":"UC8ZNvZFhfbyp5LLPBo337LA","usrn":"@UncleNanner","conf":73},
+    {"id":"UCgLgUJq0ofEwyznzMqRIWEQ","usrn":"@kathy-krapwpc-seedsofwarmth","conf":73},
+    {"id":"UC-I---Yvk3lwJFhNCYOrqBg","usrn":"@bhagavatseba","conf":85},
+    {"id":"UCB9EDzksxXMqYowDknWzS7w","usrn":"@alshamelay","conf":69}
   ]
 }
