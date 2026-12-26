@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T11:05:51Z",
+  "generatedAt": "2026-12-26T12:03:14Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118065,6 +118065,19 @@
     {"id":"UCyTQl5lHck3fRJ77uEEOVjQ","usrn":"@ZYNDRIFTPICTURES","conf":85},
     {"id":"UCRf7p_fs4KWGGnolWxlPYIw","usrn":"@DarkTrip-HopAI","conf":100},
     {"id":"UCtMW6pbR5m3aALcxFTG9dlQ","usrn":"@ОКНАПАМЯТИ","conf":85},
-    {"id":"UCYp1vrRJeJvCDQ7jWPCeByQ","usrn":"@SYTmusic-q9e","conf":85}
+    {"id":"UCYp1vrRJeJvCDQ7jWPCeByQ","usrn":"@SYTmusic-q9e","conf":85},
+    {"id":"UCb17pDWKQqFrgJ9NqwV8QTw","usrn":"@ДмитрийЛавров-МузыкаДляДуши","conf":75},
+    {"id":"UCNDPHd_1MIGoDos0Ux9_gyw","usrn":"@Pickledhighlights","conf":79},
+    {"id":"UCuBqJFq3c-5w8V9doCtflTQ","usrn":"@OstrovokFamily","conf":75},
+    {"id":"UCmJKSr4P3mluSqdO9fMZrdQ","usrn":"@OnlyJesusChurch1217","conf":85},
+    {"id":"UCFEmxcTeRbFE0UZTqU8LlVw","usrn":"@_11kadam","conf":73},
+    {"id":"UCyq5OfjjlUZRO7dtzcgYjUg","usrn":"@KenzoProjectofficial","conf":85},
+    {"id":"UCFSnCY5tCRw9x1kjNBxVfwA","usrn":"@LaraLostTape","conf":75},
+    {"id":"UCsj7933G7vs0ORDAjTb9H3g","usrn":"@CalmingHeavyRainfall","conf":85},
+    {"id":"UCLC-UNVPW50SHUVBFqr1S0Q","usrn":"@AncientFirstsYT","conf":85},
+    {"id":"UCJn0DQMksQ55IoOZsxI1y8Q","usrn":"@HearthsideJazzStudy","conf":85},
+    {"id":"UCjGsNUDu2BaALSJAPwEfA5g","usrn":"@UnbentAnimated","conf":65},
+    {"id":"UCbsJau58dN8da5Fk_L8fvhg","usrn":"@alpanasvlog","conf":85},
+    {"id":"UCFIs_CZVi927v0dM6D-T_cw","usrn":"@almostaftermusic","conf":85}
   ]
 }
