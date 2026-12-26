@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-26T16:21:38Z",
+  "generatedAt": "2026-12-26T18:05:43Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118129,6 +118129,27 @@
     {"id":"UC95LwVQJ8E8QzGIN-zcqhHw","usrn":"@relaxingfireplace-y1","conf":73},
     {"id":"UCCNA8s1t73awHaEOGWTT5tg","usrn":"@leomusicaistudio","conf":99},
     {"id":"UCWQQKqQ-5NobprnJ5JT1sTw","usrn":"@unitedkhalsa9180","conf":94},
-    {"id":"UCQnZHy9Orp6GcSoWzTA_RKw","usrn":"@aicoverock","conf":100}
+    {"id":"UCQnZHy9Orp6GcSoWzTA_RKw","usrn":"@aicoverock","conf":100},
+    {"id":"UCMB1NO1kSffm35E95mBcyog","usrn":"@Chill_Hub_001","conf":85},
+    {"id":"UCsaPSG--ucHTqqJ4YXXlX-A","usrn":"@DreamHarborStudio","conf":85},
+    {"id":"UCBKMYjPCh3hfYafTwFY0spA","usrn":"@Ak_Ankushk","conf":73},
+    {"id":"UCHn4UTGka8UcAVVoVR0S5jg","usrn":"@QuietNightSounds-010","conf":85},
+    {"id":"UCuNdZQbFTwC4Pc6qATh-aVg","usrn":"@RELAXINGNOISE_WHITE","conf":85},
+    {"id":"UC_IzS8Z9J2wHq-Rrmz60Bjg","usrn":"@wavessounssleep9596","conf":73},
+    {"id":"UCdEoyKiMRGJDgNLkNi-HD3A","usrn":"@AlphaTheK-9","conf":85},
+    {"id":"UC6vd5asW7-JGlc8jwN3aEAA","usrn":"@Bigxoxoo","conf":75},
+    {"id":"UCwlCyj_uhagUEx0LkT6Q2Mw","usrn":"@Rising-Achiever","conf":73},
+    {"id":"UCtruKkGo3pQ3fEL6Y7spxlQ","usrn":"@ElSaye3_Anime","conf":94},
+    {"id":"UC_XofUUIYpfK-d_IihtlgIw","usrn":"@Another_raccoon","conf":79},
+    {"id":"UCcsxdC2gkMv5g85i28EZPbw","usrn":"@ShadowFazCat","conf":73},
+    {"id":"UCyGEzvQh_VjV7hEVadMXhjg","conf":98},
+    {"id":"UCMWTQJmHrRyw945Qg8mVwGg","usrn":"@Story_Nebula","conf":65},
+    {"id":"UCS5gH8nht3weTSeuI50kQ7Q","usrn":"@ayb_stuudio","conf":100},
+    {"id":"UCczDhCcLntF1qYH4JooWgRQ","usrn":"@TwoFriendsChallenge","conf":85},
+    {"id":"UCW_029qFIemKxdlu0gZLvjQ","usrn":"@oceaneyes99","conf":73},
+    {"id":"UCOEAjOfLWHtiqpT1HNH9bHw","usrn":"@LessonsFromLife-x5p","conf":65},
+    {"id":"UC1tMaP9XEMV1meMg6VwEGtA","usrn":"@CoralReef4K.03","conf":75},
+    {"id":"UConZHSihQbHhkw64BSdW2tA","usrn":"@kirusonka","conf":79},
+    {"id":"UCgjfY-uU0XjoVOmssa1epAg","usrn":"@bossanova_rustica","conf":79}
   ]
 }
