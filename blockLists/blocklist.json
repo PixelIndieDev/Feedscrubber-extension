@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T17:51:45Z",
+  "generatedAt": "2026-12-27T18:52:46Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118587,6 +118587,12 @@
     {"id":"UCRte6PNHMF27NDhpw0YRujw","usrn":"@TheCarvedFrame","conf":99},
     {"id":"UCBog8TeKfyTWdNLQJ3At51w","usrn":"@Lifetwiststudios","conf":88},
     {"id":"UCPGGwvLfTbv3FLRta8KRAPw","usrn":"@GeoffreyAngapa","conf":85},
-    {"id":"UCF3gHftjmw4QSGslvlkp7VQ","usrn":"@KierunekAI","conf":85}
+    {"id":"UCF3gHftjmw4QSGslvlkp7VQ","usrn":"@KierunekAI","conf":85},
+    {"id":"UCPRvJBABtSxJRQQhq_V4Crg","usrn":"@GreatQueenDrama","conf":85},
+    {"id":"UCVELwsBktM4sPh_A7CD6HZg","usrn":"@GoodnessNjideka","conf":96},
+    {"id":"UCc_6OEJWRAOcGyo3R2U5cqw","usrn":"@ESKAMIX","conf":85},
+    {"id":"UCoUUdFopuGWvUIcEM0uVHag","usrn":"@edam_studios","conf":69},
+    {"id":"UC1uQqXHKu8DoVZv-OORXvAQ","usrn":"@HityNaMAXXa","conf":85},
+    {"id":"UC92TY-Jo_34DhFugt8Qw5Vw","usrn":"@TurkishDramasPolish","conf":62}
   ]
 }
