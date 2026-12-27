@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T16:18:22Z",
+  "generatedAt": "2026-12-27T17:51:45Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118574,6 +118574,19 @@
     {"id":"UCw_fY_1FZZ_eTPLu1S3FbQQ","usrn":"@pushstudioai","conf":98},
     {"id":"UClle0LfwOrAFEQe_dw9gbtA","usrn":"@Gasitatv","conf":75},
     {"id":"UCTm2F5e1TOBf_YCqdQb2oFQ","usrn":"@AwakenedChosenOne111","conf":69},
-    {"id":"UC8SPRVDadXy07FZxwFmSyJg","usrn":"@HighwayHeartCountry","conf":75}
+    {"id":"UC8SPRVDadXy07FZxwFmSyJg","usrn":"@HighwayHeartCountry","conf":75},
+    {"id":"UCFuqUGCJ9xYGIVDtMbISDIQ","usrn":"@GROWSMART0","conf":75},
+    {"id":"UCHmfS7i5hjtOoYt1-jYWXoQ","usrn":"@Afistick","conf":75},
+    {"id":"UCSwtVi5hhC3sQyp8k4JVvaA","usrn":"@Ethanbuild","conf":83},
+    {"id":"UCFMBxLvboUQHhMDiJtCGprA","usrn":"@magicjohnofficial","conf":74},
+    {"id":"UCLMIEqecvWqF5qlkQENq2kA","usrn":"@WISDOMTED","conf":100},
+    {"id":"UCcIUk5tzzPeI6SQ9cjIIADg","usrn":"@PeteCusa","conf":85},
+    {"id":"UC6uYm1E3lSMlmsM_gW0PGWw","usrn":"@storypointoffical","conf":85},
+    {"id":"UCA2eCnMceXg_BpNXOPVQZcQ","usrn":"@IzaUspjehaTV","conf":98},
+    {"id":"UC7cxA5W7oDIjZsyGja_oI4A","usrn":"@coveriabymanou","conf":100},
+    {"id":"UCRte6PNHMF27NDhpw0YRujw","usrn":"@TheCarvedFrame","conf":99},
+    {"id":"UCBog8TeKfyTWdNLQJ3At51w","usrn":"@Lifetwiststudios","conf":88},
+    {"id":"UCPGGwvLfTbv3FLRta8KRAPw","usrn":"@GeoffreyAngapa","conf":85},
+    {"id":"UCF3gHftjmw4QSGslvlkp7VQ","usrn":"@KierunekAI","conf":85}
   ]
 }
