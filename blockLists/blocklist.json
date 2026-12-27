@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T05:33:48Z",
+  "generatedAt": "2026-12-27T11:29:51Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118431,6 +118431,15 @@
     {"id":"UC_oY5HJuR2iGcwIbKJPfhig","usrn":"@Cavalcanti-y9g","conf":95},
     {"id":"UCFhVuZlwPCuR45fiYgtzpmg","usrn":"@juxt_not_me01","conf":95},
     {"id":"UCyCMfLfAfTT9P5C3CzP95Iw","usrn":"@%E5%98%89%E6%A5%BD%E6%98%A0%E7%94%BB%E5%B7%A5%E6%88%BF","conf":95},
-    {"id":"UCrZmQT40XHl0uXUxNW12SgA","usrn":"@budgetguru1293","conf":95}
+    {"id":"UCrZmQT40XHl0uXUxNW12SgA","usrn":"@budgetguru1293","conf":95},
+    {"id":"UCZIsQRRYNV4sT9_KsNwp3YQ","usrn":"@soumix222","conf":73},
+    {"id":"UCJE0VKcNnbknL2-DuoCLRjg","usrn":"@blaankofficial","conf":73},
+    {"id":"UCxKGhx7ITcRumvqoSvOanIA","usrn":"@2026AHC","conf":67},
+    {"id":"UCwRCpd8-L8vFQuUuRLptVJA","usrn":"@关翰蔚AI创作歌手","conf":100},
+    {"id":"UCD0O8_eQZav73GJ0J1M0qZw","usrn":"@GoalReview_1","conf":91},
+    {"id":"UCFD1cu7HChXnOURkl7o8q7g","usrn":"@BiblePurposeYt","conf":75},
+    {"id":"UCCL9eMgGsX5F6lHcjoo7jFA","usrn":"@AIDrama_Music","conf":100},
+    {"id":"UCH8qjEyTpRL9h7s4JOdEoFw","usrn":"@TomorrowAscend","conf":85},
+    {"id":"UCwBtaGpdxDtpkcq2B1XFxdg","usrn":"@speakfriendstudy","conf":85}
   ]
 }
