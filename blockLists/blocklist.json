@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T12:30:50Z",
+  "generatedAt": "2026-12-27T12:39:31Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118506,6 +118506,13 @@
     {"id":"UC-9oHbTv641xM_1V3S3rwKA","usrn":"@Morn_Groove","conf":75},
     {"id":"UC4ByQZEIZdGY4j3KM5jpzmw","usrn":"@soujordanoficial","conf":73},
     {"id":"UCLpm7JVvVsdqXh1l_heAaAQ","usrn":"@MPBToday","conf":75},
-    {"id":"UCM2VZ_HLVA4Am24VUB1yMUA","usrn":"@BossaNovaSuave","conf":98}
+    {"id":"UCM2VZ_HLVA4Am24VUB1yMUA","usrn":"@BossaNovaSuave","conf":98},
+    {"id":"UCSB1fslcvTDBF8MxxgCvHvw","usrn":"@Vinthera-u7o","conf":95},
+    {"id":"UCdhToyizohXqP-wA9ciIoDQ","usrn":"@BrazilinBossa","conf":94},
+    {"id":"UCmcJPkNmrJ90SPoJr0lknAA","usrn":"@BigmamaFanPage","conf":73},
+    {"id":"UCv6IM9XutnsmIVf8dLpB9NQ","usrn":"@Selah-g1k","conf":100},
+    {"id":"UCe7neKTqv4ygXRiP2lqWWIg","usrn":"@ViniciusIracet","conf":73},
+    {"id":"UCBEgYdrcuWlAIKm40qFY5vA","usrn":"@GiseleCarolineBorges","conf":75},
+    {"id":"UCuIfzOoXbKDZiF3z307c7kg","usrn":"@GROOVERISE","conf":75}
   ]
 }
