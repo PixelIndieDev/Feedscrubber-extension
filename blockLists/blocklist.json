@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-27T18:52:46Z",
+  "generatedAt": "2026-12-27T19:53:44Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -118593,6 +118593,31 @@
     {"id":"UCc_6OEJWRAOcGyo3R2U5cqw","usrn":"@ESKAMIX","conf":85},
     {"id":"UCoUUdFopuGWvUIcEM0uVHag","usrn":"@edam_studios","conf":69},
     {"id":"UC1uQqXHKu8DoVZv-OORXvAQ","usrn":"@HityNaMAXXa","conf":85},
-    {"id":"UC92TY-Jo_34DhFugt8Qw5Vw","usrn":"@TurkishDramasPolish","conf":62}
+    {"id":"UC92TY-Jo_34DhFugt8Qw5Vw","usrn":"@TurkishDramasPolish","conf":62},
+    {"id":"UCM8G2lFsk2o9Z17-8KL7eSA","usrn":"@RomansFilmAI","conf":79},
+    {"id":"UCcIEB1Rk4mUGf7jczr-j9lA","usrn":"@Zavello_Studios","conf":69},
+    {"id":"UCgNtJ-Pu55i7LoOfWq66qrA","usrn":"@Successstories50","conf":98},
+    {"id":"UC8IN3w05TcQW4gQAPwQbOEw","usrn":"@Chiella-o5t","conf":65},
+    {"id":"UCAHtmAW3RWSpOLCb9CyujNw","usrn":"@SekretyMiłości010-b2z","conf":94},
+    {"id":"UCtBSpZOsjefiRVU3P4TltnQ","usrn":"@rainbowsee2","conf":88},
+    {"id":"UCn5CqugVq1LOcSxyS50ibGw","usrn":"@PychaBoli","conf":75},
+    {"id":"UCehGKxBxKEMfaRjvZ810L_Q","usrn":"@凌天劇場DramaTV","conf":94},
+    {"id":"UCq0EtwW9_s6G3DQklv624gw","usrn":"@ApricotDrama-xm","conf":85},
+    {"id":"UCSym5Lxj5Q9oRu4FPitPIcA","usrn":"@LoquatelleDrama","conf":94},
+    {"id":"UCqdXuwHAKu-lFKNyCF0VXEA","usrn":"@GentleLivingStudio","conf":69},
+    {"id":"UCpou9iiyOmXr8Q2FSVPb43g","usrn":"@lovezionoronsayeofficial","conf":98},
+    {"id":"UCQAuosyIGwc6cK672lYuFCw","usrn":"@ButGodFilms","conf":65},
+    {"id":"UCyJ8A-WSSbciH6T3USPCJOA","usrn":"@Nikeystories","conf":69},
+    {"id":"UClu4cr2W4RXC4TJvB9OSxbQ","usrn":"@Precious_Storiess","conf":75},
+    {"id":"UCiMOJwsFrPhEFmZlTfvxwuA","usrn":"@HerStoryNoir","conf":96},
+    {"id":"UC-ksOvaZ5PfKSO89wDSS6mA","usrn":"@DramaStoriesMovie-u3q","conf":69},
+    {"id":"UCT1RliODuUdTkuVqT4MiZ3w","usrn":"@Mariaistories","conf":98},
+    {"id":"UCagUW9MlF5cXamF6hC8CI8g","usrn":"@Talesbykaris-n4b","conf":98},
+    {"id":"UCQiBZoOTGNQMj7EpmVC8vMw","usrn":"@DeeEpicdrama","conf":99},
+    {"id":"UCQKp4VZDRDlyF_KyzbotB9w","usrn":"@HeartLaughs-z3w","conf":85},
+    {"id":"UCs5zSw_2iHpAtPlwp_CX9Ng","usrn":"@heartprint.stories.global","conf":85},
+    {"id":"UCLPTXJJ_CK5vFBm0UOVDOgw","usrn":"@Rainzzzz-story","conf":75},
+    {"id":"UCBgyqQos0YLQK3sfiEZet8A","usrn":"@ofisialyia","conf":97},
+    {"id":"UCJJjzfj32WlkvRO5b0hjH0Q","usrn":"@IAbrawl","conf":98}
   ]
 }
