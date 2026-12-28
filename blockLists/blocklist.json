@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T12:49:21Z",
+  "generatedAt": "2026-12-28T19:44:42Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -119781,6 +119781,11 @@
     {"id":"UC4ricNtI6pFFtKmMOLRVkQw","usrn":"@FiresideChristianResources","conf":100},
     {"id":"UCuLZkUIrlxfBYO5ujc6jdaQ","usrn":"@SuperAnimated-j3r","conf":88},
     {"id":"UCoQNyZ7tikyB8RsQDRuM1Qw","usrn":"@RoxymividaenHolanda","conf":65},
-    {"id":"UC0oj8MXgiITo-DyGN8FjGyg","usrn":"@DjSasaRadanovic","conf":73}
+    {"id":"UC0oj8MXgiITo-DyGN8FjGyg","usrn":"@DjSasaRadanovic","conf":73},
+    {"id":"UCsvD0Dd-l4gmsmbAM2unMxQ","usrn":"@RewireBrainYT","conf":85},
+    {"id":"UCqcxUmcvWN-Eu2aJbZwWvhg","usrn":"@CuadrilateroMex","conf":79},
+    {"id":"UC5zOQhOITY-0k0VrJyNUWtQ","usrn":"@AmaliaStreamt","conf":62},
+    {"id":"UCu3VeTQUwdrYXdU9X4kk2rA","usrn":"@Gemin1_LDN","conf":73},
+    {"id":"UCLz7gWYxVJvd42Ovb0mUT4Q","usrn":"@SarutoFr","conf":75}
   ]
 }
