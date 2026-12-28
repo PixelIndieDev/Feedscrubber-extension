@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-28T06:09:14Z",
+  "generatedAt": "2026-12-28T12:49:21Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -119769,6 +119769,18 @@
     {"id":"UCawuLmopAyouBY-qqT4hNkQ","usrn":"@Komorebi2007-e3q","conf":95},
     {"id":"UCTOdEgpKwl-2X2EiQ2LrZIA","usrn":"@SillyAIVideos-w9y","conf":95},
     {"id":"UCOgZflk24YQUYAgqHIJ6DKA","usrn":"@NayeQissy","conf":95},
-    {"id":"UCz1jbwe-vUriBB3Ls1E1GJQ","usrn":"@TheMastiGullaToons","conf":95}
+    {"id":"UCz1jbwe-vUriBB3Ls1E1GJQ","usrn":"@TheMastiGullaToons","conf":95},
+    {"id":"UCatEMsDp-qF_bix_1ST2llw","usrn":"@DallasDrap","conf":62},
+    {"id":"UCeFnqXMczw4BDCoJHr5dBjg","usrn":"@MrandMrsLinux","conf":85},
+    {"id":"UCVp5CzEqm9U1PhXSA2oQQVg","usrn":"@LeonidaFiles23","conf":85},
+    {"id":"UCuwNS4HY2qhS0IuhKrjjGuA","usrn":"@CrumblePaste","conf":75},
+    {"id":"UCkI3TOuRhz8v9tAiVQPhoTw","usrn":"@Muzveo","conf":85},
+    {"id":"UCUycbQRS324X--pK9Yts8wQ","usrn":"@artist_reverie","conf":73},
+    {"id":"UC-z00FO8E-rf3HOZ22Lx8ow","usrn":"@ItHasEverything-Redragon","conf":79},
+    {"id":"UCm93OgX-MBKv-G_RUtXT2yA","usrn":"@arcnamp","conf":73},
+    {"id":"UC4ricNtI6pFFtKmMOLRVkQw","usrn":"@FiresideChristianResources","conf":100},
+    {"id":"UCuLZkUIrlxfBYO5ujc6jdaQ","usrn":"@SuperAnimated-j3r","conf":88},
+    {"id":"UCoQNyZ7tikyB8RsQDRuM1Qw","usrn":"@RoxymividaenHolanda","conf":65},
+    {"id":"UC0oj8MXgiITo-DyGN8FjGyg","usrn":"@DjSasaRadanovic","conf":73}
   ]
 }
