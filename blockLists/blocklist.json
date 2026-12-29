@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T16:36:01Z",
+  "generatedAt": "2026-12-29T18:03:04Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -120843,6 +120843,24 @@
     {"id":"UCTXvf3045CAuzd8yv1wk9ng","usrn":"@LinseedAndGold","conf":100},
     {"id":"UCxvbT_YoDXTky96E6u4-dnw","usrn":"@MeloGame67","conf":73},
     {"id":"UCYxG1cbTAyr2tGuWgM7Kydg","usrn":"@EcosDelAnimeMusic","conf":75},
-    {"id":"UC-chBQbjTl4hB9HwzWLas-w","usrn":"@tz_manhwa","conf":75}
+    {"id":"UC-chBQbjTl4hB9HwzWLas-w","usrn":"@tz_manhwa","conf":75},
+    {"id":"UCZg_0dlF90iijhTfHY7XBBQ","conf":99},
+    {"id":"UCXVyUwU8CTAJmezDOkwBhsA","usrn":"@Oguzh4nDeep","conf":75},
+    {"id":"UCdzikr6U8Wp-DztDpRWfSmw","usrn":"@KorgStyleLife","conf":82},
+    {"id":"UCg5cEwFncXqc_iIvpZLZP3g","usrn":"@DISCOUNIVERSE.SOUNDS","conf":97},
+    {"id":"UCu7DJRzeHpIU_KKOAO_996Q","usrn":"@diazzaoficial","conf":95},
+    {"id":"UCUe0p5tUoFtyDjqEJx0OUTQ","usrn":"@StevenGodzilla2008","conf":75},
+    {"id":"UCk9feUFy61UVt3kbWerOVlQ","usrn":"@JosiahBell","conf":73},
+    {"id":"UCqXZoWKRwIg2FjvAEr5a42w","usrn":"@PhinéDjigla","conf":91},
+    {"id":"UCNb5daEvf4eKQtkT-9Qj1NQ","usrn":"@BlessedRadio","conf":94},
+    {"id":"UCk44OgKiYmd9qbFjV9a9tgw","usrn":"@mansizwe","conf":73},
+    {"id":"UCc62slAUJlOv914vEnyKAfw","usrn":"@ThisizKabjee","conf":79},
+    {"id":"UCa1m84vBaq-M_t0xJFa3b_A","usrn":"@revaihub","conf":100},
+    {"id":"UC8AFBx4WlgXBP0Yz-hMngdw","usrn":"@AIBubbleBox","conf":92},
+    {"id":"UClz12x1V4msfhMOxSNqx7KQ","usrn":"@stitch1820","conf":73},
+    {"id":"UCgX6Yvfm8ovQGei1d41hmIA","usrn":"@ArtCraftBlend","conf":74},
+    {"id":"UCQJRFj3qYBww3YM9dGj1zfw","usrn":"@IteraExplains","conf":98},
+    {"id":"UCtDHEPoTXpaD1DPEiFbBNvA","usrn":"@kaggupdf","conf":85},
+    {"id":"UCKowHR-foz0H1PArylgeAqw","usrn":"@LiveDiaspora-q4j","conf":83}
   ]
 }
