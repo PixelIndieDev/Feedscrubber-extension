@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T18:03:04Z",
+  "generatedAt": "2026-12-29T19:04:04Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -120861,6 +120861,14 @@
     {"id":"UCgX6Yvfm8ovQGei1d41hmIA","usrn":"@ArtCraftBlend","conf":74},
     {"id":"UCQJRFj3qYBww3YM9dGj1zfw","usrn":"@IteraExplains","conf":98},
     {"id":"UCtDHEPoTXpaD1DPEiFbBNvA","usrn":"@kaggupdf","conf":85},
-    {"id":"UCKowHR-foz0H1PArylgeAqw","usrn":"@LiveDiaspora-q4j","conf":83}
+    {"id":"UCKowHR-foz0H1PArylgeAqw","usrn":"@LiveDiaspora-q4j","conf":83},
+    {"id":"UCYp12RpSpHYmFtBdufosvtg","usrn":"@WovenMercy","conf":75},
+    {"id":"UCwWIItg1OWUQoVcDWL0-M6Q","usrn":"@Lamb_vision","conf":85},
+    {"id":"UCunmR3Lpwx3NN-l9DBXZRjw","usrn":"@lobiancodark","conf":75},
+    {"id":"UCvdziDUl4GspuFV2neddi3Q","usrn":"@DAARAMAFATIHOULBICHIRIPARCELLE","conf":75},
+    {"id":"UCyPiqpR6bgnNlTqyjk-rvsg","usrn":"@AlmoudarisTv","conf":75},
+    {"id":"UCff2ksW9XTAxAxZTGF4Ru8w","usrn":"@soufyane.derdour","conf":65},
+    {"id":"UCEuhCAd8dNBtwmoAid9D35g","usrn":"@JiloulJadid","conf":85},
+    {"id":"UCePNwc1GRwYQ6G77Gv_54xg","usrn":"@uquran01","conf":65}
   ]
 }
