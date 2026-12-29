@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T14:17:05Z",
+  "generatedAt": "2026-12-29T15:18:05Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -120774,6 +120774,31 @@
     {"id":"UCJDdOZ0idAt1Hj9a8YTrG7g","usrn":"@MoonshoreSleep","conf":85},
     {"id":"UCcN7YUTpOsKj-lBzOlH3pMQ","usrn":"@jashaklebe1759","conf":73},
     {"id":"UCtFUZN3xeYJuWOvScu-hnfg","usrn":"@CelestiaMeditation-z5j","conf":75},
-    {"id":"UCOfO91c3Ve3nt1I7YKuYoNQ","usrn":"@MANISH.K.BLOGS.063","conf":85}
+    {"id":"UCOfO91c3Ve3nt1I7YKuYoNQ","usrn":"@MANISH.K.BLOGS.063","conf":85},
+    {"id":"UChADXpiH6zqd7oE-ElSOWiw","usrn":"@AnemoneCrossingCafe","conf":85},
+    {"id":"UCqKJ0EAWGxlpSocxeiEXOeg","usrn":"@gebetsraum","conf":67},
+    {"id":"UCT7dPTLdhTlRuW1WYWEP8WA","usrn":"@LATRVME","conf":88},
+    {"id":"UCEZzgMIBXZp8wwewoRFhL_g","usrn":"@TheoLogic-rcg","conf":91},
+    {"id":"UCikCvzCd-sASATJTk7BYqhQ","usrn":"@ShelterNinety","conf":75},
+    {"id":"UC1MdJiG22GJo9iiXVIe-2cg","usrn":"@ZeckStudio","conf":99},
+    {"id":"UCuJznDSPmIFBhXg9QnaX-Nw","usrn":"@Blox8282","conf":65},
+    {"id":"UCHkerCYX0W1x8tEqF_1vFyw","usrn":"@Chaza","conf":73},
+    {"id":"UCw5TnWF3tfH9QLnZst0yejA","usrn":"@loveth424","conf":96},
+    {"id":"UCh-ySBwv7dMQzKXMTDlFSXw","usrn":"@DriftTuneVEVO","conf":75},
+    {"id":"UCyW_xtGi8FyzYN3q_rW_PZw","usrn":"@365DaysWoR","conf":75},
+    {"id":"UCh-CCtyWfHZ_ZZrHji_oPjg","usrn":"@DeepSyncStation","conf":85},
+    {"id":"UClcXR5PJjZcr83xG6uYCZCQ","usrn":"@BIPNAI01","conf":85},
+    {"id":"UCm9b3V9_fVlVYWxo0ZpdrDQ","usrn":"@TheQuietBlade","conf":73},
+    {"id":"UCwZu0Hi6JaCqgsgJvkJLt7Q","usrn":"@TheChristmasGallery","conf":75},
+    {"id":"UCZKoxB3QIO6lHrYXQ2htsag","usrn":"@GoldenNoelGallery","conf":75},
+    {"id":"UCczwfraPk4oStqBiZHX1OzA","usrn":"@WorldwithMax","conf":96},
+    {"id":"UCzSBZ7mebHqEyqlgYb1i0OQ","usrn":"@SoulfulBlueHours","conf":85},
+    {"id":"UC-MI7k1PKuMYtGcdH0LNL8g","usrn":"@DecoBluesMidnight","conf":75},
+    {"id":"UCYlKnw2bpxEDhHf1usb7R6w","usrn":"@insteadview7604","conf":73},
+    {"id":"UCZ-r32If2DntQ9ppaLy7tkA","usrn":"@SoulfulRBRadio","conf":85},
+    {"id":"UCsN7Nyi6mCC6na7gg7RF9ag","conf":99},
+    {"id":"UCFJwyttuM22vFPC8LhRDPAQ","usrn":"@selunmusic","conf":75},
+    {"id":"UCA4moGgPk53zs9XCKmibtsA","usrn":"@EMZY_3X","conf":67},
+    {"id":"UCQZeTEq4_ByX-oV7gTMwF2g","usrn":"@TheCelticDreamscape","conf":67}
   ]
 }
