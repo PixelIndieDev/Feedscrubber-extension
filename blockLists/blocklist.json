@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-29T16:19:03Z",
+  "generatedAt": "2026-12-29T16:36:01Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -120835,6 +120835,14 @@
     {"id":"UCKUQ4CU8KxejZo8znJPy_Ng","usrn":"@TilapiaManhwa","conf":75},
     {"id":"UC5kH9ubCmssJiT6t_0YJW0Q","usrn":"@LumiManhwaBR","conf":75},
     {"id":"UCDNsf6uRO6OGZABzZi7FS8g","usrn":"@SonicJunctionJP","conf":98},
-    {"id":"UC1tZLgX_mze1JziEezF09kw","usrn":"@SedimentGrooves","conf":85}
+    {"id":"UC1tZLgX_mze1JziEezF09kw","usrn":"@SedimentGrooves","conf":85},
+    {"id":"UChK2q738mi8nXzOgbaHFRng","usrn":"@FLORE_FM","conf":73},
+    {"id":"UCl-x40m4Dgh6Sh9MaP7r9zA","usrn":"@JadeMood.community","conf":85},
+    {"id":"UCk6QNGFc28daE8Lm1-ZF9Hw","usrn":"@JazzCafe-g5b","conf":75},
+    {"id":"UCVSjhEBl3XZZ0i_EtSIUipw","usrn":"@XTheFarmerX_POE2","conf":79},
+    {"id":"UCTXvf3045CAuzd8yv1wk9ng","usrn":"@LinseedAndGold","conf":100},
+    {"id":"UCxvbT_YoDXTky96E6u4-dnw","usrn":"@MeloGame67","conf":73},
+    {"id":"UCYxG1cbTAyr2tGuWgM7Kydg","usrn":"@EcosDelAnimeMusic","conf":75},
+    {"id":"UC-chBQbjTl4hB9HwzWLas-w","usrn":"@tz_manhwa","conf":75}
   ]
 }
