@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T11:18:21Z",
+  "generatedAt": "2026-12-30T12:05:13Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -121887,6 +121887,10 @@
     {"id":"UCMSILgv1rRb7tDqKcjAJU4g","usrn":"@ochanoma-cafe","conf":99},
     {"id":"UCsaV00Ti2pYeQzbLg-qwhXA","usrn":"@olliwaa","conf":73},
     {"id":"UCsGBla4jpEmOGEdCI5sC_IA","usrn":"@MindDoodles.20","conf":96},
-    {"id":"UC4SSPJGyxCekrKjgv9U93gg","usrn":"@MúsicaSimplePaz","conf":85}
+    {"id":"UC4SSPJGyxCekrKjgv9U93gg","usrn":"@MúsicaSimplePaz","conf":85},
+    {"id":"UCmcF9MeBdCfQSjrkUXWHVCA","usrn":"@JensDreamscape","conf":85},
+    {"id":"UC9XSUBccm-IitwwpRI0mV_A","usrn":"@TáticaPadrão","conf":91},
+    {"id":"UCuPvAYLW8-8GjQz42pZzrvg","usrn":"@BonkbrickYT","conf":94},
+    {"id":"UC9t4ekG6wynOpYMCLJ2fzsQ","usrn":"@afinalficcao","conf":96}
   ]
 }
