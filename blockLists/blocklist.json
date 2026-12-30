@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-30T16:10:19Z",
+  "generatedAt": "2026-12-30T16:59:18Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122399,6 +122399,33 @@
     {"id":"UCU9b3zUUen8acXZWs8oGVDw","usrn":"@melien-h9j","conf":75},
     {"id":"UCFRfLjP81Djz_QCSjPA5qzg","usrn":"@EmpireofRevenge-x3f","conf":85},
     {"id":"UChmAFMBYNbmh5OK_tM99e8w","usrn":"@TheStorytellingRealm-c9u","conf":85},
-    {"id":"UCHV_zMFn_il0Mdtpmh0JB6Q","usrn":"@ShadowlightStories-s6e","conf":85}
+    {"id":"UCHV_zMFn_il0Mdtpmh0JB6Q","usrn":"@ShadowlightStories-s6e","conf":85},
+    {"id":"UC46ZVKLaKQ4ia6I9VeIo5Qg","usrn":"@LaMaletaJuntoalaPuerta","conf":75},
+    {"id":"UCw4bTUe-ZJvAINCUKq1a-lQ","usrn":"@UnViejoConMemoria","conf":69},
+    {"id":"UCuMmMIGSNthd84LdASxdM0A","usrn":"@DestinodeMujer-t1u","conf":77},
+    {"id":"UCDJ6xDbtoRFSRO_3n8JOYkQ","usrn":"@DulceVenganza12-i4k","conf":85},
+    {"id":"UCWFqD-lXhwCTj9zJnrgp97w","usrn":"@SecretosdeVenganza-q8q","conf":75},
+    {"id":"UC0FyC1Wa7plW7pLWNbfmSLg","usrn":"@BuhardilladeSilencio","conf":77},
+    {"id":"UCEarciKXEx0IlOllylSwsPQ","usrn":"@intrigasdepalacios","conf":77},
+    {"id":"UCcZLhDlknDSoLoDe0yJI1EA","usrn":"@ElDiariodelosSecretos-i6v","conf":77},
+    {"id":"UCwt3k9X3QxoFhZ08TQgXZaQ","usrn":"@RMA2441","conf":85},
+    {"id":"UCyQX50dSzyBzZZ5NIujA4GQ","usrn":"@JusticiaSilenciosa-y6k","conf":75},
+    {"id":"UChaNMzdSHjCluKkvFeTZWIA","usrn":"@ElZorroDeReddit-i8j","conf":75},
+    {"id":"UCWZmkvlYrUNcAN5AHIsdK3w","usrn":"@BajoLaLunaReddit","conf":85},
+    {"id":"UCX_Z0E2-kYbnEqoOhQC71lg","usrn":"@HistoriasDeAqui-e7k","conf":69},
+    {"id":"UCheioX4HA0pwzpUux5R5Obg","usrn":"@KarmaOculto-h8i","conf":75},
+    {"id":"UCdbVdTQXmpFEJXT--5U_2sA","usrn":"@sleepless_sseol","conf":67},
+    {"id":"UChAAtqu_xySow7c-Bo7dNDg","usrn":"@SusurrosDeReddit-o1i","conf":85},
+    {"id":"UCFgBZ5z1A78TRqKJ_QBrUMA","usrn":"@FredrikRunesson","conf":85},
+    {"id":"UCfncGUCts7AvVD7DGjukrFQ","usrn":"@CartasdeunAmorEterno","conf":77},
+    {"id":"UCJRUYDZ7E6rckB9w0QWiVbw","usrn":"@SecretosyDestinosdelRancho","conf":85},
+    {"id":"UC9p8aUV7gjOspq8lX65_IxA","usrn":"@SecretosdelaDuquesa-x5y","conf":96},
+    {"id":"UCyRbP0SiyP5E20arraLPQOw","usrn":"@DuquesyPromesas","conf":96},
+    {"id":"UCVfKChQ69PJGpyduf4PsG5w","usrn":"@CoronasyCorazones","conf":96},
+    {"id":"UCws6UpKowFapFe-ayPM_Y2g","usrn":"@RomancesdelDuque","conf":88},
+    {"id":"UC5hqT3dWGndJjdAVpB63Zgw","usrn":"@CrónicasdelaOmertà","conf":85},
+    {"id":"UCPbQ1OeWLqgYZkd4Efx1GJg","usrn":"@usernayleencano","conf":85},
+    {"id":"UCKvvMKMl4KNkPp-SNQfR7OA","usrn":"@SuspirosdelCorazón9","conf":67},
+    {"id":"UCf7pbAlCKwFpsge28mMduPA","usrn":"@SecretosyPromesasdelaMafia","conf":85}
   ]
 }
