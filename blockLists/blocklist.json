@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T16:31:23Z",
+  "generatedAt": "2026-12-31T17:04:29Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122907,6 +122907,10 @@
     {"id":"UC6_zyR82h5ATD7kxJy9glyw","usrn":"@daxterru","conf":73},
     {"id":"UCWQyKgepYCd9n0h21jgAF5A","usrn":"@BreuQuadrado","conf":85},
     {"id":"UCYxT9iQg73MA-7PSwTnY5dQ","usrn":"@DigDeep3D","conf":98},
-    {"id":"UCUvL2tcR79ahFL7eIMiUrZA","usrn":"@LIAMS-FARM","conf":75}
+    {"id":"UCUvL2tcR79ahFL7eIMiUrZA","usrn":"@LIAMS-FARM","conf":75},
+    {"id":"UCEyLNf2q36M3ndk3Hb_zH4w","usrn":"@AfroHouseMixer","conf":85},
+    {"id":"UC9WsrxthaEsdA_TZz4mEMKQ","usrn":"@fredheadfred","conf":73},
+    {"id":"UCL33TD6kJ-DIexMlyOgstZg","usrn":"@boostedbarnaclegaming","conf":75},
+    {"id":"UCEAnATHT1vNdtqAprJFIqmA","usrn":"@MM_YepThatsMe","conf":62}
   ]
 }
