@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T18:36:46Z",
+  "generatedAt": "2026-12-31T19:37:45Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122983,6 +122983,25 @@
     {"id":"UChojFbE997H9bcmQSz3FkxA","usrn":"@NIGHTVEILMUSIC-1314","conf":85},
     {"id":"UCXzjhmklheI82bnhYdRBvxQ","usrn":"@DubEcho-Sessions","conf":85},
     {"id":"UCiOCVj9BXvoEeNuYItezGgw","usrn":"@WhiskeySmokyRadio","conf":75},
-    {"id":"UCyz5eIFXLfRELkMeKdmWX6Q","usrn":"@LittleChristmasBells","conf":79}
+    {"id":"UCyz5eIFXLfRELkMeKdmWX6Q","usrn":"@LittleChristmasBells","conf":79},
+    {"id":"UC9_MdxyVSbibcdsZpn1ihSw","usrn":"@PulseRhythmCo","conf":75},
+    {"id":"UCgBCGqrqyaGVkgoj30tdn_Q","usrn":"@Zethraxxur","conf":73},
+    {"id":"UCh4gln2Ag5wrvbBPB3aiUkg","usrn":"@Athens84","conf":73},
+    {"id":"UCYyU-Vw2m47XKgmbScNriYw","usrn":"@hunterflynn","conf":73},
+    {"id":"UCV0WQekrFw_SJGD_1ON68sQ","usrn":"@PorchfireSoul","conf":85},
+    {"id":"UCPFe9HxB9aFJ_xEMDNkmVHQ","usrn":"@methodinmadness5921","conf":73},
+    {"id":"UCvON9Ysv6479h7IioUP9hYA","usrn":"@SoulBeforeGoodbye","conf":85},
+    {"id":"UCEj7F_Gj8mG8O4dLwS-AcHA","usrn":"@seplings","conf":75},
+    {"id":"UCM2jbwX_8Jw6ocaolCdfsfA","usrn":"@Organmania","conf":75},
+    {"id":"UC_mBwCULWoQey41FpSn5irQ","usrn":"@hairyhogg","conf":79},
+    {"id":"UCapvZBKl68iE-bYAiIENFrg","usrn":"@A_Redtail_Phoenix","conf":79},
+    {"id":"UCx24lw9_-vhqyuw-8ENUE9Q","usrn":"@MOONVELVET-20","conf":85},
+    {"id":"UC358tvjHwbHrlvtjskTdcNw","usrn":"@cryinglawnguy","conf":73},
+    {"id":"UCOK9f5bIWDhBkGTUJWd88_Q","usrn":"@Terriphail","conf":75},
+    {"id":"UCcXHB46F0eXa3HeU0ISy2Bw","usrn":"@amandahsuat9062","conf":73},
+    {"id":"UCfOg0qWxv7ckJ17RFXSe4oA","usrn":"@LotusSerenity-s5w","conf":75},
+    {"id":"UCyRxPq34gMXkL04VNAV9x5Q","usrn":"@BackroadHarmonyy","conf":85},
+    {"id":"UCNRpxEYcoMkxQwdieI9p-qg","usrn":"@ZEERA-b6r","conf":85},
+    {"id":"UCVyO0e9jyWmmM22qqr8RuEQ","usrn":"@GoldenCountryRoads-d4c","conf":85}
   ]
 }
