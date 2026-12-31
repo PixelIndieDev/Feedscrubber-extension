@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T14:29:23Z",
+  "generatedAt": "2026-12-31T15:30:22Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122892,6 +122892,17 @@
     {"id":"UC5TRdmHU15k5HDnXvbZBtxQ","usrn":"@TheProgressiver","conf":73},
     {"id":"UCj0I04QvkQ6oQgAxDI128BQ","usrn":"@NOCTURNE-VII","conf":75},
     {"id":"UCnbps21wvY9j89-Ns04tfJw","usrn":"@DxtrGreen","conf":85},
-    {"id":"UCGgV-fdhp0Ty-Y9thKa9KTA","usrn":"@MiladyLuckless","conf":85}
+    {"id":"UCGgV-fdhp0Ty-Y9thKa9KTA","usrn":"@MiladyLuckless","conf":85},
+    {"id":"UCPwc5B08r8cVfffGJQfjPuA","usrn":"@SomewhereWarm1","conf":94},
+    {"id":"UClFrLjIJ6-mslXubnbF5Aqg","usrn":"@nikitaveslam","conf":75},
+    {"id":"UCi9Rdnb_5GHHUUDHzfHoqbQ","usrn":"@LittleQuietValley","conf":75},
+    {"id":"UC5srK8isVYaSEC-8wBP8MnA","usrn":"@Grounded_Grow","conf":69},
+    {"id":"UCq2hIAZD8L4P2f2RH6v-1yw","usrn":"@vacantrelay","conf":75},
+    {"id":"UCuWs8Qmo78pfP6lH6nArHcw","usrn":"@길위의찬송","conf":85},
+    {"id":"UCanyaME0vBC3IfsZVVYXR2g","usrn":"@PedalandPetal","conf":75},
+    {"id":"UCRmZdBxSmJFeRnvTmqgFurA","usrn":"@LumoraZen-p3k","conf":85},
+    {"id":"UC0wExe8-k_c9JQ1Rqf75fhg","usrn":"@Thistlemoor","conf":100},
+    {"id":"UCts2EVhUn0j2it6E9GbRtgw","usrn":"@kgkg-n1i","conf":73},
+    {"id":"UCVvlQ5URJLtilRiFZNxysGQ","usrn":"@BrixVGM","conf":73}
   ]
 }
