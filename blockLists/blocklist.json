@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T06:06:29Z",
+  "generatedAt": "2026-12-31T11:26:46Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122845,6 +122845,17 @@
     {"id":"UCgYje5wbBgEST-ysSbMmuJw","usrn":"@Promo_Chess","conf":95},
     {"id":"UCX4vOo19hmcDIXruEOtenhw","usrn":"@HopefulTech","conf":95},
     {"id":"UCqI0G1jmJqPGy8RKQFK5wjw","usrn":"@AmosYoder990","conf":95},
-    {"id":"UCnimXyJxSQohAkcoWU363OA","usrn":"@CanadaWire-m4q","conf":95}
+    {"id":"UCnimXyJxSQohAkcoWU363OA","usrn":"@CanadaWire-m4q","conf":95},
+    {"id":"UCwC12P6Zfia5gDl_jzEAiMg","usrn":"@jasondkeys","conf":96},
+    {"id":"UCMzwk_1H4KEskDD45ryPPQQ","usrn":"@OffTheCallSheet","conf":90},
+    {"id":"UC-gOICJQ4OHCaBLKxIEb0ZQ","usrn":"@AmirRewrites","conf":85},
+    {"id":"UCLGN6jPrVl1Hco8GtsoHDgg","usrn":"@WorryVerse","conf":75},
+    {"id":"UCyMXdm1RmsLYX9oZZI92fAQ","usrn":"@roguenamekian","conf":75},
+    {"id":"UC2aqVLbVKsC8j_zWaFn_F6A","usrn":"@The-Simple-Saiyan","conf":75},
+    {"id":"UCa9e3G9lQQk2ytn8JArOEOw","usrn":"@Renzity","conf":62},
+    {"id":"UC-dX0uP41jcVauN3G97XYUg","usrn":"@HFKHFE","conf":85},
+    {"id":"UCWfKsbnzZYduPNQ-4nGmbUw","usrn":"@DarthTheorist","conf":79},
+    {"id":"UCIZfvtLYFh8XDaJnLt6A-Rw","usrn":"@lanhai-m5t","conf":85},
+    {"id":"UCK8AVb4QgGh47I7AE9ritqQ","usrn":"@VoidboundReal","conf":73}
   ]
 }
