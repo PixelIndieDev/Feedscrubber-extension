@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T19:37:45Z",
+  "generatedAt": "2026-12-31T20:05:20Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -123002,6 +123002,9 @@
     {"id":"UCfOg0qWxv7ckJ17RFXSe4oA","usrn":"@LotusSerenity-s5w","conf":75},
     {"id":"UCyRxPq34gMXkL04VNAV9x5Q","usrn":"@BackroadHarmonyy","conf":85},
     {"id":"UCNRpxEYcoMkxQwdieI9p-qg","usrn":"@ZEERA-b6r","conf":85},
-    {"id":"UCVyO0e9jyWmmM22qqr8RuEQ","usrn":"@GoldenCountryRoads-d4c","conf":85}
+    {"id":"UCVyO0e9jyWmmM22qqr8RuEQ","usrn":"@GoldenCountryRoads-d4c","conf":85},
+    {"id":"UCYpBx4LuAH4nkH47PNGFp5A","usrn":"@AlastorJazzLounge","conf":100},
+    {"id":"UC2TLOnpCbF8mt4BrOmzOiRg","usrn":"@Lumenlane-JAZZ","conf":96},
+    {"id":"UC1-9ZguS9n-7-9aKzSLHPZw","usrn":"@VelvetNeedleChannel","conf":96}
   ]
 }
