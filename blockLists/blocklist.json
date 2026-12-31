@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T11:26:46Z",
+  "generatedAt": "2026-12-31T11:53:58Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122856,6 +122856,11 @@
     {"id":"UC-dX0uP41jcVauN3G97XYUg","usrn":"@HFKHFE","conf":85},
     {"id":"UCWfKsbnzZYduPNQ-4nGmbUw","usrn":"@DarthTheorist","conf":79},
     {"id":"UCIZfvtLYFh8XDaJnLt6A-Rw","usrn":"@lanhai-m5t","conf":85},
-    {"id":"UCK8AVb4QgGh47I7AE9ritqQ","usrn":"@VoidboundReal","conf":73}
+    {"id":"UCK8AVb4QgGh47I7AE9ritqQ","usrn":"@VoidboundReal","conf":73},
+    {"id":"UCkJTLY3qHy6IOz-8cdrs4fw","usrn":"@SliceofCinemaYT","conf":75},
+    {"id":"UCXOBX5PEFeX9o5y8BWR6Mvg","usrn":"@UnwrittenTimelinez","conf":73},
+    {"id":"UCzP7ycVwMTuOQxI1vrp6KmA","usrn":"@ToonSleepOfficialYT","conf":85},
+    {"id":"UCRGddsKi8y-IgItYUOucS4Q","usrn":"@rightturnytb","conf":73},
+    {"id":"UC1s2wZ3jQVmFaovy0HhVbeA","usrn":"@SpookySurvives","conf":75}
   ]
 }
