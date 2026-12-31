@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2026-12-31T15:30:22Z",
+  "generatedAt": "2026-12-31T16:31:23Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -122903,6 +122903,10 @@
     {"id":"UCRmZdBxSmJFeRnvTmqgFurA","usrn":"@LumoraZen-p3k","conf":85},
     {"id":"UC0wExe8-k_c9JQ1Rqf75fhg","usrn":"@Thistlemoor","conf":100},
     {"id":"UCts2EVhUn0j2it6E9GbRtgw","usrn":"@kgkg-n1i","conf":73},
-    {"id":"UCVvlQ5URJLtilRiFZNxysGQ","usrn":"@BrixVGM","conf":73}
+    {"id":"UCVvlQ5URJLtilRiFZNxysGQ","usrn":"@BrixVGM","conf":73},
+    {"id":"UC6_zyR82h5ATD7kxJy9glyw","usrn":"@daxterru","conf":73},
+    {"id":"UCWQyKgepYCd9n0h21jgAF5A","usrn":"@BreuQuadrado","conf":85},
+    {"id":"UCYxT9iQg73MA-7PSwTnY5dQ","usrn":"@DigDeep3D","conf":98},
+    {"id":"UCUvL2tcR79ahFL7eIMiUrZA","usrn":"@LIAMS-FARM","conf":75}
   ]
 }
