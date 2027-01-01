@@ -1,5 +1,5 @@
 :root {
-    color-scheme: dark;
+    color-scheme: only dark;
 
     --background: #0b3d6e;
     --surface: rgba(255, 255, 255, 0.06);
