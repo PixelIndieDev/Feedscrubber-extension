@@ -58,7 +58,14 @@ export class VisualsWalker {
                 continue;
             }
 
-            const item = this.extractItem(key, child, walkState.usernameChannels);
+            let itemNode = child;
+            if (key === "musicCardShelfRenderer" && typeof child === "object" && child !== null) {
+                const { contents, ...cardFields } = child as Record<string, unknown>;
+                itemNode = cardFields;
+                this.walkForItems(contents, depth + 1, { ...walkState, arrayStack: [], elementStack: [] });
+            }
+
+            const item = this.extractItem(key, itemNode, walkState.usernameChannels);
             if (item === null) continue;
 
             const stackSize = walkState.arrayStack.length;

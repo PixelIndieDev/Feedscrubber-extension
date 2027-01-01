@@ -1,6 +1,8 @@
 import type { TimedFeedbackToken } from "./structs/TimedFeedbackTokenStruct";
 import { FeedbackConstants } from "../../shared/constants/FeedbackConstants";
+import { PageConnectorConstants } from "../../shared/constants/PageConnectorConstants";
 import type { ExtractionResult } from "../../shared/structs/ExtractionResultStruct";
+import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
 
 export class ItemRegistry {
     private readonly videoChannels = new Map<string, readonly string[]>();
@@ -15,7 +17,7 @@ export class ItemRegistry {
         const seenAt = Date.now();
         for (const item of extraction.items) {
             if (item.videoId !== null && item.channelIds.length > 0) {
-                this.rememberBounded(this.videoChannels, item.videoId, item.channelIds);
+                this.rememberBounded(this.videoChannels, item.videoId, ItemRegistry.mergeChannels(this.videoChannels.get(item.videoId) ?? [], item.channelIds));
             }
 
             if (this.keepTokens && item.videoId !== null && item.notInterestedFeedbackToken !== null) {
@@ -55,6 +57,17 @@ export class ItemRegistry {
         return this.videoChannels.get(videoId);
     }
 
+    completeItemIds(item: ItemIds): ItemIds {
+        const channelIds = item.videoId === null ? item.channelIds : ItemRegistry.mergeChannels(item.channelIds, this.videoChannels.get(item.videoId) ?? []);
+        if (channelIds.length === item.channelIds.length) return item;
+        const channelNames: string[] = [];
+        for (let channelIndex = 0; channelIndex < channelIds.length; channelIndex++) {
+            channelNames.push(item.channelNames[channelIndex] ?? this.channelNames.get(channelIds[channelIndex] ?? "") ?? "");
+        }
+        const completedIds: ItemIds = { videoId: item.videoId, channelIds, channelNames };
+        return completedIds;
+    }
+
     channelNameFor(channelId: string): string | undefined {
         return this.channelNames.get(channelId);
     }
@@ -73,6 +86,11 @@ export class ItemRegistry {
 
     dontRecommendChannelTokenFor(channelId: string): TimedFeedbackToken | undefined {
         return ItemRegistry.freshToken(this.dontRecommendChannelTokens.get(channelId));
+    }
+
+    private static mergeChannels(firstChannels: readonly string[], otherChannels: readonly string[]): readonly string[] {
+        const newChannels = otherChannels.filter((channelId) => !firstChannels.includes(channelId));
+        return newChannels.length === 0 ? firstChannels : [...firstChannels, ...newChannels].slice(0, PageConnectorConstants.MAX_CHANNELS_PER_ITEM);
     }
 
     private static freshToken(timedToken: TimedFeedbackToken | undefined): TimedFeedbackToken | undefined {

@@ -19,6 +19,7 @@ import { ShortsController } from "./ShortsController";
 import { ShortsResponseHandler } from "./ShortsResponseHandler";
 import { SubsFetcher } from "./SubsFetcher";
 import { SurfaceSelectors } from "../isolated/SurfaceSelectors";
+import { PageConnectorConstants } from "../../shared/constants/PageConnectorConstants";
 import { SubsScope } from "../../shared/enums/SubsScopeEnum";
 import type { ExtractionResult } from "../../shared/structs/ExtractionResultStruct";
 import { AsyncFailureHelper } from "../../shared/helpers/AsyncFailureHelper";
@@ -40,7 +41,7 @@ function recheckAfterFindingsChange(): void {
     }
     if (__FEEDSCR_DEV__) console.debug("[feedscr] blocklist or subscriptions changed, checking the queue and the playing track again");
     AsyncFailureHelper.runSafely(musicFindingsChecker.recheckQueue(), "recheckQueue");
-    AsyncFailureHelper.runSafely(musicFindingsChecker.checkNowPlaying(), "checkNowPlaying");
+    musicFindingsChecker.recheckNowPlaying();
 }
 
 async function handleInnerTubeResponse(endpoint: string, responseData: unknown): Promise<unknown> {
@@ -57,8 +58,7 @@ async function handleInnerTubeResponse(endpoint: string, responseData: unknown):
 
     if (endpoint === "player" || endpoint === "browse/edit_playlist") {
         if (onMusic && endpoint === "player") {
-            musicFindingsChecker.rememberNowPlaying(responseData);
-            AsyncFailureHelper.runSafely(musicFindingsChecker.checkNowPlaying(), "checkNowPlaying");
+            musicFindingsChecker.acceptPlayerResponse(responseData);
         } else if (endpoint === "player") {
             AsyncFailureHelper.runSafely(shortsResponseHandler.checkShortsPlayer(responseData), "checkShortsPlayer");
         }
@@ -75,6 +75,7 @@ async function handleInnerTubeResponse(endpoint: string, responseData: unknown):
     if (onMusic && InnerTubeFormatConstants.MUSIC_QUEUE_ENDPOINTS.has(endpoint)) {
         musicQueueController.rememberQueueItems(walkResult.extraction.items);
         AsyncFailureHelper.runSafely(musicFindingsChecker.recheckQueue(), "recheckQueue");
+        musicFindingsChecker.recheckNowPlaying();
     }
     if (!InnerTubeFormatConstants.REMOVAL_ENDPOINTS.has(endpoint) || !responseRemover.isRemovableResponse(endpoint, responseData)) {
         pageConnector.sendExtraction(walkResult.extraction, false);
@@ -86,7 +87,7 @@ async function handleInnerTubeResponse(endpoint: string, responseData: unknown):
         return null;
     }
 
-    const blockedItemIndexes = await pageConnector.requestFindings(walkResult.extraction);
+    const blockedItemIndexes = await pageConnector.requestFindings(walkResult.extraction, PageConnectorConstants.RESPONSE_FINDINGS_WAIT_MILLISEC);
     const removed = blockedItemIndexes !== null && responseRemover.removeBlockedItems(walkResult, blockedItemIndexes);
     if (__FEEDSCR_DEV__) console.debug(`[feedscr] ${endpoint}: ${walkResult.extraction.items.length} items, removed ${removed ? blockedItemIndexes?.length : 0} in ${(performance.now() - startTime).toFixed(1)} ms`);
     return removed ? responseData : null;
@@ -120,8 +121,10 @@ if (!onMusic) {
     shortsController.start();
     new AutoplaySkipController(async (item) => {
         const autoplayedExtraction: ExtractionResult = { items: [item], usernameChannels: [] };
-        return (await pageConnector.requestFindings(autoplayedExtraction))?.includes(0) === true;
+        return (await pageConnector.requestFindings(autoplayedExtraction, PageConnectorConstants.CHECK_FINDINGS_WAIT_MILLISEC))?.includes(0) === true;
     }).start();
+} else {
+    musicFindingsChecker.start();
 }
 pageConnector.listenForFindingsChanges(recheckAfterFindingsChange);
 pageConnector.listenForSkipShort(() => shortsController.skipPlayingShort());

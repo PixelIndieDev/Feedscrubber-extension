@@ -24,7 +24,7 @@ export class ResponseInterceptor {
                     new Headers(init?.headers).forEach((value, name) => requestHeaders.set(name, value));
                     requestHeaders.delete("content-length");
                     requestHeaders.delete("content-encoding");
-                    this.latestHeaders = requestHeaders;
+                    if (requestHeaders.has("authorization") || this.latestHeaders?.has("authorization") !== true) this.latestHeaders = requestHeaders;
                     this.resolveFirstHeaders?.(requestHeaders);
                 }
             } catch {

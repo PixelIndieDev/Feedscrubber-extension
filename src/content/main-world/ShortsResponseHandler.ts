@@ -3,6 +3,7 @@ import { PlayerDataParser } from "./helpers/PlayerDataParser";
 import type { MainWorldPageConnector } from "./MainWorldPageConnector";
 import type { VisualsWalker } from "./VisualsWalker";
 import type { ShortsController } from "./ShortsController";
+import { PageConnectorConstants } from "../../shared/constants/PageConnectorConstants";
 import type { ExtractedItem } from "../../shared/structs/ExtractedItemStruct";
 import type { ExtractionResult } from "../../shared/structs/ExtractionResultStruct";
 
@@ -60,7 +61,7 @@ export class ShortsResponseHandler {
     }
 
     private async checkShorts(extraction: ExtractionResult): Promise<string[]> {
-        const blockedItemIndexes = await this.pageConnector.requestFindings(extraction) ?? [];
+        const blockedItemIndexes = await this.pageConnector.requestFindings(extraction, PageConnectorConstants.CHECK_FINDINGS_WAIT_MILLISEC) ?? [];
         const blockedVideoIds: string[] = [];
         for (const itemIndex of blockedItemIndexes) {
             const videoId = extraction.items[itemIndex]?.videoId;

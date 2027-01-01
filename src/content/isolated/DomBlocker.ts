@@ -28,7 +28,7 @@ export class DomBlocker {
     private collectChangedRoots(mutations: MutationRecord[]): void {
         for (const mutation of mutations) {
             if (mutation.type === "attributes") {
-                const changedRoot = mutation.target instanceof Element ? mutation.target.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR) : null;
+                const changedRoot = mutation.target instanceof Element ? mutation.target.closest(SurfaceSelectors.BLOCKABLE_ROOT_SELECTOR) : null;
                 if (changedRoot !== null) this.pendingRoots.add(changedRoot);
                 continue;
             }
@@ -36,9 +36,9 @@ export class DomBlocker {
             for (const addedNode of mutation.addedNodes) {
                 if (!(addedNode instanceof Element)) continue;
 
-                const enclosingRoot = addedNode.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR);
+                const enclosingRoot = addedNode.closest(SurfaceSelectors.BLOCKABLE_ROOT_SELECTOR);
                 if (enclosingRoot !== null) this.pendingRoots.add(enclosingRoot);
-                for (const innerRoot of addedNode.querySelectorAll(SurfaceSelectors.ITEM_ROOT_SELECTOR)) {
+                for (const innerRoot of addedNode.querySelectorAll(SurfaceSelectors.BLOCKABLE_ROOT_SELECTOR)) {
                     this.pendingRoots.add(innerRoot);
                 }
             }
@@ -64,7 +64,7 @@ export class DomBlocker {
         const touchedShelves = new Set<Element>();
         const force = this.fullPassPending;
         this.fullPassPending = false;
-        for (const root of force ? document.querySelectorAll(SurfaceSelectors.ITEM_ROOT_SELECTOR) : this.pendingRoots) {
+        for (const root of force ? document.querySelectorAll(SurfaceSelectors.BLOCKABLE_ROOT_SELECTOR) : this.pendingRoots) {
             let outermostRoot = root;
             for (let enclosing = root.parentElement?.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR); enclosing; enclosing = enclosing.parentElement?.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR)) {
                 outermostRoot = enclosing;

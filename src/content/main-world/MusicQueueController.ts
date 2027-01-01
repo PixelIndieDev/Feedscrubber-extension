@@ -40,7 +40,7 @@ export class MusicQueueController {
 
     rememberQueueItems(items: readonly ExtractedItem[]): void {
         for (const item of items) {
-            if (item.itemType !== "playlistPanelVideoRenderer" || item.videoId === null || item.channelIds.length === 0) {
+            if (item.itemType !== "playlistPanelVideoRenderer" || item.videoId === null) {
                 continue;
             }
 

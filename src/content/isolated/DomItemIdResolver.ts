@@ -1,5 +1,6 @@
 import type { ItemRegistry } from "./ItemRegistry";
 import type { ItemIds } from "../../shared/structs/ItemIdsStruct";
+import { SurfaceSelectors } from "./SurfaceSelectors";
 import { ListFormatConstants } from "../../shared/constants/ListFormatConstants";
 import { PageConnectorConstants } from "../../shared/constants/PageConnectorConstants";
 
@@ -11,7 +12,11 @@ export class DomItemIdResolver {
     resolveItemIds(itemRoot: Element): ItemIds {
         let videoId: string | null = null;
         const channelIds: string[] = [];
+        const isMusicCard = itemRoot.matches(SurfaceSelectors.MUSIC_CARD_SELECTOR);
         for (const link of itemRoot.querySelectorAll("a[href]")) {
+            if (isMusicCard && link.closest(SurfaceSelectors.ITEM_ROOT_SELECTOR) !== null) {
+                continue;
+            }
             const url = new URL(link.getAttribute("href") ?? "", location.origin);
             const path = url.pathname;
             if (path === "/watch" || path.startsWith("/shorts/")) {

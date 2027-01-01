@@ -85,10 +85,11 @@ export class FeedbackCollector {
         let blockedItems = 0;
         for (const [itemKey, seenItem] of entries) {
             const item = seenItem.item;
-            const blockedChannel = this.findingsService.findBlockedChannel(item);
+            const itemIds = this.itemRegistry.completeItemIds(item);
+            const blockedChannel = this.findingsService.findBlockedChannel(itemIds);
             if (blockedChannel === null) {
                 if (item.videoId !== null) this.collectedKeys.delete(`${identityKey}|${FeedbackType.NOT_INTERESTED}|${item.videoId}`);
-                for (const channelId of item.channelIds) {
+                for (const channelId of itemIds.channelIds) {
                     this.collectedKeys.delete(`${identityKey}|${FeedbackType.DONT_RECOMMEND_CHANNEL}|${channelId}`);
                 }
                 continue;
@@ -100,14 +101,14 @@ export class FeedbackCollector {
             const registryChannelToken = this.itemRegistry.dontRecommendChannelTokenFor(blockedChannel);
             const channelToken = ownChannelToken ?? registryChannelToken?.feedbackToken;
             if (channelToken !== undefined && this.isNew(`${identityKey}|${FeedbackType.DONT_RECOMMEND_CHANNEL}|${blockedChannel}`)) {
-                const channelAction: FeedbackAction = { type: FeedbackType.DONT_RECOMMEND_CHANNEL, entityId: blockedChannel, channelIds: item.channelIds, channelNames: item.channelNames, feedbackToken: channelToken, host: this.host, identityKey, seenAt: ownChannelToken !== null ? seenItem.seenAt : registryChannelToken?.seenAt ?? seenItem.seenAt };
+                const channelAction: FeedbackAction = { type: FeedbackType.DONT_RECOMMEND_CHANNEL, entityId: blockedChannel, channelIds: itemIds.channelIds, channelNames: itemIds.channelNames, feedbackToken: channelToken, host: this.host, identityKey, seenAt: ownChannelToken !== null ? seenItem.seenAt : registryChannelToken?.seenAt ?? seenItem.seenAt };
                 actions.push(channelAction);
             }
 
             const registryVideoToken = item.videoId === null ? undefined : this.itemRegistry.notInterestedTokenFor(item.videoId);
             const videoToken = item.videoId === null ? undefined : item.notInterestedFeedbackToken ?? registryVideoToken?.feedbackToken;
             if (videoToken !== undefined && item.videoId !== null && this.isNew(`${identityKey}|${FeedbackType.NOT_INTERESTED}|${item.videoId}`)) {
-                const videoAction: FeedbackAction = { type: FeedbackType.NOT_INTERESTED, entityId: item.videoId, channelIds: item.channelIds, channelNames: item.channelNames, feedbackToken: videoToken, host: this.host, identityKey, seenAt: item.notInterestedFeedbackToken !== null ? seenItem.seenAt : registryVideoToken?.seenAt ?? seenItem.seenAt };
+                const videoAction: FeedbackAction = { type: FeedbackType.NOT_INTERESTED, entityId: item.videoId, channelIds: itemIds.channelIds, channelNames: itemIds.channelNames, feedbackToken: videoToken, host: this.host, identityKey, seenAt: item.notInterestedFeedbackToken !== null ? seenItem.seenAt : registryVideoToken?.seenAt ?? seenItem.seenAt };
                 actions.push(videoAction);
             }
 

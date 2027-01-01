@@ -7,7 +7,10 @@ export class InnerTubeFormatConstants {
     static readonly PAGE_CANONICAL_URL_PATH: readonly string[] = ["microformat", "microformatDataRenderer", "urlCanonical"];
     static readonly MUSIC_PAGE_BROWSE_ID_PATH: readonly string[] = ["contents", "singleColumnBrowseResultsRenderer", "tabs", "0", "tabRenderer", "endpoint", "browseEndpoint", "browseId"];
     static readonly QUEUE_PLAYLIST_ID_PATH: readonly string[] = ["contents", "singleColumnMusicWatchNextResultsRenderer", "tabbedRenderer", "watchNextTabbedResultsRenderer", "tabs", "0", "tabRenderer", "content", "musicQueueRenderer", "content", "playlistPanelRenderer", "playlistId"];
-    static readonly SKIP_WAIT_SEC = 10;
+    static readonly MUSIC_CHECK_INTERVAL_MILLISEC = 250;
+    static readonly MUSIC_SKIP_RETRY_SEC = 4;
+    static readonly MUSIC_SKIP_ATTEMPTS = 4;
+    static readonly MUSIC_SKIPS_IN_A_ROW_LIMIT = 64;
     static readonly SHORTS_TILE_PARAMS_PATH: readonly string[] = ["onTap", "innertubeCommand", "reelWatchEndpoint", "params"];
     static readonly SHORTS_ENTRY_PARAMS_PATH: readonly string[] = ["command", "reelWatchEndpoint", "params"];
     static readonly SHORTS_ENTRY_VIDEO_ID_PATH: readonly string[] = ["command", "reelWatchEndpoint", "videoId"];
@@ -25,7 +28,7 @@ export class InnerTubeFormatConstants {
     static readonly REEL_ENDPOINTS: ReadonlySet<string> = new Set(["reel/reel_watch_sequence", "reel/reel_item_watch"]);
     static readonly REMOVAL_ENDPOINTS: ReadonlySet<string> = new Set(["browse", "next", "search", "get_watch"]);
     static readonly REMOVAL_BROWSE_IDS: ReadonlySet<string> = new Set(["FEwhat_to_watch", "FEmusic_home", "FEmusic_explore"]);
-    static readonly REMOVABLE_ITEM_TYPES: ReadonlySet<string> = new Set(["lockupViewModel", "videoRenderer", "videoWithContextRenderer", "shortsLockupViewModel", "channelRenderer", "endScreenVideoRenderer", "musicResponsiveListItemRenderer", "musicTwoRowItemRenderer"]);
+    static readonly REMOVABLE_ITEM_TYPES: ReadonlySet<string> = new Set(["lockupViewModel", "videoRenderer", "videoWithContextRenderer", "shortsLockupViewModel", "channelRenderer", "compactChannelRenderer", "endScreenVideoRenderer", "musicResponsiveListItemRenderer", "musicTwoRowItemRenderer", "musicCardShelfRenderer"]);
     static readonly SUBSCRIPTION_PAGE_LIMIT = 32;
     static readonly SUBSCRIPTIONS_PAGE_PATH = "/feed/channels";
     static readonly QUEUE_WRAPPER_VIDEO_ID_PATHS: readonly (readonly string[])[] = [["primaryRenderer", "playlistPanelVideoRenderer", "videoId"], ["counterpart", "0", "counterpartRenderer", "playlistPanelVideoRenderer", "videoId"]];
@@ -34,7 +37,7 @@ export class InnerTubeFormatConstants {
     static readonly MUSIC_SUBSCRIPTIONS_BROWSE_ID = "FEmusic_library_corpus_artists";
     static readonly MUSIC_SUBSCRIPTIONS_PARAMS = "ggMCCAU%3D";
     static readonly SKIPPED_KEYS: ReadonlySet<string> = new Set(["responseContext", "topbar", "engagementPanels", "frameworkUpdates", "playerResponse"]);
-    static readonly ITEM_VIDEO_ID_PATHS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([["lockupViewModel", ["contentId"]], ["videoRenderer", ["videoId"]], ["videoWithContextRenderer", ["videoId"]], ["shortsLockupViewModel", ["onTap", "innertubeCommand", "reelWatchEndpoint", "videoId"]], ["endScreenVideoRenderer", ["videoId"]], ["channelRenderer", []], ["reelPlayerOverlayRenderer", []], ["musicResponsiveListItemRenderer", ["overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer", "playNavigationEndpoint", "watchEndpoint", "videoId"]], ["musicTwoRowItemRenderer", ["navigationEndpoint", "watchEndpoint", "videoId"]], ["playlistPanelVideoRenderer", ["videoId"]]]);
+    static readonly ITEM_VIDEO_ID_PATHS: ReadonlyMap<string, readonly string[]> = new Map<string, readonly string[]>([["lockupViewModel", ["contentId"]], ["videoRenderer", ["videoId"]], ["videoWithContextRenderer", ["videoId"]], ["shortsLockupViewModel", ["onTap", "innertubeCommand", "reelWatchEndpoint", "videoId"]], ["endScreenVideoRenderer", ["videoId"]], ["channelRenderer", []], ["compactChannelRenderer", []], ["reelPlayerOverlayRenderer", []], ["musicCardShelfRenderer", ["onTap", "watchEndpoint", "videoId"]], ["musicResponsiveListItemRenderer", ["overlay", "musicItemThumbnailOverlayRenderer", "content", "musicPlayButtonRenderer", "playNavigationEndpoint", "watchEndpoint", "videoId"]], ["musicTwoRowItemRenderer", ["navigationEndpoint", "watchEndpoint", "videoId"]], ["playlistPanelVideoRenderer", ["videoId"]]]);
     static readonly NOT_INTERESTED_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "HIDE", videoWithContextRenderer: "HIDE", shortsLockupViewModel: "HIDE", reelPlayerOverlayRenderer: "HIDE", musicResponsiveListItemRenderer: "NOT_INTERESTED", musicTwoRowItemRenderer: "NOT_INTERESTED" };
     static readonly DONT_RECOMMEND_CHANNEL_ICONS: Readonly<Record<string, string>> = { lockupViewModel: "REMOVE", videoWithContextRenderer: "REMOVE", reelPlayerOverlayRenderer: "X_CIRCLE", musicResponsiveListItemRenderer: "REMOVE_CIRCLE", musicTwoRowItemRenderer: "REMOVE_CIRCLE" };
     static readonly MAX_WALK_DEPTH = 128;

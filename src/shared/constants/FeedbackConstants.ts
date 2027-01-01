@@ -16,6 +16,7 @@ export class FeedbackConstants {
     static readonly QUEUE_LIMIT = 1024;
     static readonly SEEN_ITEM_LIMIT = 4096;
     static readonly SEEN_ITEM_CLEANUP_MINUTES = 5;
+    static readonly PAUSER_FIRST_PAUSE_HOURS = 1;
     static readonly PAUSER_PAUSE_HOURS = 24;
     static readonly PAUSER_FAILURE_LIMIT = 3;
     static readonly REQUEST_TIMEOUT_SEC = 15;

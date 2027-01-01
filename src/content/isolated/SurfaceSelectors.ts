@@ -1,8 +1,10 @@
 export class SurfaceSelectors {
     static readonly HIDDEN_ATTRIBUTE = "data-feedscr-hidden";
-    static readonly ITEM_ROOT_SELECTOR = "ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-shorts-lockup-view-model, ytmusic-responsive-list-item-renderer, ytmusic-two-row-item-renderer";
+    static readonly ITEM_ROOT_SELECTOR = "ytd-rich-item-renderer, ytd-video-renderer, yt-lockup-view-model, ytm-shorts-lockup-view-model-v2, ytm-rich-item-renderer, ytm-video-with-context-renderer, ytm-shorts-lockup-view-model, ytmusic-responsive-list-item-renderer, ytmusic-two-row-item-renderer, ytd-channel-renderer, ytd-playlist-panel-video-renderer, ytm-compact-channel-renderer";
+    static readonly MUSIC_CARD_SELECTOR = "ytmusic-card-shelf-renderer";
+    static readonly BLOCKABLE_ROOT_SELECTOR = `${SurfaceSelectors.ITEM_ROOT_SELECTOR}, ${SurfaceSelectors.MUSIC_CARD_SELECTOR}`;
 
-    static readonly MENU_OPENER_ROOT_SELECTOR = `${SurfaceSelectors.ITEM_ROOT_SELECTOR}, ytmusic-player-bar, ytmusic-card-shelf-renderer, ytd-watch-metadata`;
+    static readonly MENU_OPENER_ROOT_SELECTOR = `${SurfaceSelectors.ITEM_ROOT_SELECTOR}, ytmusic-player-bar, ${SurfaceSelectors.MUSIC_CARD_SELECTOR}, ytd-watch-metadata`;
     static readonly PAGE_MENU_CONTAINER_SELECTOR = "ytmusic-popup-container, ytd-popup-container, bottom-sheet-container";
     static readonly SHORTS_NOT_PLAYER_SELECTOR = "ytd-engagement-panel-section-list-renderer, ytd-masthead, ytm-mobile-topbar-renderer";
     static readonly SHORTS_CHANNEL_BAR_SELECTOR = "yt-reel-channel-bar-view-model";
@@ -30,6 +32,6 @@ export class SurfaceSelectors {
     static readonly MENU_FEEDBACK_ICON_SELECTOR = "path[d^='M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 018.246 12.605'], path[d^='M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 110 18.001A9 9 0 0112 3Zm4 8'], path[d^='M12 1C5.925 1 1 5.925 1 12s4.925 11 11 11 11-4.925 11-11S18.075 1 12 1Zm0 2a9 9 0 110 18.001A9 9 0 0112 3Zm2.7'], path[d^='M17.293 5.293 12 10.586 6.707 5.293a1 1 0 10-1.414 1.414L10.586 12l-5.293 5.293']";
 
     static isPageExcluded(pathname: string): boolean {
-        return pathname.startsWith("/feed/subscriptions") || pathname.startsWith("/@") || pathname.startsWith("/channel/") || pathname.startsWith("/library");
+        return pathname.startsWith("/feed/subscriptions") || pathname.startsWith("/feed/channels") || pathname.startsWith("/@") || pathname.startsWith("/channel/") || pathname.startsWith("/library");
     }
 }

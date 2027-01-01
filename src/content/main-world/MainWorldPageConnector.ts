@@ -42,7 +42,7 @@ export class MainWorldPageConnector {
         }
     }
 
-    requestFindings(extraction: ExtractionResult): Promise<readonly number[] | null> {
+    requestFindings(extraction: ExtractionResult, maxWaitMillisec: number): Promise<readonly number[] | null> {
         if (extraction.items.length > PageConnectorConstants.MAX_ENTRIES_PER_MESSAGE || extraction.usernameChannels.length > PageConnectorConstants.MAX_ENTRIES_PER_MESSAGE) {
             this.sendExtraction(extraction, true);
             return Promise.resolve(null);
@@ -52,7 +52,7 @@ export class MainWorldPageConnector {
             const timeoutId = setTimeout(() => {
                 this.pendingFindings.delete(findingsRequestId);
                 resolve(null);
-            }, 100);
+            }, maxWaitMillisec);
             this.pendingFindings.set(findingsRequestId, (blockedItemIndexes) => {
                 clearTimeout(timeoutId);
                 resolve(blockedItemIndexes);

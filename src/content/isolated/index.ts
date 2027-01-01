@@ -145,11 +145,9 @@ const pageConnector = new IsolatedPageConnector((message) => {
 
     for (let itemIndex = 0; itemIndex < message.items.length; itemIndex++) {
         const item = message.items[itemIndex];
-        if (item === undefined) continue;
-
-        const knownChannels = item.channelIds.length > 0 || item.videoId === null ? undefined : itemRegistry.channelIdsForVideo(item.videoId);
-        const itemIds: ItemIds = knownChannels === undefined ? item : { videoId: item.videoId, channelIds: knownChannels, channelNames: [] };
-        if (findingsService.isItemBlocked(itemIds)) blockedItemIndexes.push(itemIndex);
+        if (item !== undefined && findingsService.isItemBlocked(itemRegistry.completeItemIds(item))) {
+            blockedItemIndexes.push(itemIndex);
+        }
     }
     return blockedItemIndexes;
 });
