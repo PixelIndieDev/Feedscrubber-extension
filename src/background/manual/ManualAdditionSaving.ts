@@ -4,6 +4,7 @@ import { ChannelIdHashIndex } from "../../shared/ChannelIdHashIndex";
 import { ListFormatConstants } from "../../shared/constants/ListFormatConstants";
 import { ManualAdditionConstants } from "../../shared/constants/ManualAdditionConstants";
 import { StorageKeyConstants } from "../../shared/constants/StorageKeyConstants";
+import { ManualAdditionOutcome } from "../../shared/enums/ManualAdditionOutcomeEnum";
 import type { StrictnessMode } from "../../shared/enums/StrictnessModeEnum";
 import type { SettingsSaving } from "../../shared/settings/SettingsSaving";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
@@ -35,10 +36,16 @@ export class ManualAdditionSaving {
         return new ChannelIdHashIndex(listIds, typeof listTable === "string" ? listTable : ChannelIdHashIndex.buildTableText(listIds));
     }
 
-    async addChannel(target: MenuChannelTarget): Promise<boolean> {
+    async addChannel(target: MenuChannelTarget): Promise<ManualAdditionOutcome> {
         const listIndex = await ManualAdditionSaving.loadListIndex(this.storage);
+        let outcome: ManualAdditionOutcome = ManualAdditionOutcome.ADDED;
         const added = await this.changeStoredRecord<ManualChannelAddition>(StorageKeyConstants.MANUAL_ADDITIONS, (manualAdditions) => {
-            if (manualAdditions[target.channelId] !== undefined || Object.keys(manualAdditions).length >= ManualAdditionConstants.MAX_MANUAL_ADDITIONS) {
+            if (manualAdditions[target.channelId] !== undefined) {
+                outcome = ManualAdditionOutcome.ALREADY_ADDED;
+                return false;
+            }
+            if (Object.keys(manualAdditions).length >= ManualAdditionConstants.MAX_MANUAL_ADDITIONS) {
+                outcome = ManualAdditionOutcome.ADDITIONS_FULL;
                 return false;
             }
             const manualAddition: ManualChannelAddition = { name: target.name, addedAt: Date.now(), listed: listIndex.has(target.channelId), sharedAt: null };
@@ -50,7 +57,7 @@ export class ManualAdditionSaving {
             await this.changeStoredRecord<number>(StorageKeyConstants.AUTO_DISMISSED, (dismissedChannels) => target.channelId in dismissedChannels && delete dismissedChannels[target.channelId]);
             await this.activeListBuilder.buildActiveList((await this.settingsSaving.loadSettings()).mode);
         }
-        return added;
+        return outcome;
     }
 
     async addAutomaticChannel(target: MenuChannelTarget, foundInMode: StrictnessMode): Promise<boolean> {

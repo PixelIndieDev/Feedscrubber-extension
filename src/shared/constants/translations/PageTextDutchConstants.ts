@@ -8,7 +8,8 @@ export class PageTextDutchConstants {
     static readonly FEEDBACK_SWITCH_HINT = "Standaard uit. Verzoeken gaan via je eigen account naar YouTube, langzaam en op de achtergrond.";
     static readonly PAGE_MENU_BLOCK_CHANNEL = "Dit kanaal blokkeren met Feedscrubber";
     static readonly PAGE_MENU_BLOCKED = "Geblokkeerd met Feedscrubber";
-    static readonly PAGE_MENU_NOT_ADDED = "Al toegevoegd, of je handmatige toevoegingen zijn vol";
+    static readonly PAGE_MENU_ALREADY_ADDED = "Al toegevoegd";
+    static readonly PAGE_MENU_ADDITIONS_FULL = "Je handmatige toevoegingen zijn vol";
 
     static readonly MODE_LEGEND = "Modus";
     static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "Streng", [StrictnessMode.BALANCED]: "Evenwichtig", [StrictnessMode.RELAXED]: "Soepel" };

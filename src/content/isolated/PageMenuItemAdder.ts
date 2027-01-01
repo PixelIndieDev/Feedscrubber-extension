@@ -1,6 +1,7 @@
 import type { MenuTargetReader } from "./MenuTargetReader";
 import { SurfaceSelectors } from "./SurfaceSelectors";
 import { ManualAdditionConstants } from "../../shared/constants/ManualAdditionConstants";
+import { ManualAdditionOutcome } from "../../shared/enums/ManualAdditionOutcomeEnum";
 import { AsyncFailureHelper } from "../../shared/helpers/AsyncFailureHelper";
 import { PageTextHelper } from "../../shared/helpers/PageTextHelper";
 import type { MenuChannelTarget } from "../../shared/structs/MenuChannelTargetStruct";
@@ -108,12 +109,18 @@ export class PageMenuItemAdder {
                 return;
             }
             blockSent = true;
-            AsyncFailureHelper.runSafely(this.requestBlock(target).then((added) => {
-                if (__FEEDSCR_DEV__) console.debug(`[feedscr] menu block of ${target.channelId}: ${String(added)}`);
-                label.textContent = added === true ? pageTexts.PAGE_MENU_BLOCKED : pageTexts.PAGE_MENU_NOT_ADDED;
-                if (added === true) {
+            AsyncFailureHelper.runSafely(this.requestBlock(target).then((outcome) => {
+                if (__FEEDSCR_DEV__) console.debug(`[feedscr] menu block of ${target.channelId}: ${String(outcome)}`);
+                if (outcome === ManualAdditionOutcome.ADDED) {
+                    label.textContent = pageTexts.PAGE_MENU_BLOCKED;
                     PageMenuItemAdder.closeMenu(menuList);
                     PageMenuItemAdder.whenMenuGone(menuList, this.onBlockedMenuClosed, ManualAdditionConstants.MENU_CLOSE_WATCH_FRAMES);
+                } else if (outcome === ManualAdditionOutcome.ALREADY_ADDED) {
+                    label.textContent = pageTexts.PAGE_MENU_ALREADY_ADDED;
+                } else if (outcome === ManualAdditionOutcome.ADDITIONS_FULL) {
+                    label.textContent = pageTexts.PAGE_MENU_ADDITIONS_FULL;
+                } else {
+                    blockSent = false;
                 }
             }), "requestBlock");
         };

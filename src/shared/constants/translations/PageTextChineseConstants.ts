@@ -8,7 +8,8 @@ export class PageTextChineseConstants {
     static readonly FEEDBACK_SWITCH_HINT = "默认关闭。请求会通过你自己的帐号在后台缓慢地发送给 YouTube。";
     static readonly PAGE_MENU_BLOCK_CHANNEL = "使用 Feedscrubber 屏蔽此频道";
     static readonly PAGE_MENU_BLOCKED = "已使用 Feedscrubber 屏蔽";
-    static readonly PAGE_MENU_NOT_ADDED = "已经添加过，或手动添加的频道数量已达上限";
+    static readonly PAGE_MENU_ALREADY_ADDED = "已经添加过";
+    static readonly PAGE_MENU_ADDITIONS_FULL = "手动添加的频道数量已达上限";
 
     static readonly MODE_LEGEND = "模式";
     static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "严格", [StrictnessMode.BALANCED]: "平衡", [StrictnessMode.RELAXED]: "宽松" };

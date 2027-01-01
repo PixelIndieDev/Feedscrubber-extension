@@ -8,7 +8,8 @@ export class PageTextKoreanConstants {
     static readonly FEEDBACK_SWITCH_HINT = "기본적으로 꺼져 있습니다. 요청은 내 계정을 통해 백그라운드에서 천천히 YouTube로 전송됩니다.";
     static readonly PAGE_MENU_BLOCK_CHANNEL = "Feedscrubber로 이 채널 차단";
     static readonly PAGE_MENU_BLOCKED = "Feedscrubber로 차단됨";
-    static readonly PAGE_MENU_NOT_ADDED = "이미 추가되었거나 직접 추가할 수 있는 채널 수가 한도에 도달했습니다";
+    static readonly PAGE_MENU_ALREADY_ADDED = "이미 추가되었습니다";
+    static readonly PAGE_MENU_ADDITIONS_FULL = "직접 추가할 수 있는 채널 수가 한도에 도달했습니다";
 
     static readonly MODE_LEGEND = "모드";
     static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "엄격", [StrictnessMode.BALANCED]: "균형", [StrictnessMode.RELAXED]: "완화" };

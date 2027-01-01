@@ -10,7 +10,8 @@ export class PageTextConstants {
     static readonly FEEDBACK_SWITCH_HINT: string = "Off by default. Requests go to YouTube in your own account, slowly and in the background.";
     static readonly PAGE_MENU_BLOCK_CHANNEL: string = "Block this channel with Feedscrubber";
     static readonly PAGE_MENU_BLOCKED: string = "Blocked with Feedscrubber";
-    static readonly PAGE_MENU_NOT_ADDED: string = "Already added, or your manual additions are full";
+    static readonly PAGE_MENU_ALREADY_ADDED: string = "Already added";
+    static readonly PAGE_MENU_ADDITIONS_FULL: string = "Your manual additions are full";
 
     // popup
     static readonly MODE_LEGEND: string = "Mode";

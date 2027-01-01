@@ -8,7 +8,8 @@ export class PageTextSpanishConstants {
     static readonly FEEDBACK_SWITCH_HINT = "Desactivado de forma predeterminada. Las solicitudes se envían a YouTube desde tu propia cuenta, poco a poco y en segundo plano.";
     static readonly PAGE_MENU_BLOCK_CHANNEL = "Bloquear este canal con Feedscrubber";
     static readonly PAGE_MENU_BLOCKED = "Bloqueado con Feedscrubber";
-    static readonly PAGE_MENU_NOT_ADDED = "Ya estaba añadido o tu lista de canales añadidos manualmente está llena";
+    static readonly PAGE_MENU_ALREADY_ADDED = "Ya estaba añadido";
+    static readonly PAGE_MENU_ADDITIONS_FULL = "Tu lista de canales añadidos manualmente está llena";
 
     static readonly MODE_LEGEND = "Modo";
     static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "Estricto", [StrictnessMode.BALANCED]: "Equilibrado", [StrictnessMode.RELAXED]: "Flexible" };

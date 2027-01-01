@@ -8,7 +8,8 @@ export class PageTextJapaneseConstants {
     static readonly FEEDBACK_SWITCH_HINT = "初期設定ではオフです。リクエストはご自身のアカウントから YouTube に、バックグラウンドでゆっくり送信されます。";
     static readonly PAGE_MENU_BLOCK_CHANNEL = "Feedscrubber でこのチャンネルをブロック";
     static readonly PAGE_MENU_BLOCKED = "Feedscrubber でブロックしました";
-    static readonly PAGE_MENU_NOT_ADDED = "すでに追加済みか、手動で追加できるチャンネル数の上限に達しています";
+    static readonly PAGE_MENU_ALREADY_ADDED = "すでに追加済みです";
+    static readonly PAGE_MENU_ADDITIONS_FULL = "手動で追加できるチャンネル数の上限に達しています";
 
     static readonly MODE_LEGEND = "モード";
     static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "厳格", [StrictnessMode.BALANCED]: "バランス", [StrictnessMode.RELAXED]: "緩め" };

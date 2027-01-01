@@ -8,7 +8,8 @@ export class PageTextRussianConstants {
     static readonly FEEDBACK_SWITCH_HINT = "По умолчанию выключено. Запросы отправляются в YouTube из вашего аккаунта, постепенно и в фоновом режиме.";
     static readonly PAGE_MENU_BLOCK_CHANNEL = "Заблокировать этот канал в Feedscrubber";
     static readonly PAGE_MENU_BLOCKED = "Заблокирован в Feedscrubber";
-    static readonly PAGE_MENU_NOT_ADDED = "Уже добавлен, или список добавленных вручную каналов заполнен";
+    static readonly PAGE_MENU_ALREADY_ADDED = "Уже добавлен";
+    static readonly PAGE_MENU_ADDITIONS_FULL = "Список добавленных вручную каналов заполнен";
 
     static readonly MODE_LEGEND = "Режим";
     static readonly MODE_NAMES: Readonly<Record<StrictnessMode, string>> = { [StrictnessMode.STRICT]: "Строгий", [StrictnessMode.BALANCED]: "Сбалансированный", [StrictnessMode.RELAXED]: "Мягкий" };
