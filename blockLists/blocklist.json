@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-01T12:10:19Z",
+  "generatedAt": "2027-01-01T12:25:20Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -123101,6 +123101,10 @@
     {"id":"UCKkv31Ns0OGm_tJ_tfv4sVQ","usrn":"@ZeryuSoul","conf":73},
     {"id":"UCdZJOSDavCGxudmu82WsOag","usrn":"@NamikiCh","conf":85},
     {"id":"UCHxPohKYmIA3ImZ2KXSodbA","usrn":"@FOCENITH","conf":75},
-    {"id":"UCa9Y1k7m0BLxIXGHfAxaa0g","usrn":"@thedreamingdoor","conf":85}
+    {"id":"UCa9Y1k7m0BLxIXGHfAxaa0g","usrn":"@thedreamingdoor","conf":85},
+    {"id":"UCj-tIWdW42y_qspUd2LiOEw","usrn":"@Veeebri","conf":73},
+    {"id":"UCj57pnW5b6J8sJbhHHNiOgw","usrn":"@Lineartswitch-r3t","conf":73},
+    {"id":"UCmbWPZW0_Hysr0Yh4LVWetg","usrn":"@CaseOhNotSecretVault","conf":75},
+    {"id":"UCSieBu6Dfs2i7oa0w4DtZOw","usrn":"@UnderratedRated","conf":73}
   ]
 }
