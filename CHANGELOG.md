@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.5.0
+- Added dark mode support
+    - Dark mode is tied to the browser color theme
+- Improved block handling in Youtube and Youtube Music
+- Improved manual addition blocked error message clarity
+- Improved automated feedback send handling
+- The blocked channels menu now shows the manual additions limit
+- Raised the manual additions limit from 1024 to 65536
+- Fixed an issue where blocked channel would show up on Youtube Music as recommended albums
+
 ## 1.4.2
 - Slightly improved automatic AI detection
 - Added more supported languages
