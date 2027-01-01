@@ -7,6 +7,8 @@
     --accent: #f6d13a;
     --accentHover: #d9b52a;
     --text: #eaf4fb;
+    --error: #e81200;
+    --buttonText: #1b2a3a;
 
     --fadeDuration: 0.2s;
     --hoverDuration: 0.15s;
@@ -16,6 +18,21 @@
     --scaleDownSize: 0.95;
     --scaleDownSizeWide: calc(var(--scaleDownSize) * 1.04);
     --scaleDownSizeSmall: calc(var(--scaleDownSize) * 0.988);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --background: #0f1822;
+        --accent: #bb9b2c;
+        --accentHover: #a1882e;
+        --text: #c2ccd4;
+        --error: #a50d00;
+        --buttonText: #000000;
+    }
+
+    img {
+        filter: brightness(0.8);
+    }
 }
 
 input[type="radio"],
@@ -39,7 +56,7 @@ button {
     border: none;
     border-radius: 0.4rem;
     background-color: var(--accent);
-    color: #1b2a3a;
+    color: var(--buttonText);
 }
 
 button:hover:not(:disabled) {

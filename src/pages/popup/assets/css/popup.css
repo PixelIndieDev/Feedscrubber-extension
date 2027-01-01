@@ -76,7 +76,7 @@ p {
 }
 
 .error {
-    color: #e81200;
+    color: var(--error);
 }
 
 .button-row {
