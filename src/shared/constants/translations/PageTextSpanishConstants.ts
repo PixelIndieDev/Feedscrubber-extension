@@ -38,6 +38,7 @@ export class PageTextSpanishConstants {
     static readonly MANUAL_SEARCH_LABEL = "Buscar";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Nombre o ID del canal";
     static readonly MANUAL_HIDE_LISTED = "Mostrar solo los canales que no están en la lista de bloqueo";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `Canales añadidos manualmente: ${additionCount} de ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "Aún no hay canales bloqueados.";
     static readonly MANUAL_NO_MATCH = "Ningún canal bloqueado coincide.";
     static readonly MANUAL_UNNAMED = "Nombre desconocido";

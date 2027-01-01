@@ -38,6 +38,7 @@ export class PageTextGermanConstants {
     static readonly MANUAL_SEARCH_LABEL = "Suchen";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Kanalname oder ID";
     static readonly MANUAL_HIDE_LISTED = "Nur Kanäle anzeigen, die nicht auf der Sperrliste stehen";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `Manuelle Ergänzungen: ${additionCount} von ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "Noch keine blockierten Kanäle.";
     static readonly MANUAL_NO_MATCH = "Keine passenden blockierten Kanäle.";
     static readonly MANUAL_UNNAMED = "Unbekannter Name";

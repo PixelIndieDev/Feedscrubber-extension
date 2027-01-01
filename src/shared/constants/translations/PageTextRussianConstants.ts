@@ -38,6 +38,7 @@ export class PageTextRussianConstants {
     static readonly MANUAL_SEARCH_LABEL = "Поиск";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Название или ID канала";
     static readonly MANUAL_HIDE_LISTED = "Показывать только каналы, которых нет в списке блокировки";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `Добавлено вручную: ${additionCount} из ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "Заблокированных каналов пока нет.";
     static readonly MANUAL_NO_MATCH = "Подходящих заблокированных каналов нет.";
     static readonly MANUAL_UNNAMED = "Название неизвестно";

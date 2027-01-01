@@ -38,6 +38,7 @@ export class PageTextKoreanConstants {
     static readonly MANUAL_SEARCH_LABEL = "검색";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "채널 이름 또는 ID";
     static readonly MANUAL_HIDE_LISTED = "차단 목록에 없는 채널만 표시";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `직접 추가한 채널: ${additionCount} / ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "차단한 채널이 아직 없습니다.";
     static readonly MANUAL_NO_MATCH = "일치하는 채널이 없습니다.";
     static readonly MANUAL_UNNAMED = "알 수 없는 이름";

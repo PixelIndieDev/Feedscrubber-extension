@@ -38,6 +38,7 @@ export class PageTextFrenchConstants {
     static readonly MANUAL_SEARCH_LABEL = "Rechercher";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Nom ou ID de la chaîne";
     static readonly MANUAL_HIDE_LISTED = "Afficher uniquement les chaînes absentes de la liste de blocage";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `Ajouts manuels : ${additionCount} sur ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "Aucune chaîne bloquée pour l'instant.";
     static readonly MANUAL_NO_MATCH = "Aucune chaîne bloquée ne correspond.";
     static readonly MANUAL_UNNAMED = "Nom inconnu";

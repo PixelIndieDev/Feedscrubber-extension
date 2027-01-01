@@ -2,6 +2,7 @@ import { ManualAdditionSaving } from "../../../../background/manual/ManualAdditi
 import type { PermissionsAccessor } from "../../../../platform/PermissionsAccessor";
 import type { RuntimeAccessor } from "../../../../platform/RuntimeAccessor";
 import type { StorageAccessor } from "../../../../platform/StorageAccessor";
+import { ManualAdditionConstants } from "../../../../shared/constants/ManualAdditionConstants";
 import { StorageKeyConstants } from "../../../../shared/constants/StorageKeyConstants";
 import { AsyncFailureHelper } from "../../../../shared/helpers/AsyncFailureHelper";
 import { ManualSharingSwitch } from "../../../../shared/settings/ManualSharingSwitch";
@@ -14,6 +15,7 @@ export class ManualAdditionsPanel {
     private readonly panel = document.getElementById("manual-panel") as HTMLElement;
     private readonly searchInput = document.getElementById("manual-search") as HTMLInputElement;
     private readonly hideListedCheckbox = document.getElementById("manual-hide-listed") as HTMLInputElement;
+    private readonly countText = document.getElementById("manual-count") as HTMLElement;
     private readonly emptyText = document.getElementById("manual-empty") as HTMLElement;
     private readonly additionList = document.getElementById("manual-list") as HTMLUListElement;
     private manualAdditions: Readonly<Record<string, ManualChannelAddition>> = {};
@@ -68,7 +70,9 @@ export class ManualAdditionsPanel {
     private async reloadAdditions(): Promise<void> {
         this.manualAdditions = await ManualAdditionSaving.readAdditions(this.storage, StorageKeyConstants.MANUAL_ADDITIONS);
         this.autoAdditions = await ManualAdditionSaving.readAdditions(this.storage, StorageKeyConstants.AUTO_ADDITIONS);
-        this.toggleButton.textContent = this.pageTexts.MANUAL_TOGGLE(Object.keys(this.manualAdditions).length + Object.keys(this.autoAdditions).length);
+        const manualCount = Object.keys(this.manualAdditions).length;
+        this.countText.textContent = this.pageTexts.MANUAL_COUNT(manualCount, ManualAdditionConstants.MAX_MANUAL_ADDITIONS);
+        this.toggleButton.textContent = this.pageTexts.MANUAL_TOGGLE(manualCount + Object.keys(this.autoAdditions).length);
         this.renderList();
     }
 

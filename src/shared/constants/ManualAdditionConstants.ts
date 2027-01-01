@@ -1,5 +1,5 @@
 export class ManualAdditionConstants {
-    static readonly MAX_MANUAL_ADDITIONS = 1024;
+    static readonly MAX_MANUAL_ADDITIONS = 65536;
     static readonly MAX_NAME_LENGTH = 256;
     static readonly SHORTS_PATH_PREFIX = "/shorts/";
     static readonly PAGE_MENU_ITEM_ATTRIBUTE = "data-feedscr-menu-item";

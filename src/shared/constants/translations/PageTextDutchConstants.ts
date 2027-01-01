@@ -38,6 +38,7 @@ export class PageTextDutchConstants {
     static readonly MANUAL_SEARCH_LABEL = "Zoeken";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "Kanaalnaam of ID";
     static readonly MANUAL_HIDE_LISTED = "Alleen kanalen tonen die niet op de blokkeerlijst staan";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `Handmatige toevoegingen: ${additionCount} van ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "Nog geen geblokkeerde kanalen.";
     static readonly MANUAL_NO_MATCH = "Geen geblokkeerde kanalen gevonden.";
     static readonly MANUAL_UNNAMED = "Onbekende naam";

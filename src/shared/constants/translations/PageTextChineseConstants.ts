@@ -38,6 +38,7 @@ export class PageTextChineseConstants {
     static readonly MANUAL_SEARCH_LABEL = "搜索";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "频道名称或 ID";
     static readonly MANUAL_HIDE_LISTED = "仅显示不在屏蔽列表中的频道";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `手动添加的频道：${additionCount} / ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "还没有已屏蔽的频道。";
     static readonly MANUAL_NO_MATCH = "没有匹配的频道。";
     static readonly MANUAL_UNNAMED = "名称未知";

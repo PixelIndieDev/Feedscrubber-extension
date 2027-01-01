@@ -41,6 +41,7 @@ export class PageTextConstants {
     static readonly MANUAL_SEARCH_LABEL: string = "Search";
     static readonly MANUAL_SEARCH_PLACEHOLDER: string = "Channel name or ID";
     static readonly MANUAL_HIDE_LISTED: string = "Only show channels that are not on the blocklist";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `Manual additions: ${additionCount} of ${maxAdditions}`;
     static readonly MANUAL_EMPTY: string = "No blocked channels yet.";
     static readonly MANUAL_NO_MATCH: string = "No blocked channels match.";
     static readonly MANUAL_UNNAMED: string = "Unknown name";

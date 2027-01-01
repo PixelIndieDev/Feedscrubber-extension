@@ -38,6 +38,7 @@ export class PageTextJapaneseConstants {
     static readonly MANUAL_SEARCH_LABEL = "検索";
     static readonly MANUAL_SEARCH_PLACEHOLDER = "チャンネル名または ID";
     static readonly MANUAL_HIDE_LISTED = "ブロックリストにないチャンネルのみ表示";
+    static readonly MANUAL_COUNT = (additionCount: number, maxAdditions: number): string => `手動で追加したチャンネル: ${additionCount} / ${maxAdditions}`;
     static readonly MANUAL_EMPTY = "ブロックしたチャンネルはまだありません。";
     static readonly MANUAL_NO_MATCH = "一致するチャンネルはありません。";
     static readonly MANUAL_UNNAMED = "名前不明";
