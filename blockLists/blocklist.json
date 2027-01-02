@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "generatedAt": "2027-01-02T15:21:38Z",
+  "generatedAt": "2027-01-02T16:22:39Z",
   "channels": [
     {"id":"UC11SmJi4BzrRiaKICsWazug","conf":95},
     {"id":"UCyRbMM2KCivYQHnVi8y8AAw","conf":95},
@@ -69697,7 +69697,7 @@
     {"id":"UCyhabfslEClORFj_Qn1Rg_A","usrn":"@WWIINavalReport","conf":60},
     {"id":"UC9TcuDlGy9FTaYxhkOet0Ig","usrn":"@FrugalSolutionsTV","conf":60},
     {"id":"UC96M_C7U4d-Pisp0wKsEOnw","usrn":"@BattlefieldOfKnowledge","conf":60},
-    {"id":"UC4ryeu5T_NzOMRcW6dpoRTw","usrn":"@QLabs-AI","conf":60},
+    {"id":"UC4ryeu5T_NzOMRcW6dpoRTw","usrn":"@QLabs-AI","conf":85},
     {"id":"UCwCA-8zehHmciePbFgu3EqA","usrn":"@QProcessHD","conf":60},
     {"id":"UC50T6_hYAvIBq4mDdLmEjJA","usrn":"@oldblackmoney","conf":60},
     {"id":"UC7AzlnaS5lix7JzFnVjr_iw","usrn":"@nannynae","conf":60},
@@ -123141,6 +123141,18 @@
     {"id":"UC0nB15zkLZaygpxPKbWSFaQ","usrn":"@SummerChill-n7n","conf":85},
     {"id":"UCsUY46GswGypAdKy9F8sv1g","usrn":"@BaamENG","conf":75},
     {"id":"UCzN97gFkUjcuWj2i4MyQKGQ","usrn":"@G-host1","conf":75},
-    {"id":"UCOfNwd_M3wM3XzODGzAgmiQ","usrn":"@AIWaliSarkar03","conf":100}
+    {"id":"UCOfNwd_M3wM3XzODGzAgmiQ","usrn":"@AIWaliSarkar03","conf":100},
+    {"id":"UCARhIaxOxcMmJgSqYpQnmTQ","usrn":"@ADFights","conf":96},
+    {"id":"UCJ_VPpeT8u4RHpwNEpcMm-A","usrn":"@Detectivec1","conf":75},
+    {"id":"UCuPuSkjuZ9jS-R0qbtnLYhQ","usrn":"@Saxsolace","conf":85},
+    {"id":"UCKocpKOnQARTmZ7g6S8D2cA","usrn":"@superboostudio","conf":75},
+    {"id":"UCyInuKs1L0_rLNL5t1NZjfQ","usrn":"@SuperFriendPixo","conf":75},
+    {"id":"UCTllSxTcb0y8VVzoRVFnHcw","usrn":"@AlmostImpossibleTV","conf":75},
+    {"id":"UCtOKWSWwLaDfgWbcCP9FM8Q","usrn":"@OddEyedTV","conf":94},
+    {"id":"UCGYVohpI1sc4BLbn2Q35Skg","usrn":"@Creature_History","conf":75},
+    {"id":"UCRwg2HtDFTVAFuxtqd9FExg","usrn":"@raisedtwowayss","conf":85},
+    {"id":"UCvVzUrGJIC7Jg7NJCnrX1bQ","usrn":"@GauravMadaan-v7g","conf":60},
+    {"id":"UCTC7HLGXGFfeGvQqUmNylfg","usrn":"@quisshyai","conf":99},
+    {"id":"UCM9ENIQwPVVMX7BHoW0n6wA","usrn":"@RealLifeEd","conf":92}
   ]
 }
